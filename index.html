@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maid Blue Archive | Personal Bio</title>
+<meta name="description" content="Trang giới thiệu cá nhân của Maid Blue Archive.">
+<style>
+:root {
+  --bg: #080d19;
+  --panel: #111b30;
+  --panel2: #17243c;
+  --blue: #42a5ff;
+  --text: #edf4ff;
+  --muted: #9baec9;
+  --border: #263b5c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+.container {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+header {
+  text-align: center;
+  padding: 65px 15px 35px;
+  background: linear-gradient(180deg,#142b4b,#080d19);
+}
+.avatar {
+  width: 145px;
+  height: 145px;
+  border: 4px solid var(--blue);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--panel2);
+  box-shadow: 0 0 30px #278bff55;
+}
+header h1 { margin: 18px 0 4px; font-size: 34px; }
+header p { color: var(--muted); margin: 5px; }
+.tag {
+  display: inline-block;
+  padding: 5px 14px;
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  border-radius: 30px;
+  font-size: 13px;
+  margin-top: 12px;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 17px;
+  background: #0c1425;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+nav a { color: var(--muted); font-size: 14px; }
+nav a:hover, .social a:hover { color: var(--blue); }
+section { padding: 38px 0; }
+.section-title {
+  font-size: 23px;
+  margin: 0 0 20px;
+}
+.section-title span { color: var(--blue); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px;
+}
+.card h3 { margin: 0 0 10px; }
+.muted { color: var(--muted); }
+.social {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.social a {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 17px;
+  transition: .2s;
+}
+.social a:hover {
+  border-color: var(--blue);
+  transform: translateY(-3px);
+}
+.social b { color: var(--blue); margin-right: 6px; }
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 10px;
+  text-align: center;
+}
+.stat strong { display: block; font-size: 24px; color: var(--blue); }
+.stat small { color: var(--muted); }
+.club-link, .action {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 14px;
+  background: #17345b;
+  color: #8fcaff;
+  border-radius: 8px;
+}
+.placeholder {
+  color: var(--muted);
+  font-size: 14px;
+  border: 1px dashed #385071;
+  border-radius: 10px;
+  padding: 15px;
+}
+footer {
+  text-align: center;
+  padding: 28px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+@media(max-width:650px) {
+  header { padding-top: 42px; }
+  header h1 { font-size: 27px; }
+  .grid { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: repeat(2,1fr); }
+  nav { gap: 13px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <!-- Thay avatar.jpg bằng ảnh đại diện của bạn sau -->
+  <img class="avatar" src="avatar.jpg" alt="Ảnh đại diện"
+       onerror="this.style.display='none'">
+  <h1>Maid Blue Archive</h1>
+  <p>Welcome to my personal website!</p>
+  <span class="tag">♟ Chess Lover · Gamer · Student</span>
+</header>
+
+<nav>
+  <a href="#about">Giới thiệu</a>
+  <a href="#social">Mạng xã hội</a>
+  <a href="#chess">Chess Corner</a>
+  <a href="#clubs">Câu lạc bộ</a>
+  <a href="#games">Lịch sử đấu</a>
+  <a href="#puzzles">Câu đố</a>
+</nav>
+
+<main class="container">
+
+<section id="about">
+  <h2 class="section-title"><span>01.</span> About Me</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>👤 Thông tin cá nhân</h3>
+      <p><b>Tên hiển thị:</b> Maid Blue Archive</p>
+      <p><b>Nickname:</b> blue-archive-maid</p>
+      <p><b>Sở thích:</b> Chess, Gaming, Music</p>
+    </div>
+    <div class="card">
+      <h3>✨ Một chút về mình</h3>
+      <p class="muted">
+        Chào mừng bạn đến với trang cá nhân của mình!
+        Đây là nơi mình chia sẻ sở thích, hoạt động,
+        những ván cờ và các cộng đồng mình tham gia.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="social">
+  <h2 class="section-title"><span>02.</span> Social Media</h2>
+  <div class="social">
+    <a href="https://www.chess.com/member/blue-archive-maid" target="_blank" rel="noopener"><b>♟</b> Chess.com</a>
+    <a href="https://web.facebook.com/profile.php?id=61572330066852" target="_blank" rel="noopener"><b>f</b> Facebook</a>
+    <a href="https://discord.com/users/1525867155155849347" target="_blank" rel="noopener"><b>◈</b> Discord</a>
+    <a href="https://x.com/qunnguyn736744" target="_blank" rel="noopener"><b>𝕏</b> X</a>
+    <a href="https://www.twitch.tv/hoshinotakanashi2022012" target="_blank" rel="noopener"><b>◉</b> Twitch</a>
+    <a href="https://www.pixiv.net/en/users/131022434" target="_blank" rel="noopener"><b>P</b> Pixiv</a>
+  </div>
+</section>
+
+<section id="chess">
+  <h2 class="section-title"><span>03.</span> Chess Corner</h2>
+  <div class="stat-grid">
+    <div class="stat"><strong>--</strong><small>Rapid Rating</small></div>
+    <div class="stat"><strong>--</strong><small>Blitz Rating</small></div>
+    <div class="stat"><strong>--</strong><small>Bullet Rating</small></div>
+    <div class="stat"><strong>--</strong><small>Chess Streak</small></div>
+  </div>
+  <div class="grid" style="margin-top:18px">
+    <div class="card">
+      <h3>🏅 Thành tích & huy chương</h3>
+      <p class="muted">Thông tin thành tích sẽ được bổ sung sau.</p>
+    </div>
+    <div class="card">
+      <h3>♟ Hồ sơ Chess.com</h3>
+      <p class="muted">Xem hồ sơ và thống kê cờ vua của mình.</p>
+      <a class="action" href="https://www.chess.com/member/blue-archive-maid" target="_blank" rel="noopener">Mở hồ sơ ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="clubs">
+  <h2 class="section-title"><span>04.</span> Club Leaderboards</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>♟ Team Chess 9C</h3>
+      <p class="muted">Bảng xếp hạng thành viên và hoạt động câu lạc bộ.</p>
+      <div class="placeholder">Đang chờ đường dẫn CLB.</div>
+    </div>
+    <div class="card">
+      <h3>♟ Thí Vua Lấy Tốt</h3>
+      <p class="muted">Bảng xếp hạng thành viên và hoạt động câu lạc bộ.</p>
+      <div class="placeholder">Đang chờ đường dẫn CLB.</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>👥 Friends Leaderboard</h3>
+    <p class="muted">Bảng xếp hạng bạn bè sẽ được xây dựng khi có danh sách tài khoản.</p>
+  </div>
+</section>
+
+<section id="games">
+  <h2 class="section-title"><span>05.</span> Game History</h2>
+  <div class="card">
+    <h3>♜ Lịch sử các ván đấu</h3>
+    <p class="muted">
+      Các ván Rapid, Blitz và Bullet sẽ được hiển thị
+      cùng đối thủ, kết quả và liên kết xem lại.
+    </p>
+    <div class="placeholder">Đang chờ kết nối dữ liệu Chess.com.</div>
+  </div>
+</section>
+
+<section id="puzzles">
+  <h2 class="section-title"><span>06.</span> Chess Puzzles</h2>
+  <div class="card">
+    <h3>🧩 Thử thách cờ vua</h3>
+    <p class="muted">
+      Khu vực câu đố chiến thuật dành cho khách truy cập.
+      Hãy thử sức với những bài toán cờ vua!
+    </p>
+    <a class="action" href="https://www.chess.com/puzzles" target="_blank" rel="noopener">Thử giải câu đố ↗</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Maid Blue Archive</p>
+  <p>Thank you for visiting my website ♡</p>
+</footer>
+
+</body>
+</html>
