@@ -4,155 +4,271 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="Maid Blue Archive - Personal Website">
 <title>Maid Blue Archive | Personal Bio</title>
-<meta name="description" content="Trang giới thiệu cá nhân của Maid Blue Archive.">
+
 <style>
 :root {
-  --bg: #080d19;
-  --panel: #111b30;
-  --panel2: #17243c;
-  --blue: #42a5ff;
-  --text: #edf4ff;
-  --muted: #9baec9;
-  --border: #263b5c;
+  --bg:#080d19;
+  --panel:#111b30;
+  --panel2:#17243c;
+  --blue:#42a5ff;
+  --text:#edf4ff;
+  --muted:#9baec9;
+  --border:#263b5c;
 }
-* { box-sizing: border-box; }
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.65;
 }
-a { color: inherit; text-decoration: none; }
-.container {
-  width: min(1120px, 92%);
-  margin: auto;
-}
+a {color:inherit;text-decoration:none}
+button,input {font:inherit}
+.container {width:min(1100px,92%);margin:auto}
 header {
-  text-align: center;
-  padding: 65px 15px 35px;
-  background: linear-gradient(180deg,#142b4b,#080d19);
+  text-align:center;
+  padding:60px 15px 40px;
+  background:linear-gradient(180deg,#142b4b,#080d19);
 }
 .avatar {
-  width: 145px;
-  height: 145px;
-  border: 4px solid var(--blue);
-  border-radius: 50%;
-  object-fit: cover;
-  background: var(--panel2);
-  box-shadow: 0 0 30px #278bff55;
+  width:150px;height:150px;
+  border:4px solid var(--blue);
+  border-radius:50%;
+  object-fit:cover;
+  box-shadow:0 0 30px #278bff66;
 }
-header h1 { margin: 18px 0 4px; font-size: 34px; }
-header p { color: var(--muted); margin: 5px; }
+header h1 {font-size:34px;margin:15px 0 3px}
+header p {color:var(--muted);margin:5px}
 .tag {
-  display: inline-block;
-  padding: 5px 14px;
-  border: 1px solid var(--blue);
-  color: var(--blue);
-  border-radius: 30px;
-  font-size: 13px;
-  margin-top: 12px;
+  display:inline-block;
+  padding:5px 15px;
+  border:1px solid var(--blue);
+  border-radius:30px;
+  color:var(--blue);
+  font-size:13px;
 }
 nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 22px;
-  padding: 17px;
-  background: #0c1425;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  display:flex;justify-content:center;
+  flex-wrap:wrap;gap:22px;
+  padding:16px;
+  background:#0c1425;
+  border-block:1px solid var(--border);
+  position:sticky;top:0;z-index:10;
 }
-nav a { color: var(--muted); font-size: 14px; }
-nav a:hover, .social a:hover { color: var(--blue); }
-section { padding: 38px 0; }
-.section-title {
-  font-size: 23px;
-  margin: 0 0 20px;
-}
-.section-title span { color: var(--blue); }
+nav a {font-size:14px;color:var(--muted)}
+nav a:hover {color:var(--blue)}
+section {padding:42px 0}
+.section-title {font-size:24px;margin:0 0 22px}
+.section-title span {color:var(--blue)}
 .grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 18px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
 }
 .card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 22px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
 }
-.card h3 { margin: 0 0 10px; }
-.muted { color: var(--muted); }
+.card h3 {margin:0 0 12px}
+.muted {color:var(--muted)}
+.action {
+  display:inline-block;
+  margin-top:12px;
+  padding:9px 15px;
+  background:#17345b;
+  color:#a4d4ff;
+  border-radius:9px;
+}
+.action:hover {background:#245184}
+
+/* SOCIAL ICONS */
 .social {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px;
 }
 .social a {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 17px;
-  transition: .2s;
+  width:60px;height:60px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#202638;
+  border:1px solid #303c55;
+  border-radius:50%;
+  transition:.25s;
 }
 .social a:hover {
-  border-color: var(--blue);
-  transform: translateY(-3px);
+  transform:translateY(-5px);
+  border-color:var(--blue);
+  box-shadow:0 0 18px #42a5ff66;
 }
-.social b { color: var(--blue); margin-right: 6px; }
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 12px;
+.social img {width:27px;height:27px;object-fit:contain}
+
+/* MUSIC */
+.music-card {
+  background:linear-gradient(145deg,#142b4b,#111b30);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
 }
-.stat {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px 10px;
-  text-align: center;
+.music-top {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-bottom:20px;
 }
-.stat strong { display: block; font-size: 24px; color: var(--blue); }
-.stat small { color: var(--muted); }
-.club-link, .action {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 9px 14px;
-  background: #17345b;
-  color: #8fcaff;
-  border-radius: 8px;
+.album {
+  width:100px;height:100px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#245184,#111b30);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+  flex-shrink:0;
+}
+.track-info {min-width:0}
+.track-info h3 {margin:0;font-size:20px}
+.track-info p {margin:4px 0;color:var(--muted)}
+.player-frame {
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  border-radius:12px;
+  background:#000;
+  margin:10px 0;
+}
+.music-buttons {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:13px;
+  margin:15px 0;
+}
+.music-buttons button {
+  border:1px solid var(--border);
+  background:#1a2d4b;
+  color:white;
+  border-radius:50%;
+  width:45px;height:45px;
+  cursor:pointer;
+  font-size:18px;
+}
+.music-buttons button.main {
+  width:56px;height:56px;
+  background:var(--blue);
+  color:#061326;
+  font-size:22px;
+}
+.music-buttons button:hover {filter:brightness(1.2)}
+.playlist {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:18px;
+}
+.song {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  padding:12px;
+  border:1px solid var(--border);
+  background:#101c30;
+  color:var(--text);
+  border-radius:10px;
+  cursor:pointer;
+}
+.song.active {
+  border-color:var(--blue);
+  background:#17345b;
+}
+.song-number {color:var(--blue);font-weight:bold}
+.song small {display:block;color:var(--muted)}
+.spotify {
+  margin-top:20px;
+  padding:20px;
+  border-radius:15px;
+  background:#101e19;
+  border:1px solid #28543a;
+}
+.spotify h3 {color:#1ed760;margin-top:0}
+.search-row {
+  display:flex;
+  gap:9px;
+  margin-top:12px;
+}
+.search-row input {
+  min-width:0;flex:1;
+  padding:12px;
+  border-radius:9px;
+  border:1px solid #38664a;
+  background:#0b1710;
+  color:white;
+  outline:none;
+}
+.search-row button {
+  border:0;border-radius:9px;
+  background:#1ed760;color:#07140b;
+  padding:0 17px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.hint {font-size:12px;color:#a9c7b1}
+
+/* CHESS */
+.club-card {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.club-card .club-label {
+  font-size:12px;
+  color:var(--blue);
+  letter-spacing:1px;
 }
 .placeholder {
-  color: var(--muted);
-  font-size: 14px;
-  border: 1px dashed #385071;
-  border-radius: 10px;
-  padding: 15px;
+  padding:13px;
+  border:1px dashed #385071;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:14px;
 }
 footer {
-  text-align: center;
-  padding: 28px;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  border-top:1px solid var(--border);
 }
 @media(max-width:650px) {
-  header { padding-top: 42px; }
-  header h1 { font-size: 27px; }
-  .grid { grid-template-columns: 1fr; }
-  .stat-grid { grid-template-columns: repeat(2,1fr); }
-  nav { gap: 13px; }
+  header {padding-top:40px}
+  header h1 {font-size:27px}
+  .grid {grid-template-columns:1fr}
+  nav {gap:12px}
+  nav a {font-size:12px}
+  .music-top {align-items:flex-start}
+  .album {width:75px;height:75px}
+  .search-row {flex-direction:column}
+  .search-row button {padding:12px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <!-- Thay avatar.jpg bằng ảnh đại diện của bạn sau -->
-  <img class="avatar" src="avatar.jpg" alt="Ảnh đại diện"
-       onerror="this.style.display='none'">
+  <img class="avatar" src="avatar.jpg" alt="Maid Blue Archive"
+       onerror="this.src='https://placehold.co/300x300/142b4b/42a5ff?text=MAID'">
   <h1>Maid Blue Archive</h1>
   <p>Welcome to my personal website!</p>
   <span class="tag">♟ Chess Lover · Gamer · Student</span>
@@ -161,6 +277,7 @@ footer {
 <nav>
   <a href="#about">Giới thiệu</a>
   <a href="#social">Mạng xã hội</a>
+  <a href="#music">Âm nhạc</a>
   <a href="#chess">Chess Corner</a>
   <a href="#clubs">Câu lạc bộ</a>
   <a href="#games">Lịch sử đấu</a>
@@ -169,100 +286,222 @@ footer {
 
 <main class="container">
 
+<!-- 01 ABOUT -->
 <section id="about">
-  <h2 class="section-title"><span>01.</span> About Me</h2>
+  <h2 class="section-title"><span>01.</span> Giới thiệu</h2>
   <div class="grid">
     <div class="card">
       <h3>👤 Thông tin cá nhân</h3>
-      <p><b>Tên hiển thị:</b> Maid Blue Archive</p>
-      <p><b>Nickname:</b> blue-archive-maid</p>
+      <p><b>Tên:</b> Maid Blue Archive</p>
+      <p><b>Chess.com:</b> blue-archive-maid</p>
       <p><b>Sở thích:</b> Chess, Gaming, Music</p>
     </div>
     <div class="card">
-      <h3>✨ Một chút về mình</h3>
+      <h3>✨ About Me</h3>
       <p class="muted">
         Chào mừng bạn đến với trang cá nhân của mình!
-        Đây là nơi mình chia sẻ sở thích, hoạt động,
-        những ván cờ và các cộng đồng mình tham gia.
+        Đây là nơi chia sẻ sở thích, âm nhạc,
+        hoạt động cờ vua và những cộng đồng mình tham gia.
       </p>
     </div>
   </div>
 </section>
 
+<!-- 02 SOCIAL -->
 <section id="social">
   <h2 class="section-title"><span>02.</span> Social Media</h2>
   <div class="social">
-    <a href="https://www.chess.com/member/blue-archive-maid" target="_blank" rel="noopener"><b>♟</b> Chess.com</a>
-    <a href="https://web.facebook.com/profile.php?id=61572330066852" target="_blank" rel="noopener"><b>f</b> Facebook</a>
-    <a href="https://discord.com/users/1525867155155849347" target="_blank" rel="noopener"><b>◈</b> Discord</a>
-    <a href="https://x.com/qunnguyn736744" target="_blank" rel="noopener"><b>𝕏</b> X</a>
-    <a href="https://www.twitch.tv/hoshinotakanashi2022012" target="_blank" rel="noopener"><b>◉</b> Twitch</a>
-    <a href="https://www.pixiv.net/en/users/131022434" target="_blank" rel="noopener"><b>P</b> Pixiv</a>
+
+    <a href="https://www.chess.com/member/blue-archive-maid"
+       target="_blank" rel="noopener" title="Chess.com">
+      <img src="https://cdn.simpleicons.org/chessdotcom/81B64C" alt="Chess.com">
+    </a>
+
+    <a href="https://web.facebook.com/profile.php?id=61572330066852"
+       target="_blank" rel="noopener" title="Facebook">
+      <img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook">
+    </a>
+
+    <a href="https://x.com/qunnguyn736744"
+       target="_blank" rel="noopener" title="X">
+      <img src="https://cdn.simpleicons.org/x/FFFFFF" alt="X">
+    </a>
+
+    <a href="https://discord.com/users/1525867155155849347"
+       target="_blank" rel="noopener" title="Discord">
+      <img src="https://cdn.simpleicons.org/discord/5865F2" alt="Discord">
+    </a>
+
+    <a href="https://www.twitch.tv/hoshinotakanashi2022012"
+       target="_blank" rel="noopener" title="Twitch">
+      <img src="https://cdn.simpleicons.org/twitch/9146FF" alt="Twitch">
+    </a>
+
+    <a href="https://www.pixiv.net/en/users/131022434"
+       target="_blank" rel="noopener" title="Pixiv">
+      <img src="https://cdn.simpleicons.org/pixiv/0096FA" alt="Pixiv">
+    </a>
+
   </div>
 </section>
 
+<!-- 03 MUSIC -->
+<section id="music">
+  <h2 class="section-title"><span>03.</span> Music Corner</h2>
+
+  <div class="music-card">
+    <div class="music-top">
+      <div class="album">♫</div>
+      <div class="track-info">
+        <h3 id="songTitle">Yêu 5</h3>
+        <p id="songArtist">YouTube Music Player</p>
+        <span class="tag">MY PLAYLIST</span>
+      </div>
+    </div>
+
+    <div id="yt-player" class="player-frame"></div>
+
+    <div class="music-buttons">
+      <button onclick="previousSong()" title="Bài trước">⏮</button>
+      <button class="main" onclick="toggleMusic()" id="playButton"
+              title="Phát hoặc tạm dừng">▶</button>
+      <button onclick="nextSong()" title="Bài tiếp">⏭</button>
+    </div>
+
+    <h3>♫ Danh sách phát</h3>
+    <div class="playlist" id="playlist"></div>
+
+    <div class="spotify">
+      <h3>🟢 Spotify Search</h3>
+      <p class="muted">
+        Tìm kiếm bài hát, album hoặc nghệ sĩ yêu thích trên Spotify.
+      </p>
+      <form class="search-row" id="spotifyForm">
+        <input id="spotifyInput" type="search"
+               placeholder="Nhập tên bài hát hoặc nghệ sĩ..."
+               required>
+        <button type="submit">Tìm kiếm</button>
+      </form>
+      <p class="hint">
+        Kết quả sẽ được mở trên trang Spotify trong tab mới.
+      </p>
+      <a href="https://open.spotify.com/" target="_blank"
+         rel="noopener" class="action">Mở Spotify ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CHESS CORNER -->
 <section id="chess">
-  <h2 class="section-title"><span>03.</span> Chess Corner</h2>
-  <div class="stat-grid">
-    <div class="stat"><strong>--</strong><small>Rapid Rating</small></div>
-    <div class="stat"><strong>--</strong><small>Blitz Rating</small></div>
-    <div class="stat"><strong>--</strong><small>Bullet Rating</small></div>
-    <div class="stat"><strong>--</strong><small>Chess Streak</small></div>
-  </div>
-  <div class="grid" style="margin-top:18px">
-    <div class="card">
-      <h3>🏅 Thành tích & huy chương</h3>
-      <p class="muted">Thông tin thành tích sẽ được bổ sung sau.</p>
-    </div>
-    <div class="card">
-      <h3>♟ Hồ sơ Chess.com</h3>
-      <p class="muted">Xem hồ sơ và thống kê cờ vua của mình.</p>
-      <a class="action" href="https://www.chess.com/member/blue-archive-maid" target="_blank" rel="noopener">Mở hồ sơ ↗</a>
-    </div>
-  </div>
-</section>
+  <h2 class="section-title"><span>04.</span> Chess Corner</h2>
 
-<section id="clubs">
-  <h2 class="section-title"><span>04.</span> Club Leaderboards</h2>
   <div class="grid">
     <div class="card">
-      <h3>♟ Team Chess 9C</h3>
-      <p class="muted">Bảng xếp hạng thành viên và hoạt động câu lạc bộ.</p>
-      <div class="placeholder">Đang chờ đường dẫn CLB.</div>
+      <h3>♟ Hồ sơ Chess.com</h3>
+      <p class="muted">
+        Ghé thăm hồ sơ cá nhân, xem hoạt động và thành tích cờ vua.
+      </p>
+      <a class="action"
+         href="https://www.chess.com/member/blue-archive-maid"
+         target="_blank" rel="noopener">Mở hồ sơ ↗</a>
     </div>
+
     <div class="card">
-      <h3>♟ Thí Vua Lấy Tốt</h3>
-      <p class="muted">Bảng xếp hạng thành viên và hoạt động câu lạc bộ.</p>
-      <div class="placeholder">Đang chờ đường dẫn CLB.</div>
+      <h3>🏅 Thành tích cá nhân</h3>
+      <p class="muted">
+        Nơi lưu giữ những dấu mốc và thành tích đáng nhớ.
+      </p>
+      <div class="placeholder">
+        Thành tích sẽ được bổ sung sau.
+      </div>
     </div>
   </div>
+</section>
+
+<!-- 05 CLUBS -->
+<section id="clubs">
+  <h2 class="section-title"><span>05.</span> Club Leaderboards</h2>
+
+  <div class="grid">
+
+    <div class="card club-card">
+      <div>
+        <span class="club-label">CHESS.COM CLUB</span>
+        <h3>♟ Thí Vua Lấy Tốt</h3>
+        <p class="muted">
+          Câu lạc bộ cờ vua Thí Vua Lấy Tốt.
+        </p>
+        <div class="placeholder">
+          Khu vực bảng xếp hạng thành viên.
+          Dữ liệu đang chờ tích hợp.
+        </div>
+      </div>
+      <a class="action"
+         href="https://www.chess.com/club/thi-vua-lay-tot-tungjohn-playing-chess"
+         target="_blank" rel="noopener">Truy cập câu lạc bộ ↗</a>
+    </div>
+
+    <div class="card club-card">
+      <div>
+        <span class="club-label">CHESS.COM CLUB</span>
+        <h3>♟ Team Chess 9C</h3>
+        <p class="muted">
+          Câu lạc bộ Team Chess 9C.
+        </p>
+        <div class="placeholder">
+          Khu vực bảng xếp hạng thành viên.
+          Dữ liệu đang chờ tích hợp.
+        </div>
+      </div>
+      <a class="action"
+         href="https://www.chess.com/club/teamchess8cpdl"
+         target="_blank" rel="noopener">Truy cập câu lạc bộ ↗</a>
+    </div>
+
+  </div>
+
   <div class="card" style="margin-top:18px">
     <h3>👥 Friends Leaderboard</h3>
-    <p class="muted">Bảng xếp hạng bạn bè sẽ được xây dựng khi có danh sách tài khoản.</p>
-  </div>
-</section>
-
-<section id="games">
-  <h2 class="section-title"><span>05.</span> Game History</h2>
-  <div class="card">
-    <h3>♜ Lịch sử các ván đấu</h3>
     <p class="muted">
-      Các ván Rapid, Blitz và Bullet sẽ được hiển thị
-      cùng đối thủ, kết quả và liên kết xem lại.
+      Bảng xếp hạng bạn bè trên Chess.com.
     </p>
-    <div class="placeholder">Đang chờ kết nối dữ liệu Chess.com.</div>
+    <div class="placeholder">
+      Danh sách người chơi sẽ được bổ sung.
+      Khi có dữ liệu, nhấn tên người chơi để mở hồ sơ Chess.com.
+    </div>
   </div>
 </section>
 
+<!-- 06 GAME HISTORY -->
+<section id="games">
+  <h2 class="section-title"><span>06.</span> Game History</h2>
+
+  <div class="card">
+    <h3>♜ Lịch sử ván đấu</h3>
+    <p class="muted">
+      Xem lại các trận đấu Rapid, Blitz và Bullet của mình.
+    </p>
+    <a class="action"
+       href="https://www.chess.com/games/archive/blue-archive-maid"
+       target="_blank" rel="noopener">Xem lịch sử ván đấu ↗</a>
+    <div class="placeholder" style="margin-top:15px">
+      Danh sách ván đấu chi tiết và kết quả sẽ được tích hợp ở phiên bản tiếp theo.
+    </div>
+  </div>
+</section>
+
+<!-- 07 PUZZLES -->
 <section id="puzzles">
-  <h2 class="section-title"><span>06.</span> Chess Puzzles</h2>
+  <h2 class="section-title"><span>07.</span> Chess Puzzles</h2>
+
   <div class="card">
     <h3>🧩 Thử thách cờ vua</h3>
     <p class="muted">
-      Khu vực câu đố chiến thuật dành cho khách truy cập.
-      Hãy thử sức với những bài toán cờ vua!
+      Thử sức với những câu đố chiến thuật và rèn luyện tư duy.
     </p>
-    <a class="action" href="https://www.chess.com/puzzles" target="_blank" rel="noopener">Thử giải câu đố ↗</a>
+    <a class="action"
+       href="https://www.chess.com/puzzles"
+       target="_blank" rel="noopener">Giải câu đố trên Chess.com ↗</a>
   </div>
 </section>
 
@@ -272,6 +511,130 @@ footer {
   <p>© 2026 Maid Blue Archive</p>
   <p>Thank you for visiting my website ♡</p>
 </footer>
+
+<script>
+/* YOUTUBE PLAYLIST */
+
+const songs = [
+  {title:"Yêu 5", artist:"YouTube", id:"gfMTzuzJqyg"},
+  {title:"Monody", artist:"YouTube", id:"B7xai5u_tnk"},
+  {title:"Ghen", artist:"YouTube", id:"zE4Xr74PSBw"},
+  {title:"Shape of You", artist:"YouTube", id:"0ovFGY_xvFk"},
+  {title:"Monster", artist:"YouTube", id:"ritnXLZHgmc"}
+];
+
+let currentSong = 0;
+let player = null;
+let playerReady = false;
+
+function renderPlaylist() {
+  const list = document.getElementById("playlist");
+  list.innerHTML = "";
+
+  songs.forEach((song,index) => {
+    const button = document.createElement("button");
+    button.className = "song" + (index === currentSong ? " active" : "");
+    button.innerHTML = `
+      <span class="song-number">${String(index+1).padStart(2,"0")}</span>
+      <span>${song.title}<small>${song.artist}</small></span>
+    `;
+    button.addEventListener("click",() => playSong(index));
+    list.appendChild(button);
+  });
+}
+
+function updateSong() {
+  document.getElementById("songTitle").textContent =
+    songs[currentSong].title;
+  document.getElementById("songArtist").textContent =
+    "Track " + (currentSong+1) + " / " + songs.length;
+  document.getElementById("playButton").textContent = "▶";
+  renderPlaylist();
+}
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player("yt-player", {
+    width:"100%",
+    height:"100%",
+    videoId:songs[0].id,
+    playerVars:{
+      playsinline:1,
+      rel:0
+    },
+    events:{
+      onReady:function() {
+        playerReady = true;
+      },
+      onStateChange:function(event) {
+        if(event.data === YT.PlayerState.ENDED) {
+          nextSong();
+        }
+        if(event.data === YT.PlayerState.PLAYING) {
+          document.getElementById("playButton").textContent = "Ⅱ";
+        }
+        if(event.data === YT.PlayerState.PAUSED) {
+          document.getElementById("playButton").textContent = "▶";
+        }
+      }
+    }
+  });
+}
+
+function playSong(index) {
+  if(!playerReady) {
+    alert("Trình phát đang tải. Bạn hãy thử lại sau một chút nhé!");
+    return;
+  }
+
+  currentSong = (index + songs.length) % songs.length;
+  updateSong();
+  player.loadVideoById(songs[currentSong].id);
+}
+
+function nextSong() {
+  playSong((currentSong+1)%songs.length);
+}
+
+function previousSong() {
+  playSong((currentSong-1+songs.length)%songs.length);
+}
+
+function toggleMusic() {
+  if(!playerReady) {
+    alert("Trình phát đang tải. Vui lòng thử lại sau!");
+    return;
+  }
+
+  const state = player.getPlayerState();
+
+  if(state === YT.PlayerState.PLAYING) {
+    player.pauseVideo();
+  } else {
+    player.playVideo();
+  }
+}
+
+/* SPOTIFY SEARCH */
+
+document.getElementById("spotifyForm").addEventListener("submit",function(event) {
+  event.preventDefault();
+
+  const query = document.getElementById("spotifyInput").value.trim();
+
+  if(!query) return;
+
+  const url = "https://open.spotify.com/search/" + encodeURIComponent(query);
+  window.open(url,"_blank","noopener");
+});
+
+/* LOAD YOUTUBE API */
+
+renderPlaylist();
+
+const youtubeScript = document.createElement("script");
+youtubeScript.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(youtubeScript);
+</script>
 
 </body>
 </html>
