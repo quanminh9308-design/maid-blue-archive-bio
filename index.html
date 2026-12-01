@@ -1,517 +1,1277 @@
 <!DOCTYPE html>
+
 <html lang="vi">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Welcome to my bio</title>
+
+<title>Đậu Đức Cao | Bio</title>
+
 <meta name="description" content="Trang cá nhân của Đậu Đức Cao - Chess.com">
+
 <style>
+
 :root{
-  --bg:#07111f;--panel:#101e31;--panel2:#142640;--line:#263c58;
-  --blue:#38bdf8;--cyan:#7dd3fc;--green:#1ed760;--text:#eaf3ff;--muted:#9db1ca;
+
+--bg:#07111f;--panel:#101e31;--panel2:#142640;--line:#263c58;
+
+--blue:#55aaff;--cyan:#68d7ef;--text:#eaf3ff;--muted:#9db1ca;
+
 }
+
 *{box-sizing:border-box}
+
 body{
-  margin:0;
-  background:
-    radial-gradient(circle at 18% 12%, #2b3a78 0%, transparent 45%),
-    radial-gradient(circle at 82% 20%, #0e4c78 0%, transparent 48%),
-    radial-gradient(circle at 50% 85%, #1d2454 0%, #060d18 75%);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  min-height:100vh;
+
+margin:0;background:radial-gradient(circle at top,#142b49 0,#07111f 48%);
+
+color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
+
 }
+
 a{color:var(--cyan);text-decoration:none}
+
 a:hover{color:white}
 
 header{
-  padding:22px 24px;
-  border-bottom:1px solid var(--line);
-  background:#091626d9;
-  text-align:center;
+
+padding:22px 24px;border-bottom:1px solid var(--line);
+
+background:#091626d9;text-align:center;
+
 }
-header h1{margin:0 0 18px;font-size:27px;letter-spacing:1.5px}
-.top-avatar{
-  width:110px;height:110px;border-radius:50%;object-fit:cover;
-  border:3px solid var(--blue);box-shadow:0 0 16px #38bdf866;
-  background:var(--panel2);display:block;margin:0 auto 10px;
-}
-.top-nick{font-size:18px;font-weight:bold;color:var(--cyan)}
+
+header h1{margin:0;font-size:27px;letter-spacing:2px}
+
+header p{margin:8px 0 0;color:var(--muted)}
 
 .layout{
-  width:min(1500px,96%);margin:22px auto;
-  display:grid;grid-template-columns:245px minmax(400px,1fr) 300px;
-  gap:18px;align-items:start;
+
+width:min(1500px,96%);margin:22px auto;
+
+display:grid;grid-template-columns:245px minmax(400px,1fr) 300px;
+
+gap:18px;align-items:start;
+
 }
+
 .panel{
-  background:linear-gradient(145deg,#13243ae6,#0d192ae6);
-  border:1px solid var(--line);border-radius:17px;padding:17px;
-  box-shadow:0 10px 30px #0003;margin-bottom:16px;
+
+background:linear-gradient(145deg,#13243a,#0d192a);
+
+border:1px solid var(--line);border-radius:17px;padding:17px;
+
+box-shadow:0 10px 30px #0003;margin-bottom:16px;
+
 }
+
 .panel h2{font-size:17px;margin:0 0 14px;color:var(--cyan)}
+
+.panel h3{font-size:14px;margin:0 0 9px}
+
 .muted{color:var(--muted);font-size:13px;line-height:1.5}
+
 .profile{text-align:center}
+
 .avatar{
-  width:145px;height:145px;border-radius:50%;object-fit:cover;
-  border:3px solid var(--blue);box-shadow:0 0 18px #38bdf866;
-  background:var(--panel2);
+
+width:145px;height:145px;border-radius:50%;object-fit:cover;
+
+border:3px solid var(--blue);background:var(--panel2);
+
 }
+
 .name{font-size:20px;font-weight:bold;margin:13px 0 5px}
+
 .info{text-align:left;margin-top:18px;line-height:1.9;font-size:14px}
+
 .info b{color:var(--cyan)}
 
-.badge-link{
-  display:inline-block;padding:10px 13px;border-radius:10px;
-  background:#1d4168;border:1px solid #3975ae;margin-top:9px;
-  color:#fff;font-size:13px;
-}
-.badge-link:hover{background:#28609a;color:#fff}
-.chat-link{
-  display:block;width:fit-content;margin:8px auto 0;
-  padding:8px 13px;border-radius:10px;
-  background:var(--panel2);border:1px solid var(--line);
-  color:var(--cyan);font-size:13px;font-weight:bold;
-}
-.chat-link:hover{background:#1b304b;color:#fff}
-
 .socials{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+
 .socials a{
-  height:48px;border-radius:12px;background:#132b47;
-  display:grid;place-items:center;border:1.5px solid #38bdf8;
+
+height:48px;border-radius:12px;background:#1b304b;
+
+display:grid;place-items:center;border:1px solid var(--line);
+
 }
-.socials a img{width:23px;height:23px;object-fit:contain;display:block}
+
+.socials img{width:23px;height:23px}
 
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+
 .stat{
-  padding:14px 8px;text-align:center;border-radius:13px;
-  background:var(--panel2);border:1px solid var(--line);
+
+padding:14px 8px;text-align:center;border-radius:13px;
+
+background:var(--panel2);border:1px solid var(--line);
+
 }
+
 .stat .label{font-size:12px;color:var(--muted)}
+
 .stat .value{font-size:23px;font-weight:bold;color:#fff;margin-top:8px}
 
+.stat small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+
 .action-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+
 .action{
-  display:block;text-align:center;padding:13px 8px;border-radius:12px;
-  background:var(--panel2);border:1px solid var(--line);font-size:13px;
+
+display:block;text-align:center;padding:13px 8px;border-radius:12px;
+
+background:var(--panel2);border:1px solid var(--line);font-size:13px;
+
 }
+
 .action span{display:block;font-size:23px;margin-bottom:6px}
+
 .game-list{display:grid;gap:9px}
+
 .game{
-  background:var(--panel2);border:1px solid var(--line);
-  border-radius:11px;padding:11px;font-size:13px;line-height:1.5;
+
+background:var(--panel2);border:1px solid var(--line);
+
+border-radius:11px;padding:11px;font-size:13px;line-height:1.5;
+
 }
+
 .game a{font-weight:bold}
 
-.music-controls{display:flex;gap:9px;justify-content:center;margin:12px 0 6px;flex-wrap:wrap}
-.music-controls button{
-  border:1px solid #38bdf8;background:#163659;color:white;
-  padding:9px 14px;border-radius:10px;cursor:pointer;font-size:13px;
-}
-.music-controls button:hover{background:#215082}
-#musicTitle{text-align:center;color:var(--cyan);font-size:14px;font-weight:bold;min-height:24px}
-#musicStatus{text-align:center;color:var(--muted);font-size:12px;min-height:18px;margin-top:4px}
+.badge-link{
 
-.seek-slider{width:100%;cursor:pointer;margin-top:10px}
-.seek-time{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+display:inline-block;padding:10px 13px;border-radius:10px;
 
-.search-box{
-  display:flex;align-items:center;background:#0a1524;
-  border:1.5px solid #2b4c70;border-radius:999px;padding:2px 14px;margin-bottom:12px;
-}
-.search-box input{
-  width:100%;border:0;background:transparent;color:white;
-  padding:10px 6px;outline:none;font-size:13px;
-}
-.search-clear{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px}
+background:#1d4168;border:1px solid #3975ae;margin-top:7px;
 
-.track-results{display:grid;gap:8px;max-height:320px;overflow-y:auto}
-.track-card{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:9px 11px;border-radius:12px;background:#0b1728;border:1px solid #1e334d;
-}
-.track-card.playing{border-color:var(--green);background:#152c49}
-.track-title{font-size:13px;font-weight:bold;color:#fff}
-.track-sub{font-size:11px;color:var(--muted);margin-top:2px}
-.track-play-btn{
-  width:34px;height:34px;border-radius:50%;border:0;
-  background:var(--green);color:#06110a;font-weight:bold;cursor:pointer;
 }
 
-.mini-now{
-  margin-top:10px;padding:10px 12px;border-radius:12px;
-  background:#091423;border:1px solid var(--line);display:none;
+.music-controls{display:flex;gap:9px;justify-content:center;margin:12px 0}
+
+.music-controls button,.btn{
+
+border:1px solid #3975ae;background:#1d4168;color:white;
+
+padding:10px 15px;border-radius:10px;cursor:pointer;font-size:14px;
+
 }
-.mini-now.show{display:block}
-.mini-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.mini-btn{
-  border:1px solid #38bdf8;background:#163659;color:#fff;
-  border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;
+
+.music-controls button:hover,.btn:hover{background:#28609a}
+
+#musicTitle{text-align:center;color:var(--cyan);font-size:13px;min-height:34px}
+
+#youtubePlayer{position:absolute;width:1px;height:1px;left:-9999px;top:-9999px}
+
+input{
+
+width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);
+
+background:#081525;color:white;margin:6px 0 10px;outline:none;
+
 }
+
+input:focus{border-color:var(--blue)}
+
+.spotify-frame{width:100%;height:152px;border:0;border-radius:12px;margin-top:10px}
 
 .club{
-  display:flex;align-items:center;gap:12px;padding:11px;
-  background:var(--panel2);border-radius:12px;margin:9px 0;
-  border:1px solid var(--line);color:white;
+
+display:flex;align-items:center;gap:12px;padding:11px;
+
+background:var(--panel2);border-radius:12px;margin:9px 0;
+
+border:1px solid var(--line);color:white;
+
 }
-.club img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#0b1829}
+
+.club img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+
 .club span{font-size:13px;font-weight:bold}
+
+.chat-wrap{width:min(1500px,96%);margin:0 auto 30px}
+
+.chat-log{
+
+height:280px;overflow-y:auto;background:#081525;
+
+border:1px solid var(--line);border-radius:12px;padding:12px;
+
+}
+
+.chat-message{padding:9px 10px;border-bottom:1px solid #20334a;font-size:13px;line-height:1.5}
+
+.chat-message strong{color:var(--cyan)}
+
+.chat-form{display:flex;gap:8px;margin-top:10px}
+
+.chat-form input{margin:0}
+
+.chat-form button{white-space:nowrap}
+
+#chatStatus{margin:7px 0;color:var(--muted);font-size:12px}
 
 footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 
+#snakeFrame{width:100%;height:430px;border:0;border-radius:12px;background:#fff}
+
 @media(max-width:1050px){
- .layout{grid-template-columns:220px minmax(0,1fr)}
- .right-col{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
- .right-col .panel{margin:0}
+
+.layout{grid-template-columns:220px minmax(0,1fr)}
+
+.right-col{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+
+.right-col .panel{margin:0}
+
 }
+
 @media(max-width:700px){
- .layout{display:flex;flex-direction:column}
- .layout>*,.right-col{width:100%}
- .right-col{display:flex;flex-direction:column}
- .stat-grid{grid-template-columns:repeat(2,1fr)}
- header h1{font-size:22px}
+
+.layout{display:flex;flex-direction:column}
+
+.layout>*,.right-col{width:100%}
+
+.right-col{display:flex;flex-direction:column}
+
+.stat-grid{grid-template-columns:repeat(2,1fr)}
+
+.chat-form{flex-direction:column}
+
+header h1{font-size:22px}
+
 }
+
 </style>
+
 </head>
+
 <body>
 
+
+
 <header>
-  <h1>Welcome to my bio</h1>
-  <!-- Thay đường dẫn ảnh của bạn nếu đặt tên khác trên GitHub -->
-  <img class="top-avatar" src="avatar.jpg" alt="Avatar">
-  <div class="top-nick">Blue-Archive-Maid</div>
+
+<h1>ĐẬU ĐỨC CAO</h1>
+
+<p>MY PERSONAL BIO • CHESS • MUSIC • FRIENDS</p>
+
 </header>
 
+
+
 <div class="layout">
-  <aside class="left-col">
-    <section class="panel profile">
-      <!-- Thay đường dẫn ảnh của bạn nếu đặt tên khác trên GitHub -->
-      <img class="avatar" src="avatar.jpg" alt="Ảnh đại diện">
-      <div class="name">Đậu Đức Cao</div>
-      <div class="muted">Chess.com: Blue-Archive-Maid</div>
 
-      <div class="info">
-        <div><b>Name:</b> Đậu Đức Cao</div>
-        <div><b>Birth:</b> 20/02/2012</div>
-        <div><b>Hobby:</b> Chơi cờ, đi chơi xa cùng bạn bè</div>
-      </div>
 
-      <a class="badge-link" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/member/Blue-Archive-Maid">♟ Chess.com Profile</a>
-      <a class="chat-link" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/messages/Blue-Archive-Maid">chat me here</a>
-    </section>
 
-    <section class="panel">
-      <h2>✦ SOCIAL MEDIA</h2>
-      <div class="socials">
-        <a href="https://www.chess.com/member/Blue-Archive-Maid" target="_blank" rel="noopener noreferrer" title="Chess.com"><img src="https://cdn.simpleicons.org/chessdotcom/81B64C" alt="Chess.com"></a>
-        <a href="https://web.facebook.com/profile.php?id=61572330066852" target="_blank" rel="noopener noreferrer" title="Facebook"><img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook"></a>
-        <a href="https://x.com/qunnguyn736744" target="_blank" rel="noopener noreferrer" title="X"><img src="https://cdn.simpleicons.org/x/FFFFFF" alt="X"></a>
-        <a href="https://discord.com/users/1525867155155849347" target="_blank" rel="noopener noreferrer" title="Discord"><img src="https://cdn.simpleicons.org/discord/5865F2" alt="Discord"></a>
-        <a href="https://www.twitch.tv/hoshinotakanashi2022012" target="_blank" rel="noopener noreferrer" title="Twitch"><img src="https://cdn.simpleicons.org/twitch/9146FF" alt="Twitch"></a>
-        <a href="https://www.pixiv.net/en/users/131022434" target="_blank" rel="noopener noreferrer" title="Pixiv"><img src="https://cdn.simpleicons.org/pixiv/0096FA" alt="Pixiv"></a>
-      </div>
-    </section>
-  </aside>
+<!-- CỘT TRÁI: THÔNG TIN CÁ NHÂN -->
 
-  <main class="center-col">
-    <section class="panel">
-      <h2>♟ CHESS STATISTICS</h2>
-      <div class="stat-grid">
-        <div class="stat"><div class="label">DAILY</div><div class="value" id="dailyElo">—</div></div>
-        <div class="stat"><div class="label">RAPID</div><div class="value" id="rapidElo">—</div></div>
-        <div class="stat"><div class="label">BLITZ</div><div class="value" id="blitzElo">—</div></div>
-        <div class="stat"><div class="label">BULLET</div><div class="value" id="bulletElo">—</div></div>
-      </div>
-      <p class="muted" id="eloUpdated">Đang tải dữ liệu Chess.com...</p>
-    </section>
+<aside class="left-col">
 
-    <section class="panel">
-      <h2>🏅 AWARDS & ACHIEVEMENTS</h2>
-      <a class="action" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/member/Blue-Archive-Maid/awards">
-        <span>🏅</span> Xem huy chương và thành tích của tôi trên Chess.com
-      </a>
-    </section>
+<section class="panel profile">
 
-    <section class="panel">
-      <h2>📚 CHESS CORNER</h2>
-      <div class="action-grid">
-        <a class="action" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/member/Blue-Archive-Maid/games"><span>♟</span> Lịch sử ván đấu</a>
-        <a class="action" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/daily"><span>🧩</span> Daily Puzzle</a>
-        <a class="action" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/member/Blue-Archive-Maid"><span>👤</span> Hồ sơ Chess.com</a>
-        <a class="action" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/leaderboard?friendsOnly=1"><span>🏆</span> Bảng xếp hạng bạn bè</a>
-      </div>
-    </section>
+<!-- Đặt avatar.jpg cùng thư mục với index.html -->
 
-    <section class="panel">
-      <h2>🎮 HISTORY GAME</h2>
-      <div id="gamesList" class="game-list"><div class="muted">Đang tải các ván đấu gần đây...</div></div>
-    </section>
-  </main>
+<img class="avatar" src="avatar.jpg" alt="Ảnh đại diện"
 
-  <aside class="right-col">
-    <section class="panel">
-      <h2>♫ MY MUSIC</h2>
-      <div id="musicTitle">Shape of You</div>
-      <div id="musicStatus">Đã tạm dừng</div>
-      <input id="bioSeek" class="seek-slider" type="range" min="0" max="100" step="0.5" value="0">
-      <div class="seek-time"><span id="bioCur">0:00</span><span id="bioTot">3:53</span></div>
-      <div class="music-controls">
-        <button type="button" onclick="toggleBio()">▶ / ⏸</button>
-        <button type="button" onclick="nextBio()">⏭ Bài tiếp</button>
-      </div>
-    </section>
+onerror="this.style.display='none'">
 
-    <section class="panel">
-      <h2>🎧 SPOTIFY PLAYER</h2>
-      <div class="search-box">
-        <input id="searchInput" type="text" placeholder="Bạn muốn phát nội dung gì" autocomplete="off">
-        <button class="search-clear" type="button" onclick="clearSearch()">✕</button>
-      </div>
-      <div id="searchResults" class="track-results"></div>
-      <div id="miniNow" class="mini-now">
-        <div class="mini-row">
-          <div>
-            <div id="miniTitle" class="track-title">—</div>
-            <div id="miniStatus" class="track-sub">Đang phát</div>
-          </div>
-          <button id="miniBtn" class="mini-btn" type="button" onclick="toggleSearchPlay()">⏸</button>
-        </div>
-        <input id="searchSeek" class="seek-slider" type="range" min="0" max="100" step="0.5" value="0">
-        <div class="seek-time"><span id="searchCur">0:00</span><span id="searchTot">3:15</span></div>
-      </div>
-    </section>
+<div class="name">Đậu Đức Cao</div>
 
-    <section class="panel">
-      <h2>♟ MY CLUBS</h2>
-      <a class="club" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/club/thi-vua-lay-tot-tungjohn-playing-chess">
-        <img src="chessboard-club.png" alt="Thí Vua Lấy Tốt">
-        <span>Thí Vua Lấy Tốt</span>
-      </a>
-      <a class="club" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/club/never-give-up-club-1">
-        <img src="never-give-up.png" alt="Never Give Up Club">
-        <span>Never Give Up Club</span>
-      </a>
-    </section>
-  </aside>
+<div class="muted">Chess.com: blue-archive-maid</div>
+
+
+
+<div class="info">
+
+<div><b>Name:</b> Đậu Đức Cao</div>
+
+<div><b>Birth:</b> 20/02/2012</div>
+
+<div><b>Hobby:</b> Chơi cờ, đi chơi xa cùng bạn bè</div>
+
 </div>
 
-<footer>© 2026 Đậu Đức Cao • Personal Bio Website</footer>
+
+
+<a class="badge-link" target="_blank"
+
+href="https://www.chess.com/member/blue-archive-maid">
+
+♟ Chess.com Profile
+
+</a>
+
+</section>
+
+
+
+<section class="panel">
+
+<h2>✦ SOCIAL MEDIA</h2>
+
+<div class="socials">
+
+<a href="https://www.chess.com/member/blue-archive-maid" target="_blank" title="Chess.com">
+
+<img src="https://cdn.simpleicons.org/chessdotcom/81B64C" alt="Chess.com">
+
+</a>
+
+<a href="https://web.facebook.com/profile.php?id=61572330066852" target="_blank" title="Facebook">
+
+<img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook">
+
+</a>
+
+<a href="https://x.com/qunnguyn736744" target="_blank" title="X">
+
+<img src="https://cdn.simpleicons.org/x/FFFFFF" alt="X">
+
+</a>
+
+<a href="https://discord.com/users/1525867155155849347" target="_blank" title="Discord">
+
+<img src="https://cdn.simpleicons.org/discord/5865F2" alt="Discord">
+
+</a>
+
+<a href="https://www.twitch.tv/hoshinotakanashi2022012" target="_blank" title="Twitch">
+
+<img src="https://cdn.simpleicons.org/twitch/9146FF" alt="Twitch">
+
+</a>
+
+<a href="https://www.pixiv.net/en/users/131022434" target="_blank" title="Pixiv">
+
+<img src="https://cdn.simpleicons.org/pixiv/0096FA" alt="Pixiv">
+
+</a>
+
+</div>
+
+</section>
+
+</aside>
+
+
+
+<!-- CỘT GIỮA: CỜ VUA, ELO, HUY CHƯƠNG, CÂU ĐỐ -->
+
+<main class="center-col">
+
+<section class="panel">
+
+<h2>♟ CHESS STATISTICS</h2>
+
+<div class="stat-grid">
+
+<div class="stat"><div class="label">DAILY</div><div class="value" id="dailyElo">—</div><small>♟ Cờ hằng ngày</small></div>
+
+<div class="stat"><div class="label">RAPID</div><div class="value" id="rapidElo">—</div><small>⚡ Cờ nhanh</small></div>
+
+<div class="stat"><div class="label">BLITZ</div><div class="value" id="blitzElo">—</div><small>🔥 Cờ chớp</small></div>
+
+<div class="stat"><div class="label">BULLET</div><div class="value" id="bulletElo">—</div><small>💨 Siêu chớp</small></div>
+
+</div>
+
+<p class="muted" id="eloUpdated">Đang tải dữ liệu Chess.com...</p>
+
+</section>
+
+
+
+<section class="panel">
+
+<h2>🏅 AWARDS & ACHIEVEMENTS</h2>
+
+<a class="action" target="_blank"
+
+href="https://www.chess.com/member/blue-archive-maid/awards">
+
+<span>🏅</span> Xem huy chương và thành tích của tôi trên Chess.com
+
+</a>
+
+<p class="muted">Bấm vào biểu tượng để mở trang huy chương. Dữ liệu huy chương chi tiết không được hiển thị trực tiếp ở đây.</p>
+
+</section>
+
+
+
+<section class="panel">
+
+<h2>📚 CHESS CORNER</h2>
+
+<div class="action-grid">
+
+<a class="action" target="_blank" href="https://www.chess.com/member/blue-archive-maid/games">
+
+<span>♟</span> Lịch sử ván đấu
+
+</a>
+
+<a class="action" target="_blank" href="https://www.chess.com/daily">
+
+<span>🧩</span> Daily Puzzle
+
+</a>
+
+<a class="action" target="_blank" href="https://www.chess.com/member/blue-archive-maid">
+
+<span>👤</span> Hồ sơ Chess.com
+
+</a>
+
+<a class="action" target="_blank" href="https://www.chess.com/leaderboard?friendsOnly=1">
+
+<span>🏆</span> Bảng xếp hạng bạn bè
+
+</a>
+
+</div>
+
+<p class="muted">Bảng xếp hạng bạn bè có thể yêu cầu đăng nhập Chess.com để xem đúng danh sách bạn bè của bạn.</p>
+
+</section>
+
+
+
+<section class="panel">
+
+<h2>🎮 RECENT GAMES</h2>
+
+<div id="gamesList" class="game-list">
+
+<div class="muted">Đang tải các ván đấu gần đây...</div>
+
+</div>
+
+<p class="muted">Danh sách ván đã kết thúc gần đây, lấy từ dữ liệu công khai của Chess.com. Không phải bàn cờ trực tiếp.</p>
+
+<a class="badge-link" target="_blank" href="https://www.chess.com/member/blue-archive-maid/games">
+
+Xem toàn bộ lịch sử đấu →
+
+</a>
+
+</section>
+
+
+
+<section class="panel">
+
+<h2>🐍 MINI GAME: SNAKE</h2>
+
+<p class="muted">Thử chơi trò Snake ngay trên trang bio. Nếu trò chơi không hiển thị trong khung, hãy mở bằng nút bên dưới.</p>
+
+<iframe id="snakeFrame" src="https://www.google.com/fbx?fbx=snake_arcade"
+
+title="Google Snake Game" loading="lazy"></iframe>
+
+<a class="badge-link" target="_blank" href="https://www.google.com/fbx?fbx=snake_arcade">
+
+Mở Snake Game →
+
+</a>
+
+</section>
+
+</main>
+
+
+
+<!-- CỘT PHẢI: NHẠC, SPOTIFY, BẢNG XẾP HẠNG, CLUB -->
+
+<aside class="right-col">
+
+
+
+<section class="panel">
+
+<h2>♫ MY MUSIC</h2>
+
+<div id="youtubePlayer"></div>
+
+<div id="musicTitle">Đang tải trình phát nhạc...</div>
+
+<div class="music-controls">
+
+<button onclick="toggleMusic()" id="playButton">▶ / ⏸</button>
+
+<button onclick="nextSong()">⏭ Bài tiếp</button>
+
+</div>
+
+<p class="muted">Danh sách phát YouTube của tôi. Nhấn nút để phát/tạm dừng hoặc chuyển bài.</p>
+
+</section>
+
+
+
+<section class="panel">
+
+<h2>🎧 SPOTIFY PLAYER</h2>
+
+<form id="spotifySearchForm">
+
+<input id="spotifySearch" type="text" placeholder="Tìm bài hát trên Spotify...">
+
+<button class="btn" type="submit">Tìm trên Spotify</button>
+
+</form>
+
+<p class="muted">Sau khi tìm, mở bài hát trên Spotify → Chia sẻ → Sao chép liên kết → dán link vào ô bên dưới để phát ngay tại đây.</p>
+
+<input id="spotifyUrl" type="url" placeholder="Dán link bài hát / album / playlist Spotify">
+
+<button class="btn" type="button" onclick="loadSpotify()">Phát trên Bio</button>
+
+<div id="spotifyPlayer"></div>
+
+</section>
+
+
+
+<section class="panel">
+
+<h2>🏆 FRIENDS LEADERBOARD</h2>
+
+<p class="muted">Bảng xếp hạng bạn bè trên Chess.com.</p>
+
+<a class="action" target="_blank"
+
+href="https://www.chess.com/leaderboard?friendsOnly=1">
+
+<span>🏆</span> Mở bảng xếp hạng bạn bè
+
+</a>
+
+<p class="muted">Chess.com có thể yêu cầu đăng nhập để hiển thị bảng xếp hạng cá nhân hóa.</p>
+
+</section>
+
+
+
+<section class="panel">
+
+<h2>♟ MY CLUBS</h2>
+
+<a class="club" target="_blank"
+
+href="https://www.chess.com/club/thi-vua-lay-tot-tungjohn-playing-chess">
+
+<img src="https://www.chess.com/bundles/web/images/noavatar_l.84a92436.gif" alt="Club">
+
+<span>Thí Vua Lấy Tốt</span>
+
+</a>
+
+<a class="club" target="_blank"
+
+href="https://www.chess.com/club/never-give-up-club-1">
+
+<img src="https://www.chess.com/bundles/web/images/noavatar_l.84a92436.gif" alt="Club">
+
+<span>Never Give Up Club</span>
+
+</a>
+
+<p class="muted">Bấm vào tên câu lạc bộ để mở trang club trên Chess.com.</p>
+
+</section>
+
+
+
+</aside>
+
+</div>
+
+
+
+<!-- CHAT TOÀN TRANG -->
+
+<section class="chat-wrap">
+
+<div class="panel">
+
+<h2>💬 COMMUNITY CHAT</h2>
+
+<p class="muted">Trò chuyện cùng những người chơi Chess.com khác. Bạn cần đăng ký nickname trước khi gửi tin nhắn.</p>
+
+
+
+<div id="registerArea">
+
+<h3>Đăng ký nickname Chess.com</h3>
+
+<input id="chatNick" type="text" maxlength="30" placeholder="Nickname Chess.com">
+
+<input id="chatProfile" type="url" placeholder="Link profile Chess.com">
+
+<button class="btn" onclick="registerChatName()">Xác nhận nickname</button>
+
+</div>
+
+
+
+<div id="chatArea" hidden>
+
+<div class="muted" id="chatWelcome"></div>
+
+<div class="chat-log" id="chatLog">
+
+<div class="muted">Đang kết nối phòng chat...</div>
+
+</div>
+
+<form class="chat-form" id="chatForm">
+
+<input id="chatInput" type="text" maxlength="500"
+
+placeholder="Chat ở đây..." autocomplete="off">
+
+<button class="btn" type="submit">Gửi</button>
+
+</form>
+
+<div id="chatStatus">Chưa kết nối Firebase.</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<footer>
+
+© 2026 Đậu Đức Cao • Personal Bio Website
+
+<br>Trang cá nhân độc lập, không thuộc sở hữu hoặc được Chess.com bảo trợ.
+
+</footer>
+
+
+
+<!-- YOUTUBE IFRAME API -->
+
+<script src="https://www.youtube.com/iframe_api"></script>
 
 <script>
-/* ---------------- NHẠC MY MUSIC (CÓ DANCIN GIỮA GHEN & MONODY) ---------------- */
-const bioSongs = [
-  {title:"Shape of You", durationSec:233},
-  {title:"Yêu 5", durationSec:248},
-  {title:"Ghen", durationSec:232},
-  {title:"Dancin (KRONO Remix)", durationSec:195},
-  {title:"Monody", durationSec:290},
-  {title:"Monster", durationSec:255}
-];
-let bioIdx = 0, bioPlaying = false, bioSec = 0, bioTimer = null;
 
-function fmtTime(sec){
-  const v = Math.max(0, Math.floor(sec || 0));
-  return Math.floor(v / 60) + ":" + String(v % 60).padStart(2, "0");
-}
+/* ---------------- YOUTUBE MUSIC PLAYER ---------------- */
 
-function renderBio(){
-  const s = bioSongs[bioIdx];
-  document.getElementById("musicTitle").textContent = s.title;
-  document.getElementById("musicStatus").textContent = bioPlaying ? "Đang phát" : "Đã tạm dừng";
-  document.getElementById("bioCur").textContent = fmtTime(bioSec);
-  document.getElementById("bioTot").textContent = fmtTime(s.durationSec);
-  document.getElementById("bioSeek").value = ((bioSec / s.durationSec) * 100).toFixed(1);
-}
+const songs = [
 
-function startBio(){
-  clearInterval(bioTimer);
-  bioPlaying = true;
-  bioTimer = setInterval(() => {
-    const s = bioSongs[bioIdx];
-    bioSec += 0.5;
-    if(bioSec >= s.durationSec) bioSec = 0;
-    renderBio();
-  }, 500);
-  renderBio();
-}
+{id:"gfMTzuzJqyg", title:"Yêu 5"},
 
-function pauseBio(){
-  bioPlaying = false;
-  clearInterval(bioTimer);
-  renderBio();
-}
+{id:"B7xai5u_tnk", title:"Monody"},
 
-function toggleBio(){ bioPlaying ? pauseBio() : startBio(); }
-function nextBio(){
-  bioIdx = (bioIdx + 1) % bioSongs.length;
-  bioSec = 0;
-  startBio();
-}
+{id:"zE4Xr74PSBw", title:"Ghen"},
 
-document.getElementById("bioSeek").addEventListener("input", (e) => {
-  const s = bioSongs[bioIdx];
-  bioSec = (Number(e.target.value) / 100) * s.durationSec;
-  renderBio();
-});
+{id:"0ovFGY_xvFk", title:"Shape of You"},
 
-renderBio();
+{id:"ritnXLZHgmc", title:"Monster"}
 
-/* ---------------- SPOTIFY PLAYER ---------------- */
-const catalog = [
-  {title:"Dancin (KRONO Remix)", artist:"Aaron Smith, KRONO", durationSec:195},
-  {title:"Darkside", artist:"Alan Walker", durationSec:211},
-  {title:"Monody", artist:"TheFatRat", durationSec:290},
-  {title:"Shape of You", artist:"Ed Sheeran", durationSec:233},
-  {title:"Yêu 5", artist:"Rhymastic", durationSec:248},
-  {title:"Ghen", artist:"Khắc Hưng, Erik, Min", durationSec:232}
 ];
 
-const searchInput = document.getElementById("searchInput");
-const searchResults = document.getElementById("searchResults");
-const miniNow = document.getElementById("miniNow");
-const miniTitle = document.getElementById("miniTitle");
-const miniStatus = document.getElementById("miniStatus");
-const miniBtn = document.getElementById("miniBtn");
+let songIndex = 0;
 
-let searchList = [];
-let activeTrack = null;
-let searchPlaying = false;
-let searchSec = 0;
-let searchTimer = null;
+let ytPlayer;
 
-function renderSearchPlayer(){
-  searchResults.innerHTML = "";
-  searchList.forEach((item, idx) => {
-    const isPlaying = activeTrack && activeTrack.title === item.title && searchPlaying;
-    const row = document.createElement("div");
-    row.className = "track-card" + (isPlaying ? " playing" : "");
-    row.innerHTML = `<div><div class="track-title">${item.title}</div><div class="track-sub">${item.artist}</div></div>`;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "track-play-btn";
-    btn.textContent = isPlaying ? "⏸" : "▶";
-    btn.onclick = () => selectSearchTrack(idx);
-    row.appendChild(btn);
-    searchResults.appendChild(row);
-  });
 
-  if(activeTrack){
-    const dur = activeTrack.durationSec || 195;
-    miniNow.classList.add("show");
-    miniTitle.textContent = activeTrack.title;
-    miniStatus.textContent = searchPlaying ? "Đang phát" : "Đã tạm dừng";
-    miniBtn.textContent = searchPlaying ? "⏸" : "▶";
-    document.getElementById("searchCur").textContent = fmtTime(searchSec);
-    document.getElementById("searchTot").textContent = fmtTime(dur);
-    document.getElementById("searchSeek").value = ((searchSec / dur) * 100).toFixed(1);
-  }else{
-    miniNow.classList.remove("show");
-  }
+
+function onYouTubeIframeAPIReady(){
+
+ytPlayer = new YT.Player("youtubePlayer",{
+
+height:"1",width:"1",videoId:songs[0].id,
+
+playerVars:{playsinline:1,controls:0,rel:0},
+
+events:{
+
+onReady:()=>{
+
+showSong();
+
+},
+
+onStateChange:(event)=>{
+
+if(event.data===YT.PlayerState.ENDED) nextSong();
+
 }
 
-function startSearchLoop(){
-  clearInterval(searchTimer);
-  searchPlaying = true;
-  searchTimer = setInterval(() => {
-    if(!activeTrack) return;
-    const dur = activeTrack.durationSec || 195;
-    searchSec += 0.5;
-    if(searchSec >= dur) searchSec = 0;
-    renderSearchPlayer();
-  }, 500);
-  renderSearchPlayer();
 }
 
-function pauseSearchLoop(){
-  searchPlaying = false;
-  clearInterval(searchTimer);
-  renderSearchPlayer();
-}
-
-function selectSearchTrack(idx){
-  const item = searchList[idx];
-  if(!item) return;
-  if(activeTrack && activeTrack.title === item.title && searchPlaying){
-    pauseSearchLoop();
-    return;
-  }
-  activeTrack = item;
-  searchSec = 0;
-  startSearchLoop();
-}
-
-function toggleSearchPlay(){
-  if(!activeTrack) return;
-  searchPlaying ? pauseSearchLoop() : startSearchLoop();
-}
-
-function clearSearch(){
-  searchInput.value = "";
-  searchList = [];
-  activeTrack = null;
-  searchSec = 0;
-  pauseSearchLoop();
-}
-
-document.getElementById("searchSeek").addEventListener("input", (e) => {
-  if(!activeTrack) return;
-  const dur = activeTrack.durationSec || 195;
-  searchSec = (Number(e.target.value) / 100) * dur;
-  renderSearchPlayer();
 });
 
-searchInput.addEventListener("input", () => {
-  const q = searchInput.value.trim().toLowerCase();
-  if(!q){
-    searchList = [];
-    renderSearchPlayer();
-    return;
-  }
-  const matched = catalog.filter(x => x.title.toLowerCase().includes(q) || x.artist.toLowerCase().includes(q));
-  searchList = matched.length ? matched : [{title: searchInput.value.trim(), artist: "Bài hát", durationSec: 200}];
-  renderSearchPlayer();
+}
+
+function showSong(){
+
+document.getElementById("musicTitle").textContent =
+
+"♪ " + songs[songIndex].title;
+
+}
+
+function toggleMusic(){
+
+if(!ytPlayer || !ytPlayer.getPlayerState) return;
+
+const state=ytPlayer.getPlayerState();
+
+if(state===YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
+
+else ytPlayer.playVideo();
+
+}
+
+function nextSong(){
+
+if(!ytPlayer) return;
+
+songIndex=(songIndex+1)%songs.length;
+
+ytPlayer.loadVideoById(songs[songIndex].id);
+
+showSong();
+
+}
+
+
+
+/* ---------------- SPOTIFY EMBED ---------------- */
+
+document.getElementById("spotifySearchForm").addEventListener("submit",e=>{
+
+e.preventDefault();
+
+const q=document.getElementById("spotifySearch").value.trim();
+
+if(!q) return;
+
+window.open("https://open.spotify.com/search/"+encodeURIComponent(q),"_blank");
+
 });
 
-/* ---------------- CHESS.COM STATS & HISTORY ---------------- */
-const chessUser = "Blue-Archive-Maid";
-const chessAPI = "https://api.chess.com/pub/player/" + chessUser;
+function loadSpotify(){
+
+const raw=document.getElementById("spotifyUrl").value.trim();
+
+const box=document.getElementById("spotifyPlayer");
+
+const match=raw.match(/open\.spotify\.com\/(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/);
+
+if(!match){
+
+alert("Link Spotify chưa đúng. Hãy dán link track, album hoặc playlist từ Spotify.");
+
+return;
+
+}
+
+const kind=match[1], id=match[2];
+
+box.innerHTML="";
+
+const frame=document.createElement("iframe");
+
+frame.className="spotify-frame";
+
+frame.src="https://open.spotify.com/embed/"+kind+"/"+id+"?utm_source=generator";
+
+frame.allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+
+frame.loading="lazy";
+
+box.appendChild(frame);
+
+}
+
+
+
+/* ---------------- CHESS.COM PUBLIC STATS ---------------- */
+
+const chessUser="blue-archive-maid";
+
+const chessAPI="https://api.chess.com/pub/player/"+chessUser;
+
+
 
 async function loadChessStats(){
-  try{
-    const r = await fetch(chessAPI + "/stats");
-    const d = await r.json();
-    document.getElementById("dailyElo").textContent = d.chess_daily?.last?.rating ? Number(d.chess_daily.last.rating).toLocaleString("vi-VN") : "—";
-    document.getElementById("rapidElo").textContent = d.chess_rapid?.last?.rating ? Number(d.chess_rapid.last.rating).toLocaleString("vi-VN") : "—";
-    document.getElementById("blitzElo").textContent = d.chess_blitz?.last?.rating ? Number(d.chess_blitz.last.rating).toLocaleString("vi-VN") : "—";
-    document.getElementById("bulletElo").textContent = d.chess_bullet?.last?.rating ? Number(d.chess_bullet.last.rating).toLocaleString("vi-VN") : "—";
-    document.getElementById("eloUpdated").textContent = "Dữ liệu công khai từ Chess.com";
-  }catch(_){
-    document.getElementById("eloUpdated").textContent = "Không tải được dữ liệu Chess.com.";
-  }
+
+try{
+
+const response=await fetch(chessAPI+"/stats");
+
+if(!response.ok) throw new Error("Không lấy được dữ liệu");
+
+const data=await response.json();
+
+
+
+const values=[
+
+["dailyElo",data.chess_daily?.last?.rating],
+
+["rapidElo",data.chess_rapid?.last?.rating],
+
+["blitzElo",data.chess_blitz?.last?.rating],
+
+["bulletElo",data.chess_bullet?.last?.rating]
+
+];
+
+values.forEach(([id,value])=>{
+
+document.getElementById(id).textContent=
+
+value ? Number(value).toLocaleString("vi-VN") : "—";
+
+});
+
+document.getElementById("eloUpdated").textContent=
+
+"Dữ liệu công khai từ Chess.com • Cập nhật lúc "+new Date().toLocaleString("vi-VN");
+
+}catch(error){
+
+document.getElementById("eloUpdated").textContent=
+
+"Chưa tải được Elo. Bạn có thể xem trực tiếp trên hồ sơ Chess.com.";
+
 }
 
+}
+
+
+
+/* ---------------- RECENT CHESS GAMES ---------------- */
+
 async function loadRecentGames(){
-  const box = document.getElementById("gamesList");
-  try{
-    const ar = await (await fetch(chessAPI + "/games/archives")).json();
-    const last = (ar.archives || []).slice(-1)[0];
-    if(!last) return;
-    const gr = await (await fetch(last)).json();
-    const games = (gr.games || []).slice(-5).reverse();
-    box.innerHTML = "";
-    games.forEach(g => {
-      const div = document.createElement("div");
-      div.className = "game";
-      const dateStr = g.end_time ? new Date(g.end_time * 1000).toLocaleDateString("vi-VN") : "";
-      div.innerHTML = `<a target="_blank" rel="noopener noreferrer" href="${g.url || "#"}">${g.white?.username || "White"} vs ${g.black?.username || "Black"}</a><div class="muted">${dateStr} • Kết quả: ${g.white?.result || ""}</div>`;
-      box.appendChild(div);
-    });
-  }catch(_){
-    box.innerHTML = '<div class="muted">Chưa tải được lịch sử ván đấu.</div>';
-  }
+
+const list=document.getElementById("gamesList");
+
+try{
+
+const archiveResponse=await fetch(chessAPI+"/games/archives");
+
+if(!archiveResponse.ok) throw new Error("Không tải được danh sách");
+
+const archiveData=await archiveResponse.json();
+
+const archives=archiveData.archives||[];
+
+if(!archives.length) throw new Error("Chưa có dữ liệu ván đấu");
+
+
+
+const latestUrl=archives[archives.length-1];
+
+const gamesResponse=await fetch(latestUrl);
+
+if(!gamesResponse.ok) throw new Error("Không tải được ván đấu");
+
+const gamesData=await gamesResponse.json();
+
+const games=(gamesData.games||[]).slice(-5).reverse();
+
+
+
+if(!games.length){
+
+list.innerHTML='<div class="muted">Chưa tìm thấy ván đấu gần đây.</div>';
+
+return;
+
+}
+
+list.innerHTML="";
+
+games.forEach(game=>{
+
+const white=game.white?.username||"White";
+
+const black=game.black?.username||"Black";
+
+const result=game.white?.result||"";
+
+const date=game.end_time
+
+? new Date(game.end_time*1000).toLocaleDateString("vi-VN")
+
+: "Ngày không rõ";
+
+const item=document.createElement("div");
+
+item.className="game";
+
+const link=document.createElement("a");
+
+link.href=game.url||"#";
+
+link.target="_blank";
+
+link.textContent=white+" vs "+black;
+
+const detail=document.createElement("div");
+
+detail.className="muted";
+
+detail.textContent=date+" • Kết quả: "+result;
+
+item.append(link,detail);
+
+list.appendChild(item);
+
+});
+
+}catch(error){
+
+list.innerHTML='<div class="muted">Không tải được ván đấu. Hãy mở lịch sử trực tiếp trên Chess.com.</div>';
+
+}
+
 }
 
 loadChessStats();
+
 loadRecentGames();
+
+// Làm mới định kỳ; PubAPI có thể vẫn trả dữ liệu đã lưu cache.
+
+setInterval(loadChessStats,30*60*1000);
+
+setInterval(loadRecentGames,30*60*1000);
+
 </script>
+
+
+
+<!-- FIREBASE CHAT: điền cấu hình của bạn vào phần hướng dẫn bên dưới -->
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+
+getDatabase, ref, get, set, push, onChildAdded, runTransaction
+
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+
+/* THAY CÁC GIÁ TRỊ NÀY BẰNG FIREBASE CONFIG CỦA BẠN */
+
+const firebaseConfig = {
+
+apiKey: "DIEN_API_KEY",
+
+authDomain: "TEN_PROJECT.firebaseapp.com",
+
+databaseURL: "https://TEN_PROJECT-default-rtdb.asia-southeast1.firebasedatabase.app",
+
+projectId: "TEN_PROJECT",
+
+appId: "DIEN_APP_ID"
+
+};
+
+
+
+const configReady =
+
+firebaseConfig.apiKey!=="DIEN_API_KEY" &&
+
+firebaseConfig.projectId!=="TEN_PROJECT";
+
+
+
+let db=null, auth=null, currentUser=null, currentNick=null;
+
+
+
+const registerArea=document.getElementById("registerArea");
+
+const chatArea=document.getElementById("chatArea");
+
+const chatStatus=document.getElementById("chatStatus");
+
+const chatLog=document.getElementById("chatLog");
+
+
+
+function safeKey(name){
+
+return name.toLowerCase().replace(/[^a-z0-9_-]/g,"");
+
+}
+
+function validChessProfile(url,nick){
+
+try{
+
+const u=new URL(url);
+
+return u.hostname==="www.chess.com" &&
+
+u.pathname.toLowerCase().startsWith("/member/") &&
+
+u.pathname.toLowerCase().includes(nick.toLowerCase());
+
+}catch{return false;}
+
+}
+
+
+
+if(configReady){
+
+const app=initializeApp(firebaseConfig);
+
+auth=getAuth(app);
+
+db=getDatabase(app);
+
+
+
+signInAnonymously(auth).catch(err=>{
+
+chatStatus.textContent="Không thể đăng nhập Firebase: "+err.message;
+
+});
+
+
+
+onAuthStateChanged(auth,async user=>{
+
+if(!user) return;
+
+currentUser=user;
+
+const saved=localStorage.getItem("bioChessNick");
+
+if(saved){
+
+const key=safeKey(saved);
+
+const snap=await get(ref(db,"usernames/"+key));
+
+if(snap.exists() && snap.val().uid===user.uid){
+
+currentNick=saved;
+
+showChat(saved);
+
+}else{
+
+localStorage.removeItem("bioChessNick");
+
+}
+
+}
+
+});
+
+}else{
+
+chatStatus.textContent="Chat chưa hoạt động: bạn cần cấu hình Firebase theo hướng dẫn bên dưới.";
+
+}
+
+
+
+window.registerChatName=async function(){
+
+if(!db||!currentUser){
+
+alert("Bạn cần cấu hình Firebase và bật đăng nhập ẩn danh trước.");
+
+return;
+
+}
+
+const nick=document.getElementById("chatNick").value.trim();
+
+const profile=document.getElementById("chatProfile").value.trim();
+
+const key=safeKey(nick);
+
+
+
+if(nick.length<3 || !/^[a-zA-Z0-9_-]+$/.test(nick)){
+
+alert("Nickname phải có ít nhất 3 ký tự, chỉ gồm chữ, số, _ hoặc -.");
+
+return;
+
+}
+
+if(!validChessProfile(profile,nick)){
+
+alert("Hãy nhập link hồ sơ Chess.com có chứa đúng nickname của bạn.");
+
+return;
+
+}
+
+
+
+try{
+
+const usernameRef=ref(db,"usernames/"+key);
+
+const result=await runTransaction(usernameRef,current=>{
+
+if(current===null) return {uid:currentUser.uid,nick:nick,profile:profile};
+
+if(current.uid===currentUser.uid) return current;
+
+return;
+
+});
+
+if(!result.committed){
+
+alert("Nickname này đã có người đăng ký. Hãy chọn nickname khác.");
+
+return;
+
+}
+
+currentNick=nick;
+
+localStorage.setItem("bioChessNick",nick);
+
+showChat(nick);
+
+}catch(error){
+
+alert("Đăng ký không thành công: "+error.message);
+
+}
+
+};
+
+
+
+function showChat(nick){
+
+registerArea.hidden=true;
+
+chatArea.hidden=false;
+
+document.getElementById("chatWelcome").textContent="Bạn đang chat với nickname: "+nick;
+
+chatStatus.textContent="Đang kết nối phòng chat...";
+
+listenMessages();
+
+}
+
+
+
+let listening=false;
+
+function listenMessages(){
+
+if(listening||!db) return;
+
+listening=true;
+
+const messagesRef=ref(db,"messages");
+
+onChildAdded(messagesRef,snapshot=>{
+
+const msg=snapshot.val();
+
+if(!msg||typeof msg.text!=="string") return;
+
+const row=document.createElement("div");
+
+row.className="chat-message";
+
+const name=document.createElement("strong");
+
+name.textContent=msg.nick+" ";
+
+const body=document.createElement("span");
+
+body.textContent=msg.text;
+
+const time=document.createElement("div");
+
+time.className="muted";
+
+time.textContent=msg.time||"";
+
+row.append(name,body,time);
+
+chatLog.appendChild(row);
+
+chatLog.scrollTop=chatLog.scrollHeight;
+
+});
+
+chatStatus.textContent="Đã kết nối phòng chat.";
+
+}
+
+
+
+document.getElementById("chatForm").addEventListener("submit",async event=>{
+
+event.preventDefault();
+
+if(!db||!currentUser||!currentNick) return;
+
+const input=document.getElementById("chatInput");
+
+const message=input.value.trim();
+
+if(!message) return;
+
+if(message.length>500) return;
+
+
+
+try{
+
+await push(ref(db,"messages"),{
+
+uid:currentUser.uid,
+
+nick:currentNick,
+
+text:message,
+
+time:new Date().toLocaleString("vi-VN")
+
+});
+
+input.value="";
+
+}catch(error){
+
+chatStatus.textContent="Gửi tin nhắn thất bại: "+error.message;
+
+}
+
+});
+
+</script>
+
 </body>
+
 </html>
