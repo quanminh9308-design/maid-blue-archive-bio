@@ -176,14 +176,14 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 
 <header>
   <h1>Welcome to my bio</h1>
-  <img class="top-avatar" data-img="avatar" alt="Avatar">
+  <img class="top-avatar" data-art="top" alt="Avatar">
   <div class="top-nick">Blue-Archive-Maid</div>
 </header>
 
 <div class="layout">
   <aside class="left-col">
     <section class="panel profile">
-      <img class="avatar" data-img="avatar" alt="Ảnh đại diện">
+      <img class="avatar" data-art="profile" alt="Ảnh đại diện">
       <div class="name">Đậu Đức Cao</div>
       <div class="muted">Chess.com: Blue-Archive-Maid</div>
 
@@ -281,11 +281,11 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
     <section class="panel">
       <h2>♟ MY CLUBS</h2>
       <a class="club" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/club/thi-vua-lay-tot-tungjohn-playing-chess">
-        <img data-img="club1" alt="Thí Vua Lấy Tốt">
+        <img data-art="club1" alt="Thí Vua Lấy Tốt">
         <span>Thí Vua Lấy Tốt</span>
       </a>
       <a class="club" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/club/never-give-up-club-1">
-        <img data-img="club2" alt="Never Give Up Club">
+        <img data-art="club2" alt="Never Give Up Club">
         <span>Never Give Up Club</span>
       </a>
     </section>
@@ -295,46 +295,58 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 <footer>© 2026 Đậu Đức Cao • Personal Bio Website</footer>
 
 <script>
-/* ---------------- ẢNH BASE64 HỢP LỆ + TỰ NHẬN FILE NẾU CÓ ---------------- */
-function makeBase64Svg(bg1, bg2, label){
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs><rect width="160" height="160" rx="80" fill="url(#g)"/><text x="80" y="96" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="42" font-weight="bold">${label}</text></svg>`;
-  return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
-}
+/* ---------------- TỰ VẼ AVATAR & ẢNH CLB BẰNG CANVAS (KHÔNG CẦN FILE ẢNH) ---------------- */
+(function renderGeneratedAvatars(){
+  function drawBadgeDataUrl(opts){
+    const size = opts.size || 200;
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext("2d");
 
-(function initAvatarsAndClubs(){
-  const defaultPics = {
-    avatar: makeBase64Svg("#0284c7", "#091526", "DDC"),
-    club1: makeBase64Svg("#1d4ed8", "#0c1a2e", "TV"),
-    club2: makeBase64Svg("#0f766e", "#091526", "NG")
+    const grad = ctx.createLinearGradient(0, 0, size, size);
+    grad.addColorStop(0, opts.c1);
+    grad.addColorStop(1, opts.c2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+
+    ctx.strokeStyle = opts.ring;
+    ctx.lineWidth = Math.max(4, size * 0.035);
+    ctx.beginPath();
+    ctx.arc(size / 2, size / 2, size * 0.42, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.beginPath();
+    ctx.arc(size * 0.3, size * 0.25, size * 0.22, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `bold ${Math.round(size * 0.27)}px Arial, sans-serif`;
+    ctx.fillText(opts.text, size / 2, size * 0.52);
+
+    return c.toDataURL("image/png");
+  }
+
+  const artMap = {
+    top: drawBadgeDataUrl({ size: 180, c1: "#0ea5e9", c2: "#08172c", ring: "#7dd3fc", text: "MAID" }),
+    profile: drawBadgeDataUrl({ size: 220, c1: "#2563eb", c2: "#091529", ring: "#38bdf8", text: "DDC" }),
+    club1: drawBadgeDataUrl({ size: 120, c1: "#1d4ed8", c2: "#0c1a2e", ring: "#facc15", text: "TV" }),
+    club2: drawBadgeDataUrl({ size: 120, c1: "#0d9488", c2: "#091526", ring: "#1ed760", text: "NG" })
   };
 
-  const localCandidates = {
-    avatar: ["avatar.jpg", "avatar.png", "avatar.webp"],
-    club1: ["chessboard-club.png", "chessboard-club.jpg", "club1.png"],
-    club2: ["never-give-up.png", "never-give-up.jpg", "club2.png"]
-  };
-
-  document.querySelectorAll("img[data-img]").forEach(img => {
-    const kind = img.dataset.img;
-    img.src = defaultPics[kind] || defaultPics.avatar;
-
-    const files = localCandidates[kind] || [];
-    for(const fname of files){
-      const probe = new Image();
-      probe.onload = () => {
-        if(probe.naturalWidth > 0){
-          img.src = fname;
-        }
-      };
-      probe.src = fname;
-    }
+  document.querySelectorAll("img[data-art]").forEach(img => {
+    const key = img.getAttribute("data-art");
+    if(artMap[key]) img.src = artMap[key];
   });
 })();
 
-/* ---------------- ÂM THANH BASS + LEAD ĐỘC LẬP CHO 2 TRÌNH PHÁT ---------------- */
+/* ---------------- ÂM THANH ÊM, ĐỀU, CÓ DANCIN GIỮA GHEN & MONODY ---------------- */
 let audioCtx = null;
 
-function getAudioCtx(){
+function getAudioContext(){
   const AC = window.AudioContext || window.webkitAudioContext;
   if(!AC) return null;
   if(!audioCtx) audioCtx = new AC();
@@ -344,159 +356,141 @@ function getAudioCtx(){
   return audioCtx;
 }
 
-const patterns = [
-  {
-    bass: [130.81, 130.81, 164.81, 164.81, 174.61, 174.61, 196.00, 196.00],
-    lead: [523.25, 659.25, 783.99, 659.25, 698.46, 587.33, 523.25, 587.33],
-    tempo: 380,
-    pitch: 1.0
-  },
-  {
-    bass: [146.83, 146.83, 196.00, 196.00, 220.00, 220.00, 164.81, 164.81],
-    lead: [587.33, 739.99, 880.00, 739.99, 659.25, 587.33, 493.88, 587.33],
-    tempo: 350,
-    pitch: 1.05
-  },
-  {
-    bass: [110.00, 110.00, 130.81, 130.81, 146.83, 146.83, 164.81, 164.81],
-    lead: [440.00, 523.25, 659.25, 523.25, 493.88, 440.00, 392.00, 440.00],
-    tempo: 440,
-    pitch: 0.95
-  }
+const songPatterns = [
+  { bass: [130.81, 146.83, 164.81, 146.83], lead: [523.25, 587.33, 659.25, 587.33], interval: 420 },
+  { bass: [146.83, 164.81, 196.00, 164.81], lead: [587.33, 659.25, 783.99, 659.25], interval: 400 },
+  { bass: [110.00, 130.81, 146.83, 130.81], lead: [440.00, 523.25, 587.33, 523.25], interval: 450 }
 ];
+
+function triggerSmoothNote(patIdx, step){
+  const ctx = getAudioContext();
+  if(!ctx) return;
+  const pat = songPatterns[patIdx % songPatterns.length];
+  const now = ctx.currentTime;
+  const dur = 0.36;
+
+  const bFreq = pat.bass[step % pat.bass.length];
+  const lFreq = pat.lead[step % pat.lead.length];
+
+  const bOsc = ctx.createOscillator();
+  const bGain = ctx.createGain();
+  bOsc.type = "sine";
+  bOsc.frequency.setValueAtTime(bFreq, now);
+  bGain.gain.setValueAtTime(0.0008, now);
+  bGain.gain.linearRampToValueAtTime(0.045, now + 0.05);
+  bGain.gain.exponentialRampToValueAtTime(0.0005, now + dur);
+  bOsc.connect(bGain);
+  bGain.connect(ctx.destination);
+  bOsc.start(now);
+  bOsc.stop(now + dur + 0.02);
+
+  const lOsc = ctx.createOscillator();
+  const lGain = ctx.createGain();
+  lOsc.type = "triangle";
+  lOsc.frequency.setValueAtTime(lFreq, now);
+  lGain.gain.setValueAtTime(0.0008, now);
+  lGain.gain.linearRampToValueAtTime(0.028, now + 0.05);
+  lGain.gain.exponentialRampToValueAtTime(0.0005, now + dur * 0.9);
+  lOsc.connect(lGain);
+  lGain.connect(ctx.destination);
+  lOsc.start(now);
+  lOsc.stop(now + dur + 0.02);
+}
 
 function fmtTime(sec){
   const v = Math.max(0, Math.floor(sec || 0));
   return Math.floor(v / 60) + ":" + String(v % 60).padStart(2, "0");
 }
 
-function createPlayer(cfg){
-  const state = {
+function makeDeck(opts){
+  const st = {
     playing: false,
     sec: 0,
-    durationSec: cfg.durationSec || 210,
-    patIdx: cfg.patIdx || 0,
-    pitch: cfg.pitch || 1.0,
+    durationSec: opts.durationSec || 210,
+    patIdx: opts.patIdx || 0,
     step: 0,
     timer: null
   };
 
-  function syncUI(){
-    const pct = state.durationSec > 0 ? Math.min(100, Math.max(0, (state.sec / state.durationSec) * 100)) : 0;
-    if(cfg.slider) cfg.slider.value = pct.toFixed(1);
-    if(cfg.curEl) cfg.curEl.textContent = fmtTime(state.sec);
-    if(cfg.totEl) cfg.totEl.textContent = fmtTime(state.durationSec);
-    if(cfg.onSync) cfg.onSync(state);
+  function sync(){
+    const pct = st.durationSec > 0 ? Math.min(100, Math.max(0, (st.sec / st.durationSec) * 100)) : 0;
+    if(opts.slider) opts.slider.value = pct.toFixed(1);
+    if(opts.curEl) opts.curEl.textContent = fmtTime(st.sec);
+    if(opts.totEl) opts.totEl.textContent = fmtTime(st.durationSec);
+    if(opts.onSync) opts.onSync(st);
   }
 
-  function stepSound(){
-    const ctx = getAudioCtx();
-    if(!ctx) return;
-    const pat = patterns[state.patIdx % patterns.length];
-    const now = ctx.currentTime;
-    const dur = Math.min(0.45, (pat.tempo / 1000) * 0.95);
-    const bFreq = pat.bass[state.step % pat.bass.length] * state.pitch;
-    const lFreq = pat.lead[state.step % pat.lead.length] * state.pitch;
-    state.step++;
-
-    const bassOsc = ctx.createOscillator();
-    const bassGain = ctx.createGain();
-    bassOsc.type = "sine";
-    bassOsc.frequency.setValueAtTime(bFreq, now);
-    bassGain.gain.setValueAtTime(0.001, now);
-    bassGain.gain.exponentialRampToValueAtTime(0.065, now + 0.03);
-    bassGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-    bassOsc.connect(bassGain);
-    bassGain.connect(ctx.destination);
-    bassOsc.start(now);
-    bassOsc.stop(now + dur + 0.02);
-
-    const leadOsc = ctx.createOscillator();
-    const leadGain = ctx.createGain();
-    leadOsc.type = "triangle";
-    leadOsc.frequency.setValueAtTime(lFreq, now);
-    leadGain.gain.setValueAtTime(0.001, now);
-    leadGain.gain.exponentialRampToValueAtTime(0.04, now + 0.03);
-    leadGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.85);
-    leadOsc.connect(leadGain);
-    leadGain.connect(ctx.destination);
-    leadOsc.start(now);
-    leadOsc.stop(now + dur + 0.02);
-  }
-
-  function stopTimer(){
-    if(state.timer){
-      clearInterval(state.timer);
-      state.timer = null;
+  function stop(){
+    if(st.timer){
+      clearInterval(st.timer);
+      st.timer = null;
     }
   }
 
   function play(){
-    stopTimer();
-    state.playing = true;
-    const pat = patterns[state.patIdx % patterns.length];
+    stop();
+    st.playing = true;
+    const pat = songPatterns[st.patIdx % songPatterns.length];
     const tick = 250;
-    let acc = pat.tempo;
-    stepSound();
-    state.timer = setInterval(() => {
-      if(!state.playing) return;
-      state.sec += tick / 1000;
-      if(state.sec >= state.durationSec) state.sec = 0;
-      acc += tick;
-      if(acc >= pat.tempo){
-        acc = 0;
-        stepSound();
+    let noteAcc = pat.interval;
+    triggerSmoothNote(st.patIdx, st.step++);
+    st.timer = setInterval(() => {
+      if(!st.playing) return;
+      st.sec += tick / 1000;
+      if(st.sec >= st.durationSec) st.sec = 0;
+      noteAcc += tick;
+      if(noteAcc >= pat.interval){
+        noteAcc = 0;
+        triggerSmoothNote(st.patIdx, st.step++);
       }
-      syncUI();
+      sync();
     }, tick);
-    syncUI();
+    sync();
   }
 
   function pause(){
-    state.playing = false;
-    stopTimer();
-    syncUI();
+    st.playing = false;
+    stop();
+    sync();
   }
 
   function seek(pct){
     const p = Math.min(100, Math.max(0, Number(pct) || 0));
-    state.sec = (p / 100) * state.durationSec;
-    state.step = Math.floor(state.sec * 2);
-    syncUI();
+    st.sec = (p / 100) * st.durationSec;
+    st.step = Math.floor(st.sec * 2);
+    sync();
   }
 
-  function load(meta){
-    state.patIdx = meta.patIdx ?? 0;
-    state.pitch = meta.pitch ?? 1.0;
-    state.durationSec = meta.durationSec ?? 210;
-    state.sec = 0;
-    state.step = 0;
-    syncUI();
+  function setMeta(meta){
+    st.patIdx = meta.patIdx ?? 0;
+    st.durationSec = meta.durationSec ?? 210;
+    st.sec = 0;
+    st.step = 0;
+    sync();
   }
 
-  if(cfg.slider){
-    cfg.slider.addEventListener("input", (e) => seek(e.target.value));
+  if(opts.slider){
+    opts.slider.addEventListener("input", (e) => seek(e.target.value));
   }
 
-  syncUI();
-  return { state, play, pause, seek, load };
+  sync();
+  return { st, play, pause, seek, setMeta };
 }
 
 /* ---------------- MY MUSIC ---------------- */
 const bioSongs = [
-  {title:"Shape of You", patIdx:1, pitch:1.02, durationSec:233},
-  {title:"Yêu 5", patIdx:0, pitch:1.00, durationSec:248},
-  {title:"Ghen", patIdx:0, pitch:0.96, durationSec:232},
-  {title:"Dancin (KRONO Remix)", patIdx:1, pitch:1.08, durationSec:195},
-  {title:"Monody", patIdx:1, pitch:1.06, durationSec:290},
-  {title:"Monster", patIdx:2, pitch:0.92, durationSec:255}
+  {title:"Shape of You", patIdx:1, durationSec:233},
+  {title:"Yêu 5", patIdx:0, durationSec:248},
+  {title:"Ghen", patIdx:0, durationSec:232},
+  {title:"Dancin (KRONO Remix)", patIdx:1, durationSec:195},
+  {title:"Monody", patIdx:1, durationSec:290},
+  {title:"Monster", patIdx:2, durationSec:255}
 ];
 let bioIdx = 0;
 
-const bioPlayer = createPlayer({
+const bioDeck = makeDeck({
   durationSec: bioSongs[0].durationSec,
   patIdx: bioSongs[0].patIdx,
-  pitch: bioSongs[0].pitch,
   slider: document.getElementById("bioSeek"),
   curEl: document.getElementById("bioCur"),
   totEl: document.getElementById("bioTot"),
@@ -506,21 +500,21 @@ const bioPlayer = createPlayer({
   }
 });
 
-function toggleBio(){ bioPlayer.state.playing ? bioPlayer.pause() : bioPlayer.play(); }
+function toggleBio(){ bioDeck.st.playing ? bioDeck.pause() : bioDeck.play(); }
 function nextBio(){
   bioIdx = (bioIdx + 1) % bioSongs.length;
-  bioPlayer.load(bioSongs[bioIdx]);
-  bioPlayer.play();
+  bioDeck.setMeta(bioSongs[bioIdx]);
+  bioDeck.play();
 }
 
-/* ---------------- SPOTIFY PLAYER ĐỘC LẬP ---------------- */
+/* ---------------- SPOTIFY PLAYER ---------------- */
 const catalog = [
-  {title:"Dancin (KRONO Remix)", artist:"Aaron Smith, KRONO", patIdx:1, pitch:1.08, durationSec:195},
-  {title:"Darkside", artist:"Alan Walker", patIdx:1, pitch:1.05, durationSec:211},
-  {title:"Monody", artist:"TheFatRat", patIdx:1, pitch:1.12, durationSec:290},
-  {title:"Shape of You", artist:"Ed Sheeran", patIdx:0, pitch:1.06, durationSec:233},
-  {title:"Yêu 5", artist:"Rhymastic", patIdx:0, pitch:1.00, durationSec:248},
-  {title:"Ghen", artist:"Khắc Hưng, Erik, Min", patIdx:0, pitch:1.04, durationSec:232}
+  {title:"Dancin (KRONO Remix)", artist:"Aaron Smith, KRONO", patIdx:1, durationSec:195},
+  {title:"Darkside", artist:"Alan Walker", patIdx:1, durationSec:211},
+  {title:"Monody", artist:"TheFatRat", patIdx:1, durationSec:290},
+  {title:"Shape of You", artist:"Ed Sheeran", patIdx:0, durationSec:233},
+  {title:"Yêu 5", artist:"Rhymastic", patIdx:0, durationSec:248},
+  {title:"Ghen", artist:"Khắc Hưng, Erik, Min", patIdx:0, durationSec:232}
 ];
 
 const searchInput = document.getElementById("searchInput");
@@ -531,20 +525,19 @@ const miniStatus = document.getElementById("miniStatus");
 const miniBtn = document.getElementById("miniBtn");
 
 let searchList = [];
-let activeSearchTrack = null;
+let currentSearchTrack = null;
 
-const searchPlayer = createPlayer({
+const searchDeck = makeDeck({
   durationSec: 195,
   patIdx: 1,
-  pitch: 1.08,
   slider: document.getElementById("searchSeek"),
   curEl: document.getElementById("searchCur"),
   totEl: document.getElementById("searchTot"),
   onSync: (st) => {
-    renderSearchList();
-    if(activeSearchTrack){
+    drawSearchResults();
+    if(currentSearchTrack){
       miniNow.classList.add("show");
-      miniTitle.textContent = activeSearchTrack.title;
+      miniTitle.textContent = currentSearchTrack.title;
       miniStatus.textContent = st.playing ? "Đang phát" : "Đã tạm dừng";
       miniBtn.textContent = st.playing ? "⏸" : "▶";
     }else{
@@ -553,10 +546,10 @@ const searchPlayer = createPlayer({
   }
 });
 
-function renderSearchList(){
+function drawSearchResults(){
   searchResults.innerHTML = "";
   searchList.forEach((item, idx) => {
-    const isPlaying = activeSearchTrack && activeSearchTrack.title === item.title && searchPlayer.state.playing;
+    const isPlaying = currentSearchTrack && currentSearchTrack.title === item.title && searchDeck.st.playing;
     const row = document.createElement("div");
     row.className = "track-card" + (isPlaying ? " playing" : "");
     row.innerHTML = `<div><div class="track-title">${item.title}</div><div class="track-sub">${item.artist}</div></div>`;
@@ -564,56 +557,53 @@ function renderSearchList(){
     btn.type = "button";
     btn.className = "track-play-btn";
     btn.textContent = isPlaying ? "⏸" : "▶";
-    btn.onclick = () => playSearchItem(idx);
+    btn.onclick = () => pickSearchTrack(idx);
     row.appendChild(btn);
     searchResults.appendChild(row);
   });
 }
 
-function playSearchItem(idx){
+function pickSearchTrack(idx){
   const item = searchList[idx];
   if(!item) return;
-  if(activeSearchTrack && activeSearchTrack.title === item.title && searchPlayer.state.playing){
-    searchPlayer.pause();
+  if(currentSearchTrack && currentSearchTrack.title === item.title && searchDeck.st.playing){
+    searchDeck.pause();
     return;
   }
-  if(bioPlayer.state.playing){
-    bioPlayer.pause();
-  }
-  activeSearchTrack = item;
-  searchPlayer.load(item);
-  searchPlayer.play();
+  if(bioDeck.st.playing) bioDeck.pause();
+  currentSearchTrack = item;
+  searchDeck.setMeta(item);
+  searchDeck.play();
 }
 
 function toggleSearchPlay(){
-  if(!activeSearchTrack) return;
-  if(searchPlayer.state.playing){
-    searchPlayer.pause();
+  if(!currentSearchTrack) return;
+  if(searchDeck.st.playing){
+    searchDeck.pause();
   }else{
-    if(bioPlayer.state.playing) bioPlayer.pause();
-    searchPlayer.play();
+    if(bioDeck.st.playing) bioDeck.pause();
+    searchDeck.play();
   }
 }
 
 function clearSearch(){
   searchInput.value = "";
   searchList = [];
-  activeSearchTrack = null;
-  searchPlayer.pause();
-  renderSearchList();
-  miniNow.classList.remove("show");
+  currentSearchTrack = null;
+  searchDeck.pause();
+  drawSearchResults();
 }
 
 searchInput.addEventListener("input", () => {
   const q = searchInput.value.trim().toLowerCase();
   if(!q){
     searchList = [];
-    renderSearchList();
+    drawSearchResults();
     return;
   }
   const matched = catalog.filter(x => x.title.toLowerCase().includes(q) || x.artist.toLowerCase().includes(q));
-  searchList = matched.length ? matched : [{title: searchInput.value.trim(), artist: "Bài hát", patIdx: 1, pitch: 1.05, durationSec: 200}];
-  renderSearchList();
+  searchList = matched.length ? matched : [{title: searchInput.value.trim(), artist: "Bài hát", patIdx: 1, durationSec: 200}];
+  drawSearchResults();
 });
 
 /* ---------------- CHESS.COM STATS & HISTORY ---------------- */
@@ -624,10 +614,10 @@ async function loadChessStats(){
   try{
     const r = await fetch(chessAPI + "/stats");
     const d = await r.json();
-    document.getElementById("dailyElo").textContent = d.chess_daily?.last?.rating ?? "—";
-    document.getElementById("rapidElo").textContent = d.chess_rapid?.last?.rating ?? "—";
-    document.getElementById("blitzElo").textContent = d.chess_blitz?.last?.rating ?? "—";
-    document.getElementById("bulletElo").textContent = d.chess_bullet?.last?.rating ?? "—";
+    document.getElementById("dailyElo").textContent = d.chess_daily?.last?.rating ? Number(d.chess_daily.last.rating).toLocaleString("vi-VN") : "—";
+    document.getElementById("rapidElo").textContent = d.chess_rapid?.last?.rating ? Number(d.chess_rapid.last.rating).toLocaleString("vi-VN") : "—";
+    document.getElementById("blitzElo").textContent = d.chess_blitz?.last?.rating ? Number(d.chess_blitz.last.rating).toLocaleString("vi-VN") : "—";
+    document.getElementById("bulletElo").textContent = d.chess_bullet?.last?.rating ? Number(d.chess_bullet.last.rating).toLocaleString("vi-VN") : "—";
     document.getElementById("eloUpdated").textContent = "Dữ liệu công khai từ Chess.com";
   }catch(_){
     document.getElementById("eloUpdated").textContent = "Không tải được dữ liệu Chess.com.";
@@ -646,7 +636,8 @@ async function loadRecentGames(){
     games.forEach(g => {
       const div = document.createElement("div");
       div.className = "game";
-      div.innerHTML = `<a target="_blank" rel="noopener noreferrer" href="${g.url || "#"}">${g.white?.username || "White"} vs ${g.black?.username || "Black"}</a><div class="muted">Kết quả: ${g.white?.result || ""}</div>`;
+      const dateStr = g.end_time ? new Date(g.end_time * 1000).toLocaleDateString("vi-VN") : "";
+      div.innerHTML = `<a target="_blank" rel="noopener noreferrer" href="${g.url || "#"}">${g.white?.username || "White"} vs ${g.black?.username || "Black"}</a><div class="muted">${dateStr} • Kết quả: ${g.white?.result || ""}</div>`;
       box.appendChild(div);
     });
   }catch(_){
