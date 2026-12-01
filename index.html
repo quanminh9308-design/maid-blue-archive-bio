@@ -84,21 +84,6 @@ header h1{
 .info{text-align:left;margin-top:18px;line-height:1.9;font-size:14px}
 .info b{color:var(--cyan)}
 
-.upload-mini-btn{
-  display:inline-block;
-  margin-top:10px;
-  padding:7px 12px;
-  border-radius:8px;
-  background:#112640;
-  border:1px dashed #38bdf8;
-  color:var(--cyan);
-  font-size:12px;
-  font-weight:bold;
-  cursor:pointer;
-  transition:background .15s,color .15s;
-}
-.upload-mini-btn:hover{background:#19375c;color:#fff}
-
 .badge-link{
   display:inline-block;padding:10px 13px;border-radius:10px;
   background:#1d4168;border:1px solid #3975ae;margin-top:9px;
@@ -251,30 +236,56 @@ header h1{
 
 /* Khung nhạc & thanh bên phải */
 .music-controls{display:flex;gap:9px;justify-content:center;margin:12px 0 6px;flex-wrap:wrap}
-.music-controls button,
-.music-controls label{
+.music-controls button{
   border:1px solid #38bdf8;background:#163659;color:white;
-  padding:9px 13px;border-radius:10px;cursor:pointer;font-size:13px;
+  padding:9px 14px;border-radius:10px;cursor:pointer;font-size:13px;
   transition:background .2s, transform .15s;
 }
-.music-controls button:hover,
-.music-controls label:hover{background:#215082;transform:translateY(-1px)}
+.music-controls button:hover{background:#215082;transform:translateY(-1px)}
 #musicTitle{text-align:center;color:var(--cyan);font-size:14px;font-weight:bold;min-height:24px}
 #musicStatus{text-align:center;color:var(--muted);font-size:12px;min-height:18px;margin-top:4px}
 
-.progress-wrap{
+.seek-row{
   margin-top:10px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.seek-slider{
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  height:7px;
+  border-radius:999px;
   background:#0a1524;
   border:1px solid #223b59;
-  border-radius:999px;
-  height:7px;
-  overflow:hidden;
+  outline:none;
+  cursor:pointer;
 }
-.progress-bar{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,#38bdf8,#1ed760);
-  transition:width .25s linear;
+.seek-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#38bdf8;
+  border:2px solid #ffffff;
+  cursor:pointer;
+  box-shadow:0 0 8px #38bdf8aa;
+}
+.seek-slider::-moz-range-thumb{
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#38bdf8;
+  border:2px solid #ffffff;
+  cursor:pointer;
+}
+.seek-time{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--muted);
 }
 
 .search-box{
@@ -370,11 +381,16 @@ header h1{
   background:#091423;
   border:1px solid var(--line);
   display:none;
+  flex-direction:column;
+  gap:8px;
+}
+.mini-now-playing.show{display:flex}
+.mini-top-row{
+  display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
 }
-.mini-now-playing.show{display:flex}
 .mini-now-text{min-width:0}
 .mini-now-title{font-size:12px;font-weight:bold;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini-now-status{font-size:11px;color:var(--muted);margin-top:2px}
@@ -426,9 +442,6 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
       <img class="avatar" data-img-kind="avatar" src="avatar.jpg" alt="Ảnh đại diện">
       <div class="name">Đậu Đức Cao</div>
       <div class="muted">Chess.com: Blue-Archive-Maid</div>
-
-      <label class="upload-mini-btn" for="avatarPicker">🖼 Đổi ảnh avatar</label>
-      <input id="avatarPicker" type="file" accept="image/*" style="display:none">
 
       <div class="info">
         <div><b>Name:</b> Đậu Đức Cao</div>
@@ -602,16 +615,18 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 
     <section class="panel">
       <h2>♫ MY MUSIC</h2>
-      <div id="musicTitle">Yêu 5</div>
+      <div id="musicTitle">Shape of You</div>
       <div id="musicStatus">Đang khởi động nhạc...</div>
-      <div class="progress-wrap" aria-hidden="true">
-        <div id="musicProgressBar" class="progress-bar"></div>
+      <div class="seek-row">
+        <input id="bioSeekSlider" class="seek-slider" type="range" min="0" max="100" step="0.5" value="0" aria-label="Tua nhạc My Music">
+        <div class="seek-time">
+          <span id="bioCurTime">0:00</span>
+          <span id="bioTotalTime">3:53</span>
+        </div>
       </div>
       <div class="music-controls">
-        <button type="button" onclick="toggleMusic()" id="playButton">▶ / ⏸</button>
-        <button type="button" onclick="nextSong()">⏭ Bài tiếp</button>
-        <label for="localAudioInput">📁 File nhạc</label>
-        <input id="localAudioInput" type="file" accept="audio/*" style="display:none">
+        <button type="button" onclick="toggleBioMusic()" id="playButton">▶ / ⏸</button>
+        <button type="button" onclick="nextBioSong()">⏭ Bài tiếp</button>
       </div>
     </section>
 
@@ -623,11 +638,20 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
       </div>
       <div id="searchResults" class="track-results"></div>
       <div id="miniNowPlaying" class="mini-now-playing">
-        <div class="mini-now-text">
-          <div id="miniNowTitle" class="mini-now-title">—</div>
-          <div id="miniNowStatus" class="mini-now-status">Đang phát</div>
+        <div class="mini-top-row">
+          <div class="mini-now-text">
+            <div id="miniNowTitle" class="mini-now-title">—</div>
+            <div id="miniNowStatus" class="mini-now-status">Đang phát</div>
+          </div>
+          <button id="miniToggleBtn" class="mini-toggle-btn" type="button" onclick="toggleSearchTrack()">⏸</button>
         </div>
-        <button id="miniToggleBtn" class="mini-toggle-btn" type="button" onclick="toggleSearchTrack()">⏸</button>
+        <div class="seek-row" style="margin-top:0">
+          <input id="searchSeekSlider" class="seek-slider" type="range" min="0" max="100" step="0.5" value="0" aria-label="Tua nhạc đang tìm">
+          <div class="seek-time">
+            <span id="searchCurTime">0:00</span>
+            <span id="searchTotalTime">3:20</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -719,15 +743,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
   requestAnimationFrame(tick);
 })();
 
-/* ---------------- AVATAR (LƯU LOCALSTORAGE + FILE AVATAR.JPG + DỰ PHÒNG) ---------------- */
-const SAVED_AVATAR_KEY = "bio_custom_avatar_v1";
-
-function applyAvatarSrc(src){
-  document.querySelectorAll('img[data-img-kind="avatar"]').forEach(img => {
-    img.src = src;
-  });
-}
-
+/* ---------------- AVATAR CỐ ĐỊNH (KHÔNG CHO NGƯỜI XEM TỰ ĐỔI) ---------------- */
 (function initImages(){
   function makeBadgeSvg(bg1, bg2, symbol, borderColor){
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
@@ -741,13 +757,11 @@ function applyAvatarSrc(src){
     return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   }
 
-  const savedAvatar = localStorage.getItem(SAVED_AVATAR_KEY);
-  const avatarFallback = makeBadgeSvg("#0ea5e9", "#091526", "♟", "#7dd3fc");
-
   const fallbacks = {
-    avatar: savedAvatar
-      ? [savedAvatar, "avatar.jpg", "avatar.png", avatarFallback]
-      : ["avatar.jpg", "avatar.png", "avatar.webp", avatarFallback],
+    avatar: [
+      "avatar.jpg", "avatar.png", "avatar.webp",
+      makeBadgeSvg("#0ea5e9", "#091526", "♟", "#7dd3fc")
+    ],
     club1: [
       "chessboard-club.png", "chessboard-club.jpg", "chessboard-club.webp",
       makeBadgeSvg("#1d4ed8", "#0c1a2e", "♔", "#f7c52b")
@@ -763,10 +777,6 @@ function applyAvatarSrc(src){
     const list = fallbacks[kind] || [];
     let i = 0;
 
-    if(kind === "avatar" && list.length){
-      img.src = list[0];
-    }
-
     function tryNext(){
       i++;
       if(i < list.length){
@@ -781,38 +791,21 @@ function applyAvatarSrc(src){
       tryNext();
     }
   });
-
-  const picker = document.getElementById("avatarPicker");
-  if(picker){
-    picker.addEventListener("change", () => {
-      const file = picker.files && picker.files[0];
-      if(!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        if(typeof reader.result === "string"){
-          try{ localStorage.setItem(SAVED_AVATAR_KEY, reader.result); }catch(_){}
-          applyAvatarSrc(reader.result);
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-  }
 })();
 
-/* ---------------- TRÌNH PHÁT NHẠC (TỰ ĐỘNG PHÁT KHI VÀO BIO) ---------------- */
-const fileAudio = new Audio();
-fileAudio.preload = "auto";
-let hasCustomFileAudio = false;
-let customFileName = "";
-
+/* ---------------- HAI TRÌNH PHÁT NHẠC ĐỘC LẬP & CÓ THANH TUA ---------------- */
 let audioCtx = null;
-let stepTimer = null;
-let progressTimer = null;
-let activeSource = null;
-let isPlaying = false;
-let userPausedManually = false;
-let stepIndex = 0;
-let progressPct = 0;
+
+function ensureAudioContext(){
+  if(!audioCtx){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(AC) audioCtx = new AC();
+  }
+  if(audioCtx && audioCtx.state === "suspended"){
+    audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
 
 const tracksPattern = [
   {
@@ -835,206 +828,216 @@ const tracksPattern = [
   }
 ];
 
-function ensureAudioContext(){
-  if(!audioCtx){
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if(AC) audioCtx = new AC();
-  }
-  if(audioCtx && audioCtx.state === "suspended"){
-    audioCtx.resume().catch(() => {});
-  }
-  return audioCtx;
+function formatTimeSec(sec){
+  const s = Math.max(0, Math.floor(sec || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m + ":" + (r < 10 ? "0" + r : r);
 }
 
-function triggerChordStep(patternIdx, pitchMult = 1.0){
-  try{
-    const ctx = ensureAudioContext();
-    if(!ctx) return;
+function createIndependentDeck(opts){
+  const deck = {
+    playing: false,
+    pausedByUser: false,
+    currentSec: 0,
+    durationSec: opts.durationSec || 210,
+    stepIdx: 0,
+    timer: null,
+    patIdx: opts.patIdx || 0,
+    pitch: opts.pitch || 1.0,
+    title: opts.title || "",
+    sliderEl: opts.sliderEl || null,
+    curTimeEl: opts.curTimeEl || null,
+    totTimeEl: opts.totTimeEl || null,
+    onUpdate: opts.onUpdate || function(){}
+  };
 
-    const pat = tracksPattern[patternIdx % tracksPattern.length];
-    const now = ctx.currentTime;
-    const dur = Math.min(0.45, (pat.tempo / 1000) * 0.95);
-
-    const bassFreq = pat.bass[stepIndex % pat.bass.length] * pitchMult;
-    const leadFreq = pat.lead[stepIndex % pat.lead.length] * pitchMult;
-    stepIndex++;
-
-    const bassOsc = ctx.createOscillator();
-    const bassGain = ctx.createGain();
-    bassOsc.type = "sine";
-    bassOsc.frequency.setValueAtTime(bassFreq, now);
-    bassGain.gain.setValueAtTime(0.001, now);
-    bassGain.gain.exponentialRampToValueAtTime(0.065, now + 0.03);
-    bassGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-    bassOsc.connect(bassGain);
-    bassGain.connect(ctx.destination);
-    bassOsc.start(now);
-    bassOsc.stop(now + dur + 0.02);
-
-    const leadOsc = ctx.createOscillator();
-    const leadGain = ctx.createGain();
-    leadOsc.type = "triangle";
-    leadOsc.frequency.setValueAtTime(leadFreq, now);
-    leadGain.gain.setValueAtTime(0.001, now);
-    leadGain.gain.exponentialRampToValueAtTime(0.04, now + 0.03);
-    leadGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.85);
-    leadOsc.connect(leadGain);
-    leadGain.connect(ctx.destination);
-    leadOsc.start(now);
-    leadOsc.stop(now + dur + 0.02);
-  }catch(_){}
-}
-
-function stopSynthEngine(){
-  if(stepTimer){
-    clearInterval(stepTimer);
-    stepTimer = null;
+  function renderTimeAndSlider(){
+    const pct = deck.durationSec > 0 ? Math.min(100, Math.max(0, (deck.currentSec / deck.durationSec) * 100)) : 0;
+    if(deck.sliderEl) deck.sliderEl.value = pct.toFixed(1);
+    if(deck.curTimeEl) deck.curTimeEl.textContent = formatTimeSec(deck.currentSec);
+    if(deck.totTimeEl) deck.totTimeEl.textContent = formatTimeSec(deck.durationSec);
   }
-}
 
-function startProgressTicker(){
-  if(progressTimer) clearInterval(progressTimer);
-  progressTimer = setInterval(() => {
-    if(!isPlaying) return;
-    if(hasCustomFileAudio && !fileAudio.paused && fileAudio.duration){
-      progressPct = (fileAudio.currentTime / fileAudio.duration) * 100;
-    }else{
-      progressPct = (progressPct + 1.5) % 100;
+  function emitNote(){
+    try{
+      const ctx = ensureAudioContext();
+      if(!ctx) return;
+      const pat = tracksPattern[deck.patIdx % tracksPattern.length];
+      const now = ctx.currentTime;
+      const dur = Math.min(0.42, (pat.tempo / 1000) * 0.9);
+      const bFreq = pat.bass[deck.stepIdx % pat.bass.length] * deck.pitch;
+      const lFreq = pat.lead[deck.stepIdx % pat.lead.length] * deck.pitch;
+      deck.stepIdx++;
+
+      const bassOsc = ctx.createOscillator();
+      const bassGain = ctx.createGain();
+      bassOsc.type = "sine";
+      bassOsc.frequency.setValueAtTime(bFreq, now);
+      bassGain.gain.setValueAtTime(0.001, now);
+      bassGain.gain.exponentialRampToValueAtTime(0.06, now + 0.03);
+      bassGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      bassOsc.connect(bassGain);
+      bassGain.connect(ctx.destination);
+      bassOsc.start(now);
+      bassOsc.stop(now + dur + 0.02);
+
+      const leadOsc = ctx.createOscillator();
+      const leadGain = ctx.createGain();
+      leadOsc.type = "triangle";
+      leadOsc.frequency.setValueAtTime(lFreq, now);
+      leadGain.gain.setValueAtTime(0.001, now);
+      leadGain.gain.exponentialRampToValueAtTime(0.038, now + 0.03);
+      leadGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.85);
+      leadOsc.connect(leadGain);
+      leadGain.connect(ctx.destination);
+      leadOsc.start(now);
+      leadOsc.stop(now + dur + 0.02);
+    }catch(_){}
+  }
+
+  function stopLoop(){
+    if(deck.timer){
+      clearInterval(deck.timer);
+      deck.timer = null;
     }
-    const bar = document.getElementById("musicProgressBar");
-    if(bar) bar.style.width = progressPct.toFixed(1) + "%";
-  }, 250);
-}
+  }
 
-function startPlaybackEngine(patternIdx = 0, pitchMult = 1.0){
-  stopSynthEngine();
-  if(hasCustomFileAudio && fileAudio.src){
-    fileAudio.play().then(() => {
-      startProgressTicker();
-    }).catch(() => {
-      const pat = tracksPattern[patternIdx % tracksPattern.length];
-      stepTimer = setInterval(() => triggerChordStep(patternIdx, pitchMult), pat.tempo);
-      startProgressTicker();
+  function start(){
+    stopLoop();
+    deck.playing = true;
+    deck.pausedByUser = false;
+    const pat = tracksPattern[deck.patIdx % tracksPattern.length];
+    const tickMs = 250;
+    let noteAcc = pat.tempo;
+
+    emitNote();
+    deck.timer = setInterval(() => {
+      if(!deck.playing) return;
+      deck.currentSec += tickMs / 1000;
+      if(deck.currentSec >= deck.durationSec){
+        deck.currentSec = 0;
+      }
+      noteAcc += tickMs;
+      if(noteAcc >= pat.tempo){
+        noteAcc = 0;
+        emitNote();
+      }
+      renderTimeAndSlider();
+    }, tickMs);
+
+    renderTimeAndSlider();
+    deck.onUpdate();
+  }
+
+  function pause(byUser = false){
+    deck.playing = false;
+    if(byUser) deck.pausedByUser = true;
+    stopLoop();
+    renderTimeAndSlider();
+    deck.onUpdate();
+  }
+
+  function seekToPercent(pct){
+    const clamped = Math.min(100, Math.max(0, Number(pct) || 0));
+    deck.currentSec = (clamped / 100) * deck.durationSec;
+    deck.stepIdx = Math.floor(deck.currentSec * 2);
+    renderTimeAndSlider();
+    deck.onUpdate();
+  }
+
+  function setTrack(meta){
+    deck.title = meta.title;
+    deck.patIdx = meta.pat ?? 0;
+    deck.pitch = meta.pitch ?? 1.0;
+    deck.durationSec = meta.durationSec ?? 210;
+    deck.currentSec = 0;
+    deck.stepIdx = 0;
+    renderTimeAndSlider();
+  }
+
+  if(deck.sliderEl){
+    deck.sliderEl.addEventListener("input", (e) => {
+      seekToPercent(e.target.value);
     });
-    return;
   }
-  const pat = tracksPattern[patternIdx % tracksPattern.length];
-  triggerChordStep(patternIdx, pitchMult);
-  stepTimer = setInterval(() => triggerChordStep(patternIdx, pitchMult), pat.tempo);
-  startProgressTicker();
+
+  renderTimeAndSlider();
+
+  return { deck, start, pause, seekToPercent, setTrack };
 }
 
-/* ---------------- MY MUSIC ---------------- */
-const songs = [
-  {title:"Yêu 5", pat:0, pitch:1.0},
-  {title:"Monody", pat:1, pitch:1.06},
-  {title:"Ghen", pat:0, pitch:0.96},
-  {title:"Shape of You", pat:1, pitch:1.02},
-  {title:"Monster", pat:2, pitch:0.92}
+/* ---------------- DECK 1: MY MUSIC ---------------- */
+const bioSongs = [
+  {title:"Shape of You", pat:1, pitch:1.02, durationSec:233},
+  {title:"Yêu 5", pat:0, pitch:1.0, durationSec:248},
+  {title:"Monody", pat:1, pitch:1.06, durationSec:290},
+  {title:"Ghen", pat:0, pitch:0.96, durationSec:232},
+  {title:"Monster", pat:2, pitch:0.92, durationSec:255}
 ];
-let songIndex = 0;
+let bioIdx = 0;
 
-function renderBioMusicUI(){
-  const s = songs[songIndex];
-  const displayName = hasCustomFileAudio && customFileName ? customFileName : s.title;
-  const activeHere = activeSource === "bio" && isPlaying;
-  document.getElementById("musicTitle").textContent = displayName;
-  document.getElementById("musicStatus").textContent = activeHere ? "Đang phát" : "Đã tạm dừng";
+const bioController = createIndependentDeck({
+  title: bioSongs[0].title,
+  patIdx: bioSongs[0].pat,
+  pitch: bioSongs[0].pitch,
+  durationSec: bioSongs[0].durationSec,
+  sliderEl: document.getElementById("bioSeekSlider"),
+  curTimeEl: document.getElementById("bioCurTime"),
+  totTimeEl: document.getElementById("bioTotalTime"),
+  onUpdate: renderBioUI
+});
+
+function renderBioUI(){
+  const s = bioSongs[bioIdx];
+  document.getElementById("musicTitle").textContent = s.title;
+  document.getElementById("musicStatus").textContent = bioController.deck.playing ? "Đang phát" : "Đã tạm dừng";
 }
 
-function pauseAllPlayback(){
-  isPlaying = false;
-  stopSynthEngine();
-  if(progressTimer){
-    clearInterval(progressTimer);
-    progressTimer = null;
+function toggleBioMusic(){
+  if(bioController.deck.playing){
+    bioController.pause(true);
+  }else{
+    bioController.start();
   }
-  try{ fileAudio.pause(); }catch(_){}
-  renderBioMusicUI();
-  renderSearchUI();
 }
 
-function toggleMusic(){
-  if(activeSource === "bio" && isPlaying){
-    userPausedManually = true;
-    pauseAllPlayback();
-    activeSource = null;
-    renderBioMusicUI();
-    return;
-  }
-  userPausedManually = false;
-  const s = songs[songIndex];
-  activeSource = "bio";
-  isPlaying = true;
-  startPlaybackEngine(s.pat, s.pitch);
-  renderBioMusicUI();
-  renderSearchUI();
+function nextBioSong(){
+  bioIdx = (bioIdx + 1) % bioSongs.length;
+  const s = bioSongs[bioIdx];
+  bioController.setTrack(s);
+  bioController.start();
 }
 
-function nextSong(){
-  userPausedManually = false;
-  hasCustomFileAudio = false;
-  songIndex = (songIndex + 1) % songs.length;
-  const s = songs[songIndex];
-  activeSource = "bio";
-  isPlaying = true;
-  startPlaybackEngine(s.pat, s.pitch);
-  renderBioMusicUI();
-  renderSearchUI();
-}
-
-function triggerAutoPlayOnEnter(){
-  if(userPausedManually || isPlaying) return;
-  const s = songs[songIndex];
-  activeSource = "bio";
-  isPlaying = true;
-  startPlaybackEngine(s.pat, s.pitch);
-  renderBioMusicUI();
-  renderSearchUI();
-}
+renderBioUI();
 
 window.addEventListener("DOMContentLoaded", () => {
-  triggerAutoPlayOnEnter();
+  bioController.start();
 });
 
 ["pointerdown", "keydown", "touchstart"].forEach(evtName => {
   window.addEventListener(evtName, () => {
-    if(!userPausedManually && !isPlaying){
-      triggerAutoPlayOnEnter();
+    if(!bioController.deck.pausedByUser && !bioController.deck.playing){
+      bioController.start();
     }else if(audioCtx && audioCtx.state === "suspended"){
       audioCtx.resume().catch(() => {});
     }
   }, { passive: true });
 });
 
-document.getElementById("localAudioInput").addEventListener("change", (e) => {
-  const file = e.target.files && e.target.files[0];
-  if(!file) return;
-  userPausedManually = false;
-  const url = URL.createObjectURL(file);
-  fileAudio.src = url;
-  hasCustomFileAudio = true;
-  customFileName = file.name.replace(/\.[^/.]+$/, "");
-  activeSource = "bio";
-  isPlaying = true;
-  startPlaybackEngine(0, 1.0);
-  renderBioMusicUI();
-  renderSearchUI();
-});
-
-/* ---------------- TÌM NHẠC (NHẤN ENTER RA DANH SÁCH) ---------------- */
+/* ---------------- DECK 2: SPOTIFY PLAYER (HOÀN TOÀN ĐỘC LẬP) ---------------- */
 const catalog = [
-  {title:"Darkside", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", pat:1, pitch:1.05},
-  {title:"Darkside - Sped up Remix", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", pat:1, pitch:1.18},
-  {title:"Darkside - Slowed & reverb", artist:"Mr Panda", kind:"Bài hát", pat:2, pitch:0.86},
-  {title:"Darkside (Nightcore)", artist:"Nightcore Nation", kind:"Bài hát", pat:1, pitch:1.22},
-  {title:"Nevada", artist:"Vicetone ft. Cozi Zuehlsdorff", kind:"Bài hát", pat:1, pitch:1.08},
-  {title:"Faded", artist:"Alan Walker", kind:"Bài hát", pat:2, pitch:1.02},
-  {title:"Monody", artist:"TheFatRat ft. Laura Brehm", kind:"Bài hát", pat:1, pitch:1.12},
-  {title:"Shape of You", artist:"Ed Sheeran", kind:"Bài hát", pat:0, pitch:1.06},
-  {title:"Blinding Lights", artist:"The Weeknd", kind:"Bài hát", pat:1, pitch:1.12},
-  {title:"Yêu 5", artist:"Rhymastic", kind:"Bài hát", pat:0, pitch:1.0},
-  {title:"Ghen", artist:"Khắc Hưng, Erik, Min", kind:"Bài hát", pat:0, pitch:1.04}
+  {title:"Darkside", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", pat:1, pitch:1.05, durationSec:211},
+  {title:"Darkside - Sped up Remix", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", pat:1, pitch:1.18, durationSec:178},
+  {title:"Darkside - Slowed & reverb", artist:"Mr Panda", kind:"Bài hát", pat:2, pitch:0.86, durationSec:246},
+  {title:"Darkside (Nightcore)", artist:"Nightcore Nation", kind:"Bài hát", pat:1, pitch:1.22, durationSec:184},
+  {title:"Nevada", artist:"Vicetone ft. Cozi Zuehlsdorff", kind:"Bài hát", pat:1, pitch:1.08, durationSec:207},
+  {title:"Faded", artist:"Alan Walker", kind:"Bài hát", pat:2, pitch:1.02, durationSec:212},
+  {title:"Monody", artist:"TheFatRat ft. Laura Brehm", kind:"Bài hát", pat:1, pitch:1.12, durationSec:290},
+  {title:"Shape of You", artist:"Ed Sheeran", kind:"Bài hát", pat:0, pitch:1.06, durationSec:233},
+  {title:"Blinding Lights", artist:"The Weeknd", kind:"Bài hát", pat:1, pitch:1.12, durationSec:200},
+  {title:"Yêu 5", artist:"Rhymastic", kind:"Bài hát", pat:0, pitch:1.0, durationSec:248},
+  {title:"Ghen", artist:"Khắc Hưng, Erik, Min", kind:"Bài hát", pat:0, pitch:1.04, durationSec:232}
 ];
 
 const searchInput = document.getElementById("musicSearchInput");
@@ -1046,6 +1049,17 @@ const miniToggleBtn = document.getElementById("miniToggleBtn");
 
 let currentSearchList = [];
 let selectedSearchTrack = null;
+
+const searchController = createIndependentDeck({
+  title: "",
+  patIdx: 1,
+  pitch: 1.05,
+  durationSec: 200,
+  sliderEl: document.getElementById("searchSeekSlider"),
+  curTimeEl: document.getElementById("searchCurTime"),
+  totTimeEl: document.getElementById("searchTotalTime"),
+  onUpdate: renderSearchUI
+});
 
 function buildResultsFromQuery(query){
   const q = (query || "").trim();
@@ -1061,9 +1075,9 @@ function buildResultsFromQuery(query){
     currentSearchList = matched;
   }else{
     currentSearchList = [
-      {title: q, artist: "Kết quả tìm kiếm", kind: "Bài hát", pat:0, pitch:1.0},
-      {title: q + " - Remix", artist: "Bản phối lại", kind: "Bài hát", pat:1, pitch:1.14},
-      {title: q + " - Slowed", artist: "Bản chậm", kind: "Bài hát", pat:2, pitch:0.88}
+      {title: q, artist: "Kết quả tìm kiếm", kind: "Bài hát", pat:0, pitch:1.0, durationSec:205},
+      {title: q + " - Remix", artist: "Bản phối lại", kind: "Bài hát", pat:1, pitch:1.14, durationSec:186},
+      {title: q + " - Slowed", artist: "Bản chậm", kind: "Bài hát", pat:2, pitch:0.88, durationSec:238}
     ];
   }
 }
@@ -1071,7 +1085,7 @@ function buildResultsFromQuery(query){
 function renderSearchUI(){
   searchResultsEl.innerHTML = "";
   currentSearchList.forEach((track, idx) => {
-    const isThisPlaying = activeSource === "search" && selectedSearchTrack && selectedSearchTrack.title === track.title && isPlaying;
+    const isThisPlaying = selectedSearchTrack && selectedSearchTrack.title === track.title && searchController.deck.playing;
     const card = document.createElement("div");
     card.className = "track-card" + (isThisPlaying ? " playing" : "");
 
@@ -1106,11 +1120,11 @@ function renderSearchUI(){
     searchResultsEl.appendChild(card);
   });
 
-  if(selectedSearchTrack && activeSource === "search"){
+  if(selectedSearchTrack){
     miniBox.classList.add("show");
     miniTitle.textContent = selectedSearchTrack.title;
-    miniStatus.textContent = isPlaying ? "Đang phát" : "Đã tạm dừng";
-    miniToggleBtn.textContent = isPlaying ? "⏸" : "▶";
+    miniStatus.textContent = searchController.deck.playing ? "Đang phát" : "Đã tạm dừng";
+    miniToggleBtn.textContent = searchController.deck.playing ? "⏸" : "▶";
   }else{
     miniBox.classList.remove("show");
   }
@@ -1119,40 +1133,36 @@ function renderSearchUI(){
 function playSearchTrack(idx){
   const track = currentSearchList[idx];
   if(!track) return;
-  if(activeSource === "search" && selectedSearchTrack && selectedSearchTrack.title === track.title && isPlaying){
-    userPausedManually = true;
-    pauseAllPlayback();
+  const sameTrack = selectedSearchTrack && selectedSearchTrack.title === track.title;
+  if(sameTrack && searchController.deck.playing){
+    searchController.pause(true);
     return;
   }
-  userPausedManually = false;
-  hasCustomFileAudio = false;
+  if(bioController.deck.playing){
+    bioController.pause(true);
+  }
   selectedSearchTrack = track;
-  activeSource = "search";
-  isPlaying = true;
-  startPlaybackEngine(track.pat ?? 0, track.pitch ?? 1.0);
-  renderBioMusicUI();
-  renderSearchUI();
+  searchController.setTrack(track);
+  searchController.start();
 }
 
 function toggleSearchTrack(){
   if(!selectedSearchTrack) return;
-  if(activeSource === "search" && isPlaying){
-    userPausedManually = true;
-    pauseAllPlayback();
+  if(searchController.deck.playing){
+    searchController.pause(true);
   }else{
-    userPausedManually = false;
-    activeSource = "search";
-    isPlaying = true;
-    startPlaybackEngine(selectedSearchTrack.pat ?? 0, selectedSearchTrack.pitch ?? 1.0);
-    renderBioMusicUI();
-    renderSearchUI();
+    if(bioController.deck.playing){
+      bioController.pause(true);
+    }
+    searchController.start();
   }
 }
 
 function clearSearch(){
   searchInput.value = "";
   currentSearchList = [];
-  if(activeSource === "search") pauseAllPlayback();
+  selectedSearchTrack = null;
+  searchController.pause(true);
   renderSearchUI();
 }
 
@@ -1164,9 +1174,41 @@ searchInput.addEventListener("keydown", (e) => {
   }
 });
 
-/* ---------------- CHESS.COM PUBLIC STATS ---------------- */
+/* ---------------- CHESS.COM PUBLIC STATS & AVATAR ---------------- */
 const chessUser="Blue-Archive-Maid";
 const chessAPI="https://api.chess.com/pub/player/"+chessUser;
+
+async function loadChessProfileAvatar(){
+  try{
+    const res = await fetch(chessAPI);
+    if(!res.ok) return;
+    const profile = await res.json();
+    if(profile && profile.avatar){
+      document.querySelectorAll('img[data-img-kind="avatar"]').forEach(img => {
+        const probe = new Image();
+        probe.onload = () => {
+          if(probe.naturalWidth > 0 && img.dataset.usingLocalFile !== "true"){
+            img.src = profile.avatar;
+          }
+        };
+        probe.src = profile.avatar;
+      });
+    }
+  }catch(_){}
+}
+
+(function markLocalAvatarIfExists(){
+  const probe = new Image();
+  probe.onload = function(){
+    if(probe.naturalWidth > 0){
+      document.querySelectorAll('img[data-img-kind="avatar"]').forEach(img => {
+        img.dataset.usingLocalFile = "true";
+        img.src = "avatar.jpg";
+      });
+    }
+  };
+  probe.src = "avatar.jpg";
+})();
 
 async function loadChessStats(){
   try{
@@ -1237,6 +1279,7 @@ async function loadRecentGames(){
     list.innerHTML='<div class="muted">Không tải được ván đấu. Hãy mở lịch sử trực tiếp trên Chess.com.</div>';
   }
 }
+loadChessProfileAvatar();
 loadChessStats();
 loadRecentGames();
 setInterval(loadChessStats,30*60*1000);
