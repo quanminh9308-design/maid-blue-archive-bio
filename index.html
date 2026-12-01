@@ -235,12 +235,11 @@ header h1{
 .track-card.active{border-color:var(--green);background:#12293e}
 .track-title{font-size:13px;font-weight:bold;color:#fff}
 .track-sub{font-size:11px;color:var(--muted);margin-top:2px}
-.track-play-btn,.track-ext-btn{
+.track-play-btn{
   padding:6px 11px;border-radius:999px;border:0;
   font-weight:bold;font-size:12px;cursor:pointer;flex-shrink:0;
+  background:var(--green);color:#06110a;
 }
-.track-play-btn{background:var(--green);color:#06110a}
-.track-ext-btn{background:#1d4168;color:#fff;text-decoration:none;display:inline-block}
 
 .club{
   display:flex;align-items:center;gap:12px;padding:11px;
@@ -272,14 +271,14 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
 
 <header>
   <h1>Welcome to my bio</h1>
-  <img class="top-avatar" src="top-avatar.jpg.jpg" alt="Avatar Chess.com">
+  <img id="topAvatarImg" class="top-avatar" src="top-avatar.jpg.jpg" alt="Avatar Chess.com">
   <div class="top-nick">Blue-Archive-Maid</div>
 </header>
 
 <div class="layout">
   <aside class="left-col">
     <section class="panel profile">
-      <img class="avatar" src="avatar.jpg.png" alt="Ảnh đại diện">
+      <img id="profileAvatarImg" class="avatar" src="avatar.jpg.png" alt="Ảnh đại diện">
       <div class="name">Đậu Đức Cao</div>
       <div class="muted">Chess.com: Blue-Archive-Maid</div>
 
@@ -366,10 +365,10 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
     <section class="panel">
       <h2>🎧 TÌM KIẾM NHẠC</h2>
       <div class="search-box">
-        <input id="searchInput" type="text" placeholder="Gõ tên bài bất kỳ..." autocomplete="off">
+        <input id="searchInput" type="text" placeholder="Gõ tên bài hát (vd: darkside, dancin...)" autocomplete="off">
         <button class="search-clear" type="button" onclick="clearSearch()">✕</button>
       </div>
-      <div class="muted" style="margin-bottom:8px">Tìm trong danh sách hoặc mở nhanh bài hát khác bạn vừa gõ.</div>
+      <div class="muted" style="margin-bottom:8px">Phát trực tiếp ngay trên trang bio, tự dừng bài cũ.</div>
       <div id="searchResults" class="track-results"></div>
     </section>
 
@@ -390,6 +389,35 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
 <footer>© 2026 Đậu Đức Cao • Personal Bio Website</footer>
 
 <script>
+/* Tự động thử các biến thể tên/đuôi nếu avatar bị lệch đuôi trên repo */
+(function bindAvatarFallback(){
+  const configs = [
+    {
+      id: "topAvatarImg",
+      candidates: ["top-avatar.jpg.jpg", "top-avatar.jpg", "top-avatar.png", "top-avatar.webp", "avatar.jpg.png", "avatar.jpg"]
+    },
+    {
+      id: "profileAvatarImg",
+      candidates: ["avatar.jpg.png", "avatar.jpg", "avatar.png", "avatar.webp", "top-avatar.jpg.jpg", "top-avatar.jpg"]
+    }
+  ];
+
+  configs.forEach(({ id, candidates }) => {
+    const img = document.getElementById(id);
+    if(!img) return;
+    let idx = 0;
+    img.onerror = function(){
+      idx += 1;
+      if(idx < candidates.length){
+        img.src = candidates[idx];
+      }else{
+        img.onerror = null;
+      }
+    };
+  });
+})();
+
+/* Nền sóng biển xanh + trắng uốn lượn phía dưới & chấm trắng bay lên */
 (function initOceanWaveAndDots(){
   const canvas = document.getElementById("bgWaveCanvas");
   if(!canvas) return;
@@ -519,6 +547,7 @@ const songs = [
 ];
 
 let currentIdx = 0;
+let customSong = null; // { title, query, videoId } khi phát bài gõ tìm kiếm trực tiếp trên bio
 let isPlaying = true;
 let ytPlayer = null;
 let ytReady = false;
@@ -530,9 +559,12 @@ const playlistBox = document.getElementById("playlistBox");
 const searchInput = document.getElementById("searchInput");
 const searchResults = document.getElementById("searchResults");
 
+function getActiveTitle(){
+  return customSong ? customSong.title : songs[currentIdx].title;
+}
+
 function syncPlayerUI(){
-  const song = songs[currentIdx];
-  musicTitle.textContent = song.title;
+  musicTitle.textContent = getActiveTitle();
   musicState.textContent = isPlaying ? "Đang phát" : "Đã dừng";
   togglePlayBtn.textContent = isPlaying ? "⏸ Dừng" : "▶ Phát";
   renderPlaylist();
@@ -542,33 +574,42 @@ function syncPlayerUI(){
 function renderPlaylist(){
   playlistBox.innerHTML = "";
   songs.forEach((s, idx) => {
+    const isSel = !customSong && idx === currentIdx;
     const row = document.createElement("div");
-    row.className = "pl-item" + (idx === currentIdx ? " active" : "");
-    row.innerHTML = `<span>${idx + 1}. ${s.title}</span><span>${idx === currentIdx && isPlaying ? "♫" : "▶"}</span>`;
+    row.className = "pl-item" + (isSel ? " active" : "");
+    row.innerHTML = `<span>${idx + 1}. ${s.title}</span><span>${isSel && isPlaying ? "♫" : "▶"}</span>`;
     row.onclick = () => selectSong(idx, true);
     playlistBox.appendChild(row);
   });
 }
 
-function forcePlayIfBlocked(player){
+function stopCurrentAudio(){
+  if(ytReady && ytPlayer){
+    try{ ytPlayer.stopVideo(); }catch(_){}
+  }
+  isPlaying = false;
+}
+
+function playWithSound(player){
   try{
-    if(player.getPlayerState() !== YT.PlayerState.PLAYING){
-      player.mute();
-      player.playVideo();
-    }
+    player.unMute();
+    player.setVolume(100);
+    player.playVideo();
   }catch(_){}
 }
 
 function loadVideoByIndex(idx, autoPlay){
+  customSong = null;
   currentIdx = (idx + songs.length) % songs.length;
   isPlaying = Boolean(autoPlay);
   const song = songs[currentIdx];
 
   if(ytReady && ytPlayer){
+    stopCurrentAudio();
+    isPlaying = Boolean(autoPlay);
     if(autoPlay){
       ytPlayer.loadVideoById(song.videoId);
-      ytPlayer.playVideo();
-      setTimeout(() => forcePlayIfBlocked(ytPlayer), 140);
+      setTimeout(() => playWithSound(ytPlayer), 120);
     }else{
       ytPlayer.cueVideoById(song.videoId);
     }
@@ -583,14 +624,36 @@ function selectSong(idx, autoPlay){
   loadVideoByIndex(idx, autoPlay !== false);
 }
 
+function playCustomQueryInline(queryText){
+  const q = (queryText || "").trim();
+  if(!q) return;
+
+  // Dừng bài hiện tại trước khi chuyển sang bài tìm kiếm mới
+  stopCurrentAudio();
+  customSong = { title: q, query: q };
+  isPlaying = true;
+
+  if(ytReady && ytPlayer){
+    ytPlayer.loadPlaylist({
+      listType: "search",
+      list: q,
+      index: 0
+    });
+    setTimeout(() => playWithSound(ytPlayer), 160);
+  }else{
+    const host = document.getElementById("ytPlayerHost");
+    host.innerHTML = `<iframe src="https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(q)}&autoplay=1&controls=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
+  }
+  syncPlayerUI();
+}
+
 function togglePlay(){
   if(!ytReady || !ytPlayer) return;
   if(isPlaying){
     ytPlayer.pauseVideo();
     isPlaying = false;
   }else{
-    ytPlayer.unMute();
-    ytPlayer.playVideo();
+    playWithSound(ytPlayer);
     isPlaying = true;
   }
   syncPlayerUI();
@@ -611,7 +674,7 @@ function renderSearch(q){
 
   if(matches.length){
     matches.forEach(({ s, idx }) => {
-      const active = idx === currentIdx && isPlaying;
+      const active = !customSong && idx === currentIdx && isPlaying;
       const card = document.createElement("div");
       card.className = "track-card" + (active ? " active" : "");
       card.innerHTML = `<div><div class="track-title">${s.title}</div><div class="track-sub">${s.artist}</div></div>`;
@@ -620,7 +683,7 @@ function renderSearch(q){
       btn.className = "track-play-btn";
       btn.textContent = active ? "⏸ Dừng" : "▶ Phát";
       btn.onclick = () => {
-        if(idx === currentIdx) togglePlay();
+        if(!customSong && idx === currentIdx) togglePlay();
         else selectSong(idx, true);
       };
       card.appendChild(btn);
@@ -628,10 +691,19 @@ function renderSearch(q){
     });
   }
 
+  const isCustomActive = customSong && customSong.query.toLowerCase() === k && isPlaying;
   const extCard = document.createElement("div");
-  extCard.className = "track-card";
-  const ytSearchUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(raw);
-  extCard.innerHTML = `<div><div class="track-title">${raw}</div><div class="track-sub">Bài khác ngoài danh sách • Mở YouTube</div></div><a class="track-ext-btn" target="_blank" rel="noopener noreferrer" href="${ytSearchUrl}">Mở</a>`;
+  extCard.className = "track-card" + (isCustomActive ? " active" : "");
+  extCard.innerHTML = `<div><div class="track-title">${raw}</div><div class="track-sub">Phát ngay trong khung nhạc của bio</div></div>`;
+  const extBtn = document.createElement("button");
+  extBtn.type = "button";
+  extBtn.className = "track-play-btn";
+  extBtn.textContent = isCustomActive ? "⏸ Dừng" : "▶ Phát";
+  extBtn.onclick = () => {
+    if(isCustomActive) togglePlay();
+    else playCustomQueryInline(raw);
+  };
+  extCard.appendChild(extBtn);
   searchResults.appendChild(extCard);
 }
 
@@ -641,6 +713,18 @@ function clearSearch(){
 }
 
 searchInput.addEventListener("input", () => renderSearch(searchInput.value));
+searchInput.addEventListener("keydown", (e) => {
+  if(e.key === "Enter" && searchInput.value.trim()){
+    e.preventDefault();
+    const q = searchInput.value.trim();
+    const match = songs.find(s => s.title.toLowerCase().includes(q.toLowerCase()));
+    if(match){
+      selectSong(songs.indexOf(match), true);
+    }else{
+      playCustomQueryInline(q);
+    }
+  }
+});
 
 window.onYouTubeIframeAPIReady = function(){
   ytPlayer = new YT.Player("ytPlayerHost", {
@@ -658,8 +742,7 @@ window.onYouTubeIframeAPIReady = function(){
     events: {
       onReady: (ev) => {
         ytReady = true;
-        ev.target.playVideo();
-        setTimeout(() => forcePlayIfBlocked(ev.target), 120);
+        playWithSound(ev.target);
       },
       onStateChange: (ev) => {
         if(ev.data === YT.PlayerState.PLAYING){
