@@ -156,6 +156,20 @@ header h1{
 }
 .game a{font-weight:bold}
 
+.camping-box{
+  border-radius:13px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--panel2);
+}
+.camping-box img{
+  display:block;
+  width:100%;
+  max-height:240px;
+  object-fit:cover;
+  background:#0a1524;
+}
+
 .now-header{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
   margin-bottom:10px;
@@ -358,6 +372,13 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
         <a href="https://www.pixiv.net/en/users/131022434" target="_blank" rel="noopener noreferrer" title="Pixiv"><img src="https://cdn.simpleicons.org/pixiv/0096FA" alt="Pixiv"></a>
       </div>
     </section>
+
+    <section class="panel">
+      <h2>🏕 CAMPING</h2>
+      <div class="camping-box">
+        <img id="campingGifImg" src="camping.gif" alt="Camping GIF">
+      </div>
+    </section>
   </aside>
 
   <main class="center-col">
@@ -433,10 +454,9 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
     <section class="panel">
       <h2>🎧 TÌM KIẾM NHẠC</h2>
       <div class="search-box">
-        <input id="searchInput" type="text" placeholder="Gõ tên bài hát để hiện danh sách..." autocomplete="off">
+        <input id="searchInput" type="text" placeholder="Gõ tên bài" autocomplete="off">
         <button class="search-clear" type="button" onclick="clearSearch()">✕</button>
       </div>
-      <div class="muted" style="margin-bottom:8px">Gõ tên bài để liệt kê danh sách gợi ý và bấm nghe ngay trên bio.</div>
       <div id="searchResults" class="track-results"></div>
     </section>
 
@@ -457,8 +477,8 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
 <footer>© 2026 Đậu Đức Cao • Personal Bio Website</footer>
 
 <script>
-/* Dự phòng nếu avatar bị đổi đuôi khi tải lên GitHub */
-(function bindAvatarFallback(){
+/* Tự động thử các biến thể đuôi file nếu ảnh trên repo lệch đuôi */
+(function bindMediaFallback(){
   const configs = [
     {
       id: "topAvatarImg",
@@ -467,6 +487,10 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
     {
       id: "profileAvatarImg",
       candidates: ["avatar.jpg.png", "avatar.jpg", "avatar.png", "avatar.webp", "top-avatar.jpg.jpg", "top-avatar.jpg"]
+    },
+    {
+      id: "campingGifImg",
+      candidates: ["camping.gif", "camping.gif.gif", "camping.webp", "camping.png", "camping.jpg"]
     }
   ];
 
@@ -614,8 +638,30 @@ const songs = [
   { title: "Way Back Home", artist: "Shaun", videoId: "zIV291usljE" }
 ];
 
+const extraCatalog = [
+  { title: "Darkside", artist: "Alan Walker ft. Au/Ra & Tomine Harket", videoId: "M-P4QBt-FWw" },
+  { title: "Faded", artist: "Alan Walker", videoId: "60ItHLz5WEA" },
+  { title: "Alone", artist: "Alan Walker", videoId: "1-xGerv5FOk" },
+  { title: "On My Way", artist: "Alan Walker, Sabrina Carpenter & Farruko", videoId: "dhYOPzcsbGM" },
+  { title: "Love Story", artist: "Indila", videoId: "df4s_T5t0pU" },
+  { title: "Dernière Danse", artist: "Indila", videoId: "K5KAc5pGsiE" },
+  { title: "Unstoppable", artist: "Sia", videoId: "YaEG2aWJnZ8" },
+  { title: "Counting Stars", artist: "OneRepublic", videoId: "hT_nvWreIhg" },
+  { title: "Let Me Down Slowly", artist: "Alec Benjamin", videoId: "50VNCymTn-4" },
+  { title: "Past Lives", artist: "Sapientdream", videoId: "84t7p_4P9gI" },
+  { title: "Golden Hour", artist: "JVKE", videoId: "PEM0Vs8jf1w" },
+  { title: "Nevada", artist: "Vicetone ft. Cozi Zuehlsdorff", videoId: "0BIaDVnYp2A" },
+  { title: "Unity", artist: "TheFatRat", videoId: "n8X9_MgEdCg" },
+  { title: "Fly Away", artist: "TheFatRat ft. Anjulie", videoId: "cMg8KaXfLVo" }
+];
+
+const allSearchableTracks = [
+  ...songs.map((s, i) => ({ ...s, source: "Bio", bioIdx: i })),
+  ...extraCatalog.map((s) => ({ ...s, source: "Danh sách", bioIdx: -1 }))
+];
+
 let currentIdx = 0;
-let customSong = null;
+let activeSearchTrack = null; // { title, artist, videoId, bioIdx } khi phát bài từ ô tìm kiếm
 let isPlaying = true;
 let ytPlayer = null;
 let ytReady = false;
@@ -705,7 +751,7 @@ setInterval(() => {
 }, 300);
 
 function getActiveTitle(){
-  return customSong ? customSong.title : songs[currentIdx].title;
+  return activeSearchTrack ? activeSearchTrack.title : songs[currentIdx].title;
 }
 
 function syncPlayerUI(){
@@ -719,20 +765,13 @@ function syncPlayerUI(){
 function renderPlaylist(){
   playlistBox.innerHTML = "";
   songs.forEach((s, idx) => {
-    const isSel = !customSong && idx === currentIdx;
+    const isSel = !activeSearchTrack && idx === currentIdx;
     const row = document.createElement("div");
     row.className = "pl-item" + (isSel ? " active" : "");
     row.innerHTML = `<span>${idx + 1}. ${s.title}</span><span>${isSel && isPlaying ? "♫" : "▶"}</span>`;
-    row.onclick = () => selectSong(idx, true);
+    row.onclick = () => selectBioSong(idx, true);
     playlistBox.appendChild(row);
   });
-}
-
-function stopCurrentAudio(){
-  if(ytReady && ytPlayer){
-    try{ ytPlayer.stopVideo(); }catch(_){}
-  }
-  isPlaying = false;
 }
 
 function playWithSound(player){
@@ -743,56 +782,40 @@ function playWithSound(player){
   }catch(_){}
 }
 
-function loadVideoByIndex(idx, autoPlay){
-  customSong = null;
-  currentIdx = (idx + songs.length) % songs.length;
-  isPlaying = Boolean(autoPlay);
+function loadExactVideo(videoId, autoPlay){
   currentDuration = 0;
   updateScrubberVisual(0, 0);
-  const song = songs[currentIdx];
-
   if(ytReady && ytPlayer){
-    stopCurrentAudio();
-    isPlaying = Boolean(autoPlay);
+    try{ ytPlayer.stopVideo(); }catch(_){}
     if(autoPlay){
-      ytPlayer.loadVideoById(song.videoId);
-      setTimeout(() => playWithSound(ytPlayer), 120);
+      ytPlayer.loadVideoById({ videoId, startSeconds: 0 });
+      playWithSound(ytPlayer);
     }else{
-      ytPlayer.cueVideoById(song.videoId);
+      ytPlayer.cueVideoById({ videoId, startSeconds: 0 });
     }
   }else{
     const host = document.getElementById("ytPlayerHost");
-    host.innerHTML = `<iframe src="https://www.youtube.com/embed/${song.videoId}?autoplay=${autoPlay ? 1 : 0}&controls=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
+    host.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=${autoPlay ? 1 : 0}&controls=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
   }
+}
+
+function selectBioSong(idx, autoPlay){
+  activeSearchTrack = null;
+  currentIdx = (idx + songs.length) % songs.length;
+  isPlaying = Boolean(autoPlay);
+  loadExactVideo(songs[currentIdx].videoId, isPlaying);
   syncPlayerUI();
 }
 
-function selectSong(idx, autoPlay){
-  loadVideoByIndex(idx, autoPlay !== false);
-}
-
-function playCustomQueryInline(displayTitle, queryText, playlistOffset){
-  const q = (queryText || displayTitle || "").trim();
-  const label = (displayTitle || q).trim();
-  if(!q) return;
-
-  stopCurrentAudio();
-  customSong = { title: label, query: q, index: Number(playlistOffset || 0) };
-  isPlaying = true;
-  currentDuration = 0;
-  updateScrubberVisual(0, 0);
-
-  if(ytReady && ytPlayer){
-    ytPlayer.loadPlaylist({
-      listType: "search",
-      list: q,
-      index: Number(playlistOffset || 0)
-    });
-    setTimeout(() => playWithSound(ytPlayer), 160);
-  }else{
-    const host = document.getElementById("ytPlayerHost");
-    host.innerHTML = `<iframe src="https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(q)}&autoplay=1&controls=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
+function playSearchedTrack(track){
+  // Dừng hẳn nhạc của bio và phát đúng bài được chọn từ danh sách tìm kiếm
+  if(track.bioIdx >= 0){
+    selectBioSong(track.bioIdx, true);
+    return;
   }
+  activeSearchTrack = track;
+  isPlaying = true;
+  loadExactVideo(track.videoId, true);
   syncPlayerUI();
 }
 
@@ -808,80 +831,41 @@ function togglePlay(){
   syncPlayerUI();
 }
 
-function nextSong(){ selectSong(currentIdx + 1, true); }
-function prevSong(){ selectSong(currentIdx - 1, true); }
-
-function buildKeywordSuggestions(rawName){
-  return [
-    {
-      label: `${rawName}`,
-      sub: "Bản chính • Nghe trực tiếp trên bio",
-      query: rawName,
-      idx: 0
-    },
-    {
-      label: `${rawName} (Lyrics / MV)`,
-      sub: "Bản có lời • Nghe trực tiếp trên bio",
-      query: `${rawName} lyrics`,
-      idx: 0
-    },
-    {
-      label: `${rawName} (Remix / Lofi)`,
-      sub: "Bản phối / Chill • Nghe trực tiếp trên bio",
-      query: `${rawName} remix lofi`,
-      idx: 0
-    },
-    {
-      label: `${rawName} (Acoustic / Piano)`,
-      sub: "Bản Acoustic • Nghe trực tiếp trên bio",
-      query: `${rawName} acoustic cover`,
-      idx: 0
-    }
-  ];
-}
+function nextSong(){ selectBioSong(currentIdx + 1, true); }
+function prevSong(){ selectBioSong(currentIdx - 1, true); }
 
 function renderSearch(q){
   const raw = (q || "").trim();
   const k = raw.toLowerCase();
   searchResults.innerHTML = "";
-  if(!k) return;
 
-  const matches = songs
-    .map((s, idx) => ({ s, idx }))
-    .filter(({ s }) => s.title.toLowerCase().includes(k) || s.artist.toLowerCase().includes(k));
+  const list = k
+    ? allSearchableTracks.filter(t => t.title.toLowerCase().includes(k) || t.artist.toLowerCase().includes(k))
+    : allSearchableTracks;
 
-  if(matches.length){
-    matches.forEach(({ s, idx }) => {
-      const active = !customSong && idx === currentIdx && isPlaying;
-      const card = document.createElement("div");
-      card.className = "track-card" + (active ? " active" : "");
-      card.innerHTML = `<div><div class="track-title">${s.title}</div><div class="track-sub">${s.artist} • Danh sách bio</div></div>`;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "track-play-btn";
-      btn.textContent = active ? "⏸ Dừng" : "▶ Phát";
-      btn.onclick = () => {
-        if(!customSong && idx === currentIdx) togglePlay();
-        else selectSong(idx, true);
-      };
-      card.appendChild(btn);
-      searchResults.appendChild(card);
-    });
+  if(!list.length){
+    searchResults.innerHTML = `<div class="muted">Không có bài khớp trong danh sách. Hãy thử gõ tên bài khác.</div>`;
+    return;
   }
 
-  const suggestions = buildKeywordSuggestions(raw);
-  suggestions.forEach((item) => {
-    const isActive = customSong && customSong.title === item.label && isPlaying;
+  list.forEach((t) => {
+    const isThisActive = activeSearchTrack
+      ? activeSearchTrack.videoId === t.videoId && isPlaying
+      : t.bioIdx === currentIdx && isPlaying;
+
     const card = document.createElement("div");
-    card.className = "track-card" + (isActive ? " active" : "");
-    card.innerHTML = `<div><div class="track-title">${item.label}</div><div class="track-sub">${item.sub}</div></div>`;
+    card.className = "track-card" + (isThisActive ? " active" : "");
+    card.innerHTML = `<div><div class="track-title">${t.title}</div><div class="track-sub">${t.artist}</div></div>`;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "track-play-btn";
-    btn.textContent = isActive ? "⏸ Dừng" : "▶ Phát";
+    btn.textContent = isThisActive ? "⏸ Dừng" : "▶ Phát";
     btn.onclick = () => {
-      if(isActive) togglePlay();
-      else playCustomQueryInline(item.label, item.query, item.idx);
+      if(isThisActive){
+        togglePlay();
+      }else{
+        playSearchedTrack(t);
+      }
     };
     card.appendChild(btn);
     searchResults.appendChild(card);
@@ -897,13 +881,9 @@ searchInput.addEventListener("input", () => renderSearch(searchInput.value));
 searchInput.addEventListener("keydown", (e) => {
   if(e.key === "Enter" && searchInput.value.trim()){
     e.preventDefault();
-    const q = searchInput.value.trim();
-    const match = songs.find(s => s.title.toLowerCase().includes(q.toLowerCase()));
-    if(match){
-      selectSong(songs.indexOf(match), true);
-    }else{
-      playCustomQueryInline(q, q, 0);
-    }
+    const k = searchInput.value.trim().toLowerCase();
+    const firstMatch = allSearchableTracks.find(t => t.title.toLowerCase().includes(k) || t.artist.toLowerCase().includes(k));
+    if(firstMatch) playSearchedTrack(firstMatch);
   }
 });
 
@@ -934,7 +914,12 @@ window.onYouTubeIframeAPIReady = function(){
           isPlaying = false;
           syncPlayerUI();
         }else if(ev.data === YT.PlayerState.ENDED){
-          nextSong();
+          if(activeSearchTrack){
+            isPlaying = false;
+            syncPlayerUI();
+          }else{
+            nextSong();
+          }
         }
       }
     }
