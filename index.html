@@ -108,7 +108,6 @@ header h1{
 }
 .chat-link:hover{background:#1b304b;color:#fff}
 
-/* Social media lắc lư nhẹ + viền xanh */
 @keyframes socialWobble{
   0%, 100%{ transform:rotate(0deg) translateY(0); }
   25%{ transform:rotate(-3.5deg) translateY(-2px); }
@@ -180,7 +179,6 @@ header h1{
   border:0;
   pointer-events:none;
 }
-/* Lớp khóa không cho nhấn trực tiếp lên màn hình video */
 .video-lock-shield{
   position:absolute;
   inset:0;
@@ -237,10 +235,12 @@ header h1{
 .track-card.active{border-color:var(--green);background:#12293e}
 .track-title{font-size:13px;font-weight:bold;color:#fff}
 .track-sub{font-size:11px;color:var(--muted);margin-top:2px}
-.track-play-btn{
+.track-play-btn,.track-ext-btn{
   padding:6px 11px;border-radius:999px;border:0;
-  background:var(--green);color:#06110a;font-weight:bold;font-size:12px;cursor:pointer;flex-shrink:0;
+  font-weight:bold;font-size:12px;cursor:pointer;flex-shrink:0;
 }
+.track-play-btn{background:var(--green);color:#06110a}
+.track-ext-btn{background:#1d4168;color:#fff;text-decoration:none;display:inline-block}
 
 .club{
   display:flex;align-items:center;gap:12px;padding:11px;
@@ -272,14 +272,14 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
 
 <header>
   <h1>Welcome to my bio</h1>
-  <img class="top-avatar" src="avatar.jpg" alt="Avatar">
+  <img class="top-avatar" src="top-avatar.jpg.jpg" alt="Avatar Chess.com">
   <div class="top-nick">Blue-Archive-Maid</div>
 </header>
 
 <div class="layout">
   <aside class="left-col">
     <section class="panel profile">
-      <img class="avatar" src="avatar.jpg" alt="Ảnh đại diện">
+      <img class="avatar" src="avatar.jpg.png" alt="Ảnh đại diện">
       <div class="name">Đậu Đức Cao</div>
       <div class="muted">Chess.com: Blue-Archive-Maid</div>
 
@@ -366,21 +366,21 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
     <section class="panel">
       <h2>🎧 TÌM KIẾM NHẠC</h2>
       <div class="search-box">
-        <input id="searchInput" type="text" placeholder="Tìm bài hát (vd: Shape of You, Dancin...)" autocomplete="off">
+        <input id="searchInput" type="text" placeholder="Gõ tên bài bất kỳ..." autocomplete="off">
         <button class="search-clear" type="button" onclick="clearSearch()">✕</button>
       </div>
-      <div class="muted" style="margin-bottom:8px">Chọn bài để phát đồng bộ trên trình phát.</div>
+      <div class="muted" style="margin-bottom:8px">Tìm trong danh sách hoặc mở nhanh bài hát khác bạn vừa gõ.</div>
       <div id="searchResults" class="track-results"></div>
     </section>
 
     <section class="panel">
       <h2>♟ MY CLUBS</h2>
       <a class="club" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/club/thi-vua-lay-tot-tungjohn-playing-chess">
-        <img src="chessboard-club.png" alt="Thí Vua Lấy Tốt">
+        <img src="thi-vua.png.png" alt="Thí Vua Lấy Tốt">
         <span>Thí Vua Lấy Tốt</span>
       </a>
       <a class="club" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/club/never-give-up-club-1">
-        <img src="never-give-up.png" alt="Never Give Up Club">
+        <img src="never-give-up.png.webp" alt="Never Give Up Club">
         <span>Never Give Up Club</span>
       </a>
     </section>
@@ -390,7 +390,6 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
 <footer>© 2026 Đậu Đức Cao • Personal Bio Website</footer>
 
 <script>
-/* Nền sóng biển xanh + trắng uốn lượn phía dưới & chấm trắng bay lên */
 (function initOceanWaveAndDots(){
   const canvas = document.getElementById("bgWaveCanvas");
   if(!canvas) return;
@@ -509,7 +508,6 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
   requestAnimationFrame(frame);
 })();
 
-/* Danh sách nhạc đồng bộ YouTube (giữ Dancin giữa Ghen và Monody + Way Back Home) */
 const songs = [
   { title: "Yêu 5", artist: "Rhymastic", videoId: "gfMTzuzJqyg" },
   { title: "Shape of You", artist: "Ed Sheeran", videoId: "liTfD88dbCo" },
@@ -552,6 +550,15 @@ function renderPlaylist(){
   });
 }
 
+function forcePlayIfBlocked(player){
+  try{
+    if(player.getPlayerState() !== YT.PlayerState.PLAYING){
+      player.mute();
+      player.playVideo();
+    }
+  }catch(_){}
+}
+
 function loadVideoByIndex(idx, autoPlay){
   currentIdx = (idx + songs.length) % songs.length;
   isPlaying = Boolean(autoPlay);
@@ -560,12 +567,14 @@ function loadVideoByIndex(idx, autoPlay){
   if(ytReady && ytPlayer){
     if(autoPlay){
       ytPlayer.loadVideoById(song.videoId);
+      ytPlayer.playVideo();
+      setTimeout(() => forcePlayIfBlocked(ytPlayer), 140);
     }else{
       ytPlayer.cueVideoById(song.videoId);
     }
   }else{
     const host = document.getElementById("ytPlayerHost");
-    host.innerHTML = `<iframe src="https://www.youtube.com/embed/${song.videoId}?autoplay=${autoPlay ? 1 : 0}&controls=0&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
+    host.innerHTML = `<iframe src="https://www.youtube.com/embed/${song.videoId}?autoplay=${autoPlay ? 1 : 0}&controls=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
   }
   syncPlayerUI();
 }
@@ -591,7 +600,8 @@ function nextSong(){ selectSong(currentIdx + 1, true); }
 function prevSong(){ selectSong(currentIdx - 1, true); }
 
 function renderSearch(q){
-  const k = (q || "").trim().toLowerCase();
+  const raw = (q || "").trim();
+  const k = raw.toLowerCase();
   searchResults.innerHTML = "";
   if(!k) return;
 
@@ -599,27 +609,30 @@ function renderSearch(q){
     .map((s, idx) => ({ s, idx }))
     .filter(({ s }) => s.title.toLowerCase().includes(k) || s.artist.toLowerCase().includes(k));
 
-  if(!matches.length){
-    searchResults.innerHTML = '<div class="muted">Không tìm thấy bài phù hợp.</div>';
-    return;
+  if(matches.length){
+    matches.forEach(({ s, idx }) => {
+      const active = idx === currentIdx && isPlaying;
+      const card = document.createElement("div");
+      card.className = "track-card" + (active ? " active" : "");
+      card.innerHTML = `<div><div class="track-title">${s.title}</div><div class="track-sub">${s.artist}</div></div>`;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "track-play-btn";
+      btn.textContent = active ? "⏸ Dừng" : "▶ Phát";
+      btn.onclick = () => {
+        if(idx === currentIdx) togglePlay();
+        else selectSong(idx, true);
+      };
+      card.appendChild(btn);
+      searchResults.appendChild(card);
+    });
   }
 
-  matches.forEach(({ s, idx }) => {
-    const active = idx === currentIdx && isPlaying;
-    const card = document.createElement("div");
-    card.className = "track-card" + (active ? " active" : "");
-    card.innerHTML = `<div><div class="track-title">${s.title}</div><div class="track-sub">${s.artist}</div></div>`;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "track-play-btn";
-    btn.textContent = active ? "⏸ Dừng" : "▶ Phát";
-    btn.onclick = () => {
-      if(idx === currentIdx) togglePlay();
-      else selectSong(idx, true);
-    };
-    card.appendChild(btn);
-    searchResults.appendChild(card);
-  });
+  const extCard = document.createElement("div");
+  extCard.className = "track-card";
+  const ytSearchUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(raw);
+  extCard.innerHTML = `<div><div class="track-title">${raw}</div><div class="track-sub">Bài khác ngoài danh sách • Mở YouTube</div></div><a class="track-ext-btn" target="_blank" rel="noopener noreferrer" href="${ytSearchUrl}">Mở</a>`;
+  searchResults.appendChild(extCard);
 }
 
 function clearSearch(){
@@ -639,19 +652,14 @@ window.onYouTubeIframeAPIReady = function(){
       controls: 0,
       rel: 0,
       modestbranding: 1,
+      iv_load_policy: 3,
       playsinline: 1
     },
     events: {
       onReady: (ev) => {
         ytReady = true;
         ev.target.playVideo();
-        setTimeout(() => {
-          const st = ev.target.getPlayerState();
-          if(st !== YT.PlayerState.PLAYING){
-            ev.target.mute();
-            ev.target.playVideo();
-          }
-        }, 450);
+        setTimeout(() => forcePlayIfBlocked(ev.target), 120);
       },
       onStateChange: (ev) => {
         if(ev.data === YT.PlayerState.PLAYING){
@@ -676,7 +684,6 @@ window.onYouTubeIframeAPIReady = function(){
 
 syncPlayerUI();
 
-/* Chess.com stats & recent games (tối đa 7 ván) */
 const chessUser = "Blue-Archive-Maid";
 const chessAPI = "https://api.chess.com/pub/player/" + chessUser;
 
