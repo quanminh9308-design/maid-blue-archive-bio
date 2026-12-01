@@ -743,7 +743,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
   requestAnimationFrame(tick);
 })();
 
-/* ---------------- AVATAR CỐ ĐỊNH (KHÔNG CHO NGƯỜI XEM TỰ ĐỔI) ---------------- */
+/* ---------------- ẢNH CỐ ĐỊNH (AVATAR & 2 CLB) ---------------- */
 (function initImages(){
   function makeBadgeSvg(bg1, bg2, symbol, borderColor){
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
@@ -793,7 +793,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
   });
 })();
 
-/* ---------------- HAI TRÌNH PHÁT NHẠC ĐỘC LẬP & CÓ THANH TUA ---------------- */
+/* ---------------- TRÌNH PHÁT NHẠC ÊM HƠN (LOWPASS + HỢP ÂM) ---------------- */
 let audioCtx = null;
 
 function ensureAudioContext(){
@@ -810,21 +810,24 @@ function ensureAudioContext(){
 const tracksPattern = [
   {
     bass:  [130.81, 130.81, 164.81, 164.81, 174.61, 174.61, 196.00, 196.00],
+    chord: [261.63, 329.63, 392.00],
     lead:  [523.25, 659.25, 783.99, 659.25, 698.46, 587.33, 523.25, 587.33],
-    tempo: 380,
+    tempo: 420,
     pitch: 1.0
   },
   {
     bass:  [146.83, 146.83, 196.00, 196.00, 220.00, 220.00, 164.81, 164.81],
+    chord: [293.66, 369.99, 440.00],
     lead:  [587.33, 739.99, 880.00, 739.99, 659.25, 587.33, 493.88, 587.33],
-    tempo: 350,
-    pitch: 1.05
+    tempo: 390,
+    pitch: 1.03
   },
   {
     bass:  [110.00, 110.00, 130.81, 130.81, 146.83, 146.83, 164.81, 164.81],
+    chord: [220.00, 261.63, 329.63],
     lead:  [440.00, 523.25, 659.25, 523.25, 493.88, 440.00, 392.00, 440.00],
-    tempo: 450,
-    pitch: 0.94
+    tempo: 480,
+    pitch: 0.95
   }
 ];
 
@@ -859,40 +862,60 @@ function createIndependentDeck(opts){
     if(deck.totTimeEl) deck.totTimeEl.textContent = formatTimeSec(deck.durationSec);
   }
 
-  function emitNote(){
+  function emitSoftPhrase(){
     try{
       const ctx = ensureAudioContext();
       if(!ctx) return;
       const pat = tracksPattern[deck.patIdx % tracksPattern.length];
       const now = ctx.currentTime;
-      const dur = Math.min(0.42, (pat.tempo / 1000) * 0.9);
+      const dur = Math.min(0.62, (pat.tempo / 1000) * 1.25);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1150, now);
+      filter.Q.setValueAtTime(0.7, now);
+      filter.connect(ctx.destination);
+
       const bFreq = pat.bass[deck.stepIdx % pat.bass.length] * deck.pitch;
       const lFreq = pat.lead[deck.stepIdx % pat.lead.length] * deck.pitch;
+      const cFreq = pat.chord[deck.stepIdx % pat.chord.length] * deck.pitch;
       deck.stepIdx++;
 
       const bassOsc = ctx.createOscillator();
       const bassGain = ctx.createGain();
       bassOsc.type = "sine";
       bassOsc.frequency.setValueAtTime(bFreq, now);
-      bassGain.gain.setValueAtTime(0.001, now);
-      bassGain.gain.exponentialRampToValueAtTime(0.06, now + 0.03);
+      bassGain.gain.setValueAtTime(0.0005, now);
+      bassGain.gain.exponentialRampToValueAtTime(0.055, now + 0.06);
       bassGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
       bassOsc.connect(bassGain);
-      bassGain.connect(ctx.destination);
+      bassGain.connect(filter);
       bassOsc.start(now);
-      bassOsc.stop(now + dur + 0.02);
+      bassOsc.stop(now + dur + 0.03);
+
+      const padOsc = ctx.createOscillator();
+      const padGain = ctx.createGain();
+      padOsc.type = "sine";
+      padOsc.frequency.setValueAtTime(cFreq, now);
+      padGain.gain.setValueAtTime(0.0004, now);
+      padGain.gain.exponentialRampToValueAtTime(0.022, now + 0.12);
+      padGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 1.15);
+      padOsc.connect(padGain);
+      padGain.connect(filter);
+      padOsc.start(now);
+      padOsc.stop(now + dur * 1.15 + 0.03);
 
       const leadOsc = ctx.createOscillator();
       const leadGain = ctx.createGain();
       leadOsc.type = "triangle";
       leadOsc.frequency.setValueAtTime(lFreq, now);
-      leadGain.gain.setValueAtTime(0.001, now);
-      leadGain.gain.exponentialRampToValueAtTime(0.038, now + 0.03);
-      leadGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.85);
+      leadGain.gain.setValueAtTime(0.0005, now);
+      leadGain.gain.exponentialRampToValueAtTime(0.026, now + 0.07);
+      leadGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.95);
       leadOsc.connect(leadGain);
-      leadGain.connect(ctx.destination);
+      leadGain.connect(filter);
       leadOsc.start(now);
-      leadOsc.stop(now + dur + 0.02);
+      leadOsc.stop(now + dur * 0.95 + 0.03);
     }catch(_){}
   }
 
@@ -911,7 +934,7 @@ function createIndependentDeck(opts){
     const tickMs = 250;
     let noteAcc = pat.tempo;
 
-    emitNote();
+    emitSoftPhrase();
     deck.timer = setInterval(() => {
       if(!deck.playing) return;
       deck.currentSec += tickMs / 1000;
@@ -921,7 +944,7 @@ function createIndependentDeck(opts){
       noteAcc += tickMs;
       if(noteAcc >= pat.tempo){
         noteAcc = 0;
-        emitNote();
+        emitSoftPhrase();
       }
       renderTimeAndSlider();
     }, tickMs);
@@ -971,8 +994,9 @@ function createIndependentDeck(opts){
 const bioSongs = [
   {title:"Shape of You", pat:1, pitch:1.02, durationSec:233},
   {title:"Yêu 5", pat:0, pitch:1.0, durationSec:248},
-  {title:"Monody", pat:1, pitch:1.06, durationSec:290},
   {title:"Ghen", pat:0, pitch:0.96, durationSec:232},
+  {title:"Dancin (KRONO Remix)", pat:1, pitch:1.08, durationSec:195},
+  {title:"Monody", pat:1, pitch:1.06, durationSec:290},
   {title:"Monster", pat:2, pitch:0.92, durationSec:255}
 ];
 let bioIdx = 0;
@@ -1027,6 +1051,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
 /* ---------------- DECK 2: SPOTIFY PLAYER (HOÀN TOÀN ĐỘC LẬP) ---------------- */
 const catalog = [
+  {title:"Dancin (KRONO Remix)", artist:"Aaron Smith, KRONO", kind:"Bài hát", pat:1, pitch:1.08, durationSec:195},
   {title:"Darkside", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", pat:1, pitch:1.05, durationSec:211},
   {title:"Darkside - Sped up Remix", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", pat:1, pitch:1.18, durationSec:178},
   {title:"Darkside - Slowed & reverb", artist:"Mr Panda", kind:"Bài hát", pat:2, pitch:0.86, durationSec:246},
@@ -1174,41 +1199,9 @@ searchInput.addEventListener("keydown", (e) => {
   }
 });
 
-/* ---------------- CHESS.COM PUBLIC STATS & AVATAR ---------------- */
+/* ---------------- CHESS.COM PUBLIC STATS ---------------- */
 const chessUser="Blue-Archive-Maid";
 const chessAPI="https://api.chess.com/pub/player/"+chessUser;
-
-async function loadChessProfileAvatar(){
-  try{
-    const res = await fetch(chessAPI);
-    if(!res.ok) return;
-    const profile = await res.json();
-    if(profile && profile.avatar){
-      document.querySelectorAll('img[data-img-kind="avatar"]').forEach(img => {
-        const probe = new Image();
-        probe.onload = () => {
-          if(probe.naturalWidth > 0 && img.dataset.usingLocalFile !== "true"){
-            img.src = profile.avatar;
-          }
-        };
-        probe.src = profile.avatar;
-      });
-    }
-  }catch(_){}
-}
-
-(function markLocalAvatarIfExists(){
-  const probe = new Image();
-  probe.onload = function(){
-    if(probe.naturalWidth > 0){
-      document.querySelectorAll('img[data-img-kind="avatar"]').forEach(img => {
-        img.dataset.usingLocalFile = "true";
-        img.src = "avatar.jpg";
-      });
-    }
-  };
-  probe.src = "avatar.jpg";
-})();
 
 async function loadChessStats(){
   try{
@@ -1279,7 +1272,6 @@ async function loadRecentGames(){
     list.innerHTML='<div class="muted">Không tải được ván đấu. Hãy mở lịch sử trực tiếp trên Chess.com.</div>';
   }
 }
-loadChessProfileAvatar();
 loadChessStats();
 loadRecentGames();
 setInterval(loadChessStats,30*60*1000);
