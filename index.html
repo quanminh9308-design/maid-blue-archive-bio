@@ -40,7 +40,6 @@ footer{
 a{color:var(--cyan);text-decoration:none}
 a:hover{color:white}
 
-/* Phần đầu: Welcome to my bio -> cách ra -> Avatar -> Blue-Archive-Maid */
 header{
   padding:22px 24px;
   border-bottom:1px solid var(--line);
@@ -98,7 +97,6 @@ header h1{
 }
 .chat-link:hover{background:#1b304b;color:#fff}
 
-/* Ảnh động biểu tượng website với viền xanh biển sáng */
 @keyframes iconFloatPulse{
   0%,100%{
     transform:translateY(0) scale(1);
@@ -163,7 +161,6 @@ header h1{
 }
 .game a{font-weight:bold}
 
-/* Khung trang chủ Chess.com trong Bio */
 .chess-home-box{
   background:linear-gradient(160deg,#152942,#0d1b2e);
   border:1px solid var(--line);
@@ -234,7 +231,6 @@ header h1{
 }
 .small-btn:hover{background:#28609a;color:#fff}
 
-/* Khung nhạc & thanh bên phải */
 .music-controls{display:flex;gap:9px;justify-content:center;margin:12px 0 6px;flex-wrap:wrap}
 .music-controls button{
   border:1px solid #38bdf8;background:#163659;color:white;
@@ -436,7 +432,6 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 
 <div class="layout">
 
-  <!-- CỘT TRÁI: THÔNG TIN CÁ NHÂN -->
   <aside class="left-col">
     <section class="panel profile">
       <img class="avatar" data-img-kind="avatar" src="avatar.jpg" alt="Ảnh đại diện">
@@ -484,7 +479,6 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
     </section>
   </aside>
 
-  <!-- CỘT GIỮA -->
   <main class="center-col">
     <section class="panel">
       <h2>♟ CHESS STATISTICS</h2>
@@ -610,7 +604,6 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
     </section>
   </main>
 
-  <!-- CỘT PHẢI -->
   <aside class="right-col">
 
     <section class="panel">
@@ -685,7 +678,6 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 </footer>
 
 <script>
-/* ---------------- HIỆU ỨNG CHẤM TRẮNG CHUYỂN ĐỘNG TRÊN NỀN ---------------- */
 (function initWhiteDots(){
   const canvas = document.getElementById("snowDotsCanvas");
   if(!canvas) return;
@@ -743,7 +735,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
   requestAnimationFrame(tick);
 })();
 
-/* ---------------- ẢNH CỐ ĐỊNH (AVATAR & 2 CLB) ---------------- */
+/* ---------------- AVATAR & ẢNH CỐ ĐỊNH (KHÔNG BAO GIỜ BỊ MẤT) ---------------- */
 (function initImages(){
   function makeBadgeSvg(bg1, bg2, symbol, borderColor){
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
@@ -757,10 +749,11 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
     return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   }
 
+  const avatarBadge = makeBadgeSvg("#0ea5e9", "#091526", "♟", "#7dd3fc");
   const fallbacks = {
     avatar: [
       "avatar.jpg", "avatar.png", "avatar.webp",
-      makeBadgeSvg("#0ea5e9", "#091526", "♟", "#7dd3fc")
+      avatarBadge
     ],
     club1: [
       "chessboard-club.png", "chessboard-club.jpg", "chessboard-club.webp",
@@ -793,7 +786,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
   });
 })();
 
-/* ---------------- TRÌNH PHÁT NHẠC ÊM HƠN (LOWPASS + HỢP ÂM) ---------------- */
+/* ---------------- TRÌNH PHÁT NHẠC GỌN SẠCH NHƯ LÚC ĐẦU ---------------- */
 let audioCtx = null;
 
 function ensureAudioContext(){
@@ -810,24 +803,21 @@ function ensureAudioContext(){
 const tracksPattern = [
   {
     bass:  [130.81, 130.81, 164.81, 164.81, 174.61, 174.61, 196.00, 196.00],
-    chord: [261.63, 329.63, 392.00],
     lead:  [523.25, 659.25, 783.99, 659.25, 698.46, 587.33, 523.25, 587.33],
-    tempo: 420,
+    tempo: 380,
     pitch: 1.0
   },
   {
     bass:  [146.83, 146.83, 196.00, 196.00, 220.00, 220.00, 164.81, 164.81],
-    chord: [293.66, 369.99, 440.00],
     lead:  [587.33, 739.99, 880.00, 739.99, 659.25, 587.33, 493.88, 587.33],
-    tempo: 390,
-    pitch: 1.03
+    tempo: 350,
+    pitch: 1.05
   },
   {
     bass:  [110.00, 110.00, 130.81, 130.81, 146.83, 146.83, 164.81, 164.81],
-    chord: [220.00, 261.63, 329.63],
     lead:  [440.00, 523.25, 659.25, 523.25, 493.88, 440.00, 392.00, 440.00],
-    tempo: 480,
-    pitch: 0.95
+    tempo: 450,
+    pitch: 0.94
   }
 ];
 
@@ -862,60 +852,42 @@ function createIndependentDeck(opts){
     if(deck.totTimeEl) deck.totTimeEl.textContent = formatTimeSec(deck.durationSec);
   }
 
-  function emitSoftPhrase(){
+  function triggerChordStep(){
     try{
       const ctx = ensureAudioContext();
       if(!ctx) return;
+
       const pat = tracksPattern[deck.patIdx % tracksPattern.length];
       const now = ctx.currentTime;
-      const dur = Math.min(0.62, (pat.tempo / 1000) * 1.25);
+      const dur = Math.min(0.45, (pat.tempo / 1000) * 0.95);
 
-      const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(1150, now);
-      filter.Q.setValueAtTime(0.7, now);
-      filter.connect(ctx.destination);
-
-      const bFreq = pat.bass[deck.stepIdx % pat.bass.length] * deck.pitch;
-      const lFreq = pat.lead[deck.stepIdx % pat.lead.length] * deck.pitch;
-      const cFreq = pat.chord[deck.stepIdx % pat.chord.length] * deck.pitch;
+      const bassFreq = pat.bass[deck.stepIdx % pat.bass.length] * deck.pitch;
+      const leadFreq = pat.lead[deck.stepIdx % pat.lead.length] * deck.pitch;
       deck.stepIdx++;
 
       const bassOsc = ctx.createOscillator();
       const bassGain = ctx.createGain();
       bassOsc.type = "sine";
-      bassOsc.frequency.setValueAtTime(bFreq, now);
-      bassGain.gain.setValueAtTime(0.0005, now);
-      bassGain.gain.exponentialRampToValueAtTime(0.055, now + 0.06);
+      bassOsc.frequency.setValueAtTime(bassFreq, now);
+      bassGain.gain.setValueAtTime(0.001, now);
+      bassGain.gain.exponentialRampToValueAtTime(0.065, now + 0.03);
       bassGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
       bassOsc.connect(bassGain);
-      bassGain.connect(filter);
+      bassGain.connect(ctx.destination);
       bassOsc.start(now);
-      bassOsc.stop(now + dur + 0.03);
-
-      const padOsc = ctx.createOscillator();
-      const padGain = ctx.createGain();
-      padOsc.type = "sine";
-      padOsc.frequency.setValueAtTime(cFreq, now);
-      padGain.gain.setValueAtTime(0.0004, now);
-      padGain.gain.exponentialRampToValueAtTime(0.022, now + 0.12);
-      padGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 1.15);
-      padOsc.connect(padGain);
-      padGain.connect(filter);
-      padOsc.start(now);
-      padOsc.stop(now + dur * 1.15 + 0.03);
+      bassOsc.stop(now + dur + 0.02);
 
       const leadOsc = ctx.createOscillator();
       const leadGain = ctx.createGain();
       leadOsc.type = "triangle";
-      leadOsc.frequency.setValueAtTime(lFreq, now);
-      leadGain.gain.setValueAtTime(0.0005, now);
-      leadGain.gain.exponentialRampToValueAtTime(0.026, now + 0.07);
-      leadGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.95);
+      leadOsc.frequency.setValueAtTime(leadFreq, now);
+      leadGain.gain.setValueAtTime(0.001, now);
+      leadGain.gain.exponentialRampToValueAtTime(0.04, now + 0.03);
+      leadGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.85);
       leadOsc.connect(leadGain);
-      leadGain.connect(filter);
+      leadGain.connect(ctx.destination);
       leadOsc.start(now);
-      leadOsc.stop(now + dur * 0.95 + 0.03);
+      leadOsc.stop(now + dur + 0.02);
     }catch(_){}
   }
 
@@ -934,7 +906,7 @@ function createIndependentDeck(opts){
     const tickMs = 250;
     let noteAcc = pat.tempo;
 
-    emitSoftPhrase();
+    triggerChordStep();
     deck.timer = setInterval(() => {
       if(!deck.playing) return;
       deck.currentSec += tickMs / 1000;
@@ -944,7 +916,7 @@ function createIndependentDeck(opts){
       noteAcc += tickMs;
       if(noteAcc >= pat.tempo){
         noteAcc = 0;
-        emitSoftPhrase();
+        triggerChordStep();
       }
       renderTimeAndSlider();
     }, tickMs);
@@ -1049,7 +1021,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }, { passive: true });
 });
 
-/* ---------------- DECK 2: SPOTIFY PLAYER (HOÀN TOÀN ĐỘC LẬP) ---------------- */
+/* ---------------- DECK 2: SPOTIFY PLAYER ---------------- */
 const catalog = [
   {title:"Dancin (KRONO Remix)", artist:"Aaron Smith, KRONO", kind:"Bài hát", pat:1, pitch:1.08, durationSec:195},
   {title:"Darkside", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", pat:1, pitch:1.05, durationSec:211},
@@ -1199,7 +1171,6 @@ searchInput.addEventListener("keydown", (e) => {
   }
 });
 
-/* ---------------- CHESS.COM PUBLIC STATS ---------------- */
 const chessUser="Blue-Archive-Maid";
 const chessAPI="https://api.chess.com/pub/player/"+chessUser;
 
@@ -1227,7 +1198,6 @@ async function loadChessStats(){
   }
 }
 
-/* ---------------- HISTORY GAME ---------------- */
 async function loadRecentGames(){
   const list=document.getElementById("gamesList");
   try{
