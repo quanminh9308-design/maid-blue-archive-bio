@@ -108,13 +108,32 @@ header h1{
 }
 .chat-link:hover{background:#1b304b;color:#fff}
 
+/* Social media lắc lư nhẹ + viền xanh */
+@keyframes socialWobble{
+  0%, 100%{ transform:rotate(0deg) translateY(0); }
+  25%{ transform:rotate(-3.5deg) translateY(-2px); }
+  75%{ transform:rotate(3.5deg) translateY(-2px); }
+}
 .socials{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
 .socials a{
-  height:48px;border-radius:12px;background:rgba(19, 43, 71, 0.85);
-  display:grid;place-items:center;border:1.5px solid rgba(56, 189, 248, 0.65);
-  transition:transform .15s, border-color .15s;
+  height:48px;border-radius:12px;background:rgba(19, 43, 71, 0.88);
+  display:grid;place-items:center;
+  border:1.5px solid var(--blue);
+  box-shadow:0 0 12px rgba(56, 189, 248, 0.25);
+  animation:socialWobble 3.2s ease-in-out infinite;
+  transition:transform .15s, border-color .15s, box-shadow .15s;
 }
-.socials a:hover{transform:translateY(-2px);border-color:#bae6fd}
+.socials a:nth-child(2){ animation-delay:.25s; }
+.socials a:nth-child(3){ animation-delay:.5s; }
+.socials a:nth-child(4){ animation-delay:.75s; }
+.socials a:nth-child(5){ animation-delay:1s; }
+.socials a:nth-child(6){ animation-delay:1.25s; }
+.socials a:hover{
+  animation-play-state:paused;
+  transform:scale(1.07);
+  border-color:#bae6fd;
+  box-shadow:0 0 16px rgba(56, 189, 248, 0.55);
+}
 .socials a img{width:23px;height:23px;object-fit:contain;display:block}
 
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -143,33 +162,52 @@ header h1{
   margin-bottom:10px;
 }
 #musicTitle{color:#fff;font-size:15px;font-weight:bold}
-#musicSourceBadge{
-  font-size:11px;padding:3px 8px;border-radius:999px;
-  background:rgba(56, 189, 248, 0.16);border:1px solid rgba(125, 211, 252, 0.35);
-  color:var(--cyan);white-space:nowrap;
+#musicState{font-size:11px;color:var(--cyan)}
+
+.video-stage{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:#07111f;
+  padding-bottom:56.25%;
+  height:0;
+}
+.video-stage iframe{
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+  border:0;
+  pointer-events:none;
+}
+/* Lớp khóa không cho nhấn trực tiếp lên màn hình video */
+.video-lock-shield{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  background:transparent;
+  cursor:default;
 }
 
-.embed-box{
-  border-radius:12px;overflow:hidden;
-  border:1px solid var(--line);background:#07111f;
+.music-controls{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:8px;
+  margin-top:11px;
 }
-.embed-yt{
-  position:relative;padding-bottom:56.25%;height:0;
-}
-.embed-yt iframe{
-  position:absolute;top:0;left:0;width:100%;height:100%;border:0;
-}
-.embed-sp iframe{
-  display:block;width:100%;height:152px;border:0;border-radius:12px;
-}
-
-.music-controls{display:flex;gap:8px;justify-content:center;margin-top:11px;flex-wrap:wrap}
 .music-controls button{
-  border:1px solid rgba(56, 189, 248, 0.7);
-  background:rgba(22, 54, 89, 0.9);
-  color:#fff;padding:8px 12px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:bold;
+  border:1px solid rgba(56, 189, 248, 0.75);
+  background:rgba(22, 54, 89, 0.92);
+  color:#fff;padding:8px 8px;border-radius:10px;
+  cursor:pointer;font-size:12px;font-weight:bold;
+  white-space:nowrap;
 }
 .music-controls button:hover{background:#215082}
+#togglePlayBtn{
+  background:rgba(16, 86, 58, 0.92);
+  border-color:rgba(30, 215, 96, 0.75);
+}
+#togglePlayBtn:hover{background:rgba(22, 118, 80, 0.96)}
 
 .playlist-box{margin-top:12px;display:grid;gap:6px;max-height:220px;overflow-y:auto}
 .pl-item{
@@ -180,7 +218,6 @@ header h1{
 }
 .pl-item:hover{background:rgba(24, 46, 76, 0.85);color:#fff}
 .pl-item.active{border-color:var(--blue);background:rgba(24, 52, 86, 0.92);color:#fff;font-weight:bold}
-.pl-tag{font-size:10px;opacity:.85}
 
 .search-box{
   display:flex;align-items:center;background:#0a1524;
@@ -309,13 +346,17 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
       <h2>♫ MY MUSIC</h2>
       <div class="now-header">
         <div id="musicTitle">Yêu 5</div>
-        <span id="musicSourceBadge">YouTube</span>
+        <span id="musicState">Đang phát</span>
       </div>
 
-      <div id="embedHost" class="embed-box"></div>
+      <div class="video-stage">
+        <div id="ytPlayerHost"></div>
+        <div class="video-lock-shield" title="Điều khiển bằng các nút bên dưới"></div>
+      </div>
 
       <div class="music-controls">
         <button type="button" onclick="prevSong()">⏮ Bài trước</button>
+        <button type="button" id="togglePlayBtn" onclick="togglePlay()">⏸ Dừng</button>
         <button type="button" onclick="nextSong()">⏭ Bài tiếp</button>
       </div>
 
@@ -323,12 +364,12 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
     </section>
 
     <section class="panel">
-      <h2>🎧 SPOTIFY & SEARCH</h2>
+      <h2>🎧 TÌM KIẾM NHẠC</h2>
       <div class="search-box">
         <input id="searchInput" type="text" placeholder="Tìm bài hát (vd: Shape of You, Dancin...)" autocomplete="off">
         <button class="search-clear" type="button" onclick="clearSearch()">✕</button>
       </div>
-      <div class="muted" style="margin-bottom:8px">Chọn bài để nạp trình phát YouTube hoặc Spotify tương ứng.</div>
+      <div class="muted" style="margin-bottom:8px">Chọn bài để phát đồng bộ trên trình phát.</div>
       <div id="searchResults" class="track-results"></div>
     </section>
 
@@ -349,7 +390,7 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
 <footer>© 2026 Đậu Đức Cao • Personal Bio Website</footer>
 
 <script>
-/* Nền sóng biển xanh + trắng uốn lượn phía dưới & chấm trắng bay lên nhiều hơn */
+/* Nền sóng biển xanh + trắng uốn lượn phía dưới & chấm trắng bay lên */
 (function initOceanWaveAndDots(){
   const canvas = document.getElementById("bgWaveCanvas");
   if(!canvas) return;
@@ -406,7 +447,6 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
     t += 0.022;
     ctx.clearRect(0, 0, w, h);
 
-    // Lớp sóng xanh đậm xa
     drawWaveLayer({
       offsetFromBottom: 125,
       freq: 0.0055,
@@ -418,7 +458,6 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
       botColor: "rgba(8, 47, 73, 0.45)"
     });
 
-    // Lớp sóng xanh - trắng uốn lượn giữa
     drawWaveLayer({
       offsetFromBottom: 82,
       freq: 0.0075,
@@ -430,7 +469,6 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
       botColor: "rgba(12, 74, 110, 0.52)"
     });
 
-    // Lớp sóng trắng - xanh sáng sát đáy
     drawWaveLayer({
       offsetFromBottom: 42,
       freq: 0.0095,
@@ -442,7 +480,6 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
       botColor: "rgba(56, 189, 248, 0.48)"
     });
 
-    // Các chấm trắng đi lên từ vùng sóng
     for(const d of dots){
       d.x += d.vx + Math.sin(t + d.phase) * 0.16;
       d.y += d.vy;
@@ -472,71 +509,36 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
   requestAnimationFrame(frame);
 })();
 
-/* Danh sách nhạc đầy đủ + Way Back Home + Spotify & YouTube */
+/* Danh sách nhạc đồng bộ YouTube (giữ Dancin giữa Ghen và Monody + Way Back Home) */
 const songs = [
-  {
-    title: "Yêu 5",
-    artist: "Rhymastic",
-    type: "youtube",
-    src: "https://www.youtube.com/embed/gfMTzuzJqyg"
-  },
-  {
-    title: "Shape of You",
-    artist: "Ed Sheeran",
-    type: "spotify",
-    src: "https://open.spotify.com/embed/track/7qiZfU4dY1lWllzX7mPBI3?utm_source=generator&si=fb6072f7f15b4716"
-  },
-  {
-    title: "Ghen",
-    artist: "Khắc Hưng, Erik, Min",
-    type: "youtube",
-    src: "https://www.youtube.com/embed/zE4Xr74PSBw"
-  },
-  {
-    title: "Dancin (KRONO Remix)",
-    artist: "Aaron Smith, KRONO",
-    type: "spotify",
-    src: "https://open.spotify.com/embed/track/5Cpo7btae5aI6QtOcVzWwB?utm_source=generator&si=c05a8cde257c4d3d"
-  },
-  {
-    title: "Monody",
-    artist: "TheFatRat",
-    type: "youtube",
-    src: "https://www.youtube.com/embed/B7xai5u_tnk"
-  },
-  {
-    title: "Monster",
-    artist: "Katie Sky",
-    type: "youtube",
-    src: "https://www.youtube.com/embed/ritnXLZHgmc"
-  },
-  {
-    title: "Way Back Home",
-    artist: "Shaun",
-    type: "youtube",
-    src: "https://www.youtube.com/embed/zIV291usljE"
-  }
+  { title: "Yêu 5", artist: "Rhymastic", videoId: "gfMTzuzJqyg" },
+  { title: "Shape of You", artist: "Ed Sheeran", videoId: "liTfD88dbCo" },
+  { title: "Ghen", artist: "Khắc Hưng, Erik, Min", videoId: "zE4Xr74PSBw" },
+  { title: "Dancin (KRONO Remix)", artist: "Aaron Smith, KRONO", videoId: "Cjp6RVrOOW0" },
+  { title: "Monody", artist: "TheFatRat", videoId: "B7xai5u_tnk" },
+  { title: "Monster", artist: "Katie Sky", videoId: "ritnXLZHgmc" },
+  { title: "Way Back Home", artist: "Shaun", videoId: "zIV291usljE" }
 ];
 
 let currentIdx = 0;
-const embedHost = document.getElementById("embedHost");
+let isPlaying = true;
+let ytPlayer = null;
+let ytReady = false;
+
 const musicTitle = document.getElementById("musicTitle");
-const musicSourceBadge = document.getElementById("musicSourceBadge");
+const musicState = document.getElementById("musicState");
+const togglePlayBtn = document.getElementById("togglePlayBtn");
 const playlistBox = document.getElementById("playlistBox");
 const searchInput = document.getElementById("searchInput");
 const searchResults = document.getElementById("searchResults");
 
-function renderEmbed(song){
+function syncPlayerUI(){
+  const song = songs[currentIdx];
   musicTitle.textContent = song.title;
-  if(song.type === "spotify"){
-    musicSourceBadge.textContent = "Spotify";
-    embedHost.className = "embed-box embed-sp";
-    embedHost.innerHTML = `<iframe src="${song.src}" title="${song.title}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
-  }else{
-    musicSourceBadge.textContent = "YouTube";
-    embedHost.className = "embed-box embed-yt";
-    embedHost.innerHTML = `<iframe src="${song.src}" title="${song.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
-  }
+  musicState.textContent = isPlaying ? "Đang phát" : "Đã dừng";
+  togglePlayBtn.textContent = isPlaying ? "⏸ Dừng" : "▶ Phát";
+  renderPlaylist();
+  renderSearch(searchInput.value);
 }
 
 function renderPlaylist(){
@@ -544,21 +546,49 @@ function renderPlaylist(){
   songs.forEach((s, idx) => {
     const row = document.createElement("div");
     row.className = "pl-item" + (idx === currentIdx ? " active" : "");
-    row.innerHTML = `<span>${idx + 1}. ${s.title}</span><span class="pl-tag">${s.type === "spotify" ? "Spotify" : "YouTube"}</span>`;
-    row.onclick = () => selectSong(idx);
+    row.innerHTML = `<span>${idx + 1}. ${s.title}</span><span>${idx === currentIdx && isPlaying ? "♫" : "▶"}</span>`;
+    row.onclick = () => selectSong(idx, true);
     playlistBox.appendChild(row);
   });
 }
 
-function selectSong(idx){
+function loadVideoByIndex(idx, autoPlay){
   currentIdx = (idx + songs.length) % songs.length;
-  renderEmbed(songs[currentIdx]);
-  renderPlaylist();
-  renderSearch(searchInput.value);
+  isPlaying = Boolean(autoPlay);
+  const song = songs[currentIdx];
+
+  if(ytReady && ytPlayer){
+    if(autoPlay){
+      ytPlayer.loadVideoById(song.videoId);
+    }else{
+      ytPlayer.cueVideoById(song.videoId);
+    }
+  }else{
+    const host = document.getElementById("ytPlayerHost");
+    host.innerHTML = `<iframe src="https://www.youtube.com/embed/${song.videoId}?autoplay=${autoPlay ? 1 : 0}&controls=0&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
+  }
+  syncPlayerUI();
 }
 
-function nextSong(){ selectSong(currentIdx + 1); }
-function prevSong(){ selectSong(currentIdx - 1); }
+function selectSong(idx, autoPlay){
+  loadVideoByIndex(idx, autoPlay !== false);
+}
+
+function togglePlay(){
+  if(!ytReady || !ytPlayer) return;
+  if(isPlaying){
+    ytPlayer.pauseVideo();
+    isPlaying = false;
+  }else{
+    ytPlayer.unMute();
+    ytPlayer.playVideo();
+    isPlaying = true;
+  }
+  syncPlayerUI();
+}
+
+function nextSong(){ selectSong(currentIdx + 1, true); }
+function prevSong(){ selectSong(currentIdx - 1, true); }
 
 function renderSearch(q){
   const k = (q || "").trim().toLowerCase();
@@ -567,7 +597,7 @@ function renderSearch(q){
 
   const matches = songs
     .map((s, idx) => ({ s, idx }))
-    .filter(({ s }) => s.title.toLowerCase().includes(k) || s.artist.toLowerCase().includes(k) || s.type.includes(k));
+    .filter(({ s }) => s.title.toLowerCase().includes(k) || s.artist.toLowerCase().includes(k));
 
   if(!matches.length){
     searchResults.innerHTML = '<div class="muted">Không tìm thấy bài phù hợp.</div>';
@@ -575,15 +605,18 @@ function renderSearch(q){
   }
 
   matches.forEach(({ s, idx }) => {
-    const isSel = idx === currentIdx;
+    const active = idx === currentIdx && isPlaying;
     const card = document.createElement("div");
-    card.className = "track-card" + (isSel ? " active" : "");
-    card.innerHTML = `<div><div class="track-title">${s.title}</div><div class="track-sub">${s.artist} • ${s.type === "spotify" ? "Spotify" : "YouTube"}</div></div>`;
+    card.className = "track-card" + (active ? " active" : "");
+    card.innerHTML = `<div><div class="track-title">${s.title}</div><div class="track-sub">${s.artist}</div></div>`;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "track-play-btn";
-    btn.textContent = isSel ? "Đang mở" : "Mở";
-    btn.onclick = () => selectSong(idx);
+    btn.textContent = active ? "⏸ Dừng" : "▶ Phát";
+    btn.onclick = () => {
+      if(idx === currentIdx) togglePlay();
+      else selectSong(idx, true);
+    };
     card.appendChild(btn);
     searchResults.appendChild(card);
   });
@@ -595,7 +628,53 @@ function clearSearch(){
 }
 
 searchInput.addEventListener("input", () => renderSearch(searchInput.value));
-selectSong(0);
+
+window.onYouTubeIframeAPIReady = function(){
+  ytPlayer = new YT.Player("ytPlayerHost", {
+    height: "100%",
+    width: "100%",
+    videoId: songs[0].videoId,
+    playerVars: {
+      autoplay: 1,
+      controls: 0,
+      rel: 0,
+      modestbranding: 1,
+      playsinline: 1
+    },
+    events: {
+      onReady: (ev) => {
+        ytReady = true;
+        ev.target.playVideo();
+        setTimeout(() => {
+          const st = ev.target.getPlayerState();
+          if(st !== YT.PlayerState.PLAYING){
+            ev.target.mute();
+            ev.target.playVideo();
+          }
+        }, 450);
+      },
+      onStateChange: (ev) => {
+        if(ev.data === YT.PlayerState.PLAYING){
+          isPlaying = true;
+          syncPlayerUI();
+        }else if(ev.data === YT.PlayerState.PAUSED){
+          isPlaying = false;
+          syncPlayerUI();
+        }else if(ev.data === YT.PlayerState.ENDED){
+          nextSong();
+        }
+      }
+    }
+  });
+};
+
+(function injectYTAPI(){
+  const tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+})();
+
+syncPlayerUI();
 
 /* Chess.com stats & recent games (tối đa 7 ván) */
 const chessUser = "Blue-Archive-Maid";
