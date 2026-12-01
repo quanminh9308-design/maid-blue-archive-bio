@@ -13,10 +13,26 @@
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:radial-gradient(circle at top,#142b49 0,#07111f 48%);
+  background:radial-gradient(circle at top,#142b49 0,#07111f 52%);
   color:var(--text);
   font-family:Arial,sans-serif;
   min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+#snowDotsCanvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+header,
+.layout,
+footer{
+  position:relative;
+  z-index:1;
 }
 a{color:var(--cyan);text-decoration:none}
 a:hover{color:white}
@@ -49,7 +65,7 @@ header h1{
   gap:18px;align-items:start;
 }
 .panel{
-  background:linear-gradient(145deg,#13243a,#0d192a);
+  background:linear-gradient(145deg,#13243ae6,#0d192ae6);
   border:1px solid var(--line);border-radius:17px;padding:17px;
   box-shadow:0 10px 30px #0003;margin-bottom:16px;
 }
@@ -143,63 +159,78 @@ header h1{
 }
 .game a{font-weight:bold}
 
-/* Khung Chess.com & bàn cờ tương tác trong Bio */
-.chess-embed-wrap{
-  display:grid;
-  grid-template-columns:minmax(260px,340px) 1fr;
-  gap:16px;
-  align-items:start;
-  margin-top:10px;
-}
-.mini-board{
-  display:grid;
-  grid-template-columns:repeat(8,1fr);
-  aspect-ratio:1/1;
-  width:100%;
-  border:2px solid var(--line);
-  border-radius:10px;
-  overflow:hidden;
-  user-select:none;
-}
-.sq{
-  display:grid;
-  place-items:center;
-  font-size:clamp(18px,2.5vw,28px);
-  cursor:pointer;
-}
-.sq.light{background:#ebecd0;color:#111}
-.sq.dark{background:#779556;color:#111}
-.sq.selected{outline:3px inset #f7c52b;background:#f6f669}
-.chess-side-box{
-  background:var(--panel2);
+/* Khung trang chủ Chess.com trong Bio */
+.chess-home-box{
+  background:linear-gradient(160deg,#152942,#0d1b2e);
   border:1px solid var(--line);
+  border-radius:14px;
+  padding:15px;
+}
+.chess-home-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  padding-bottom:12px;
+  border-bottom:1px solid #223854;
+}
+.chess-home-url{
+  font-size:12px;
+  color:var(--cyan);
+  background:#0a1524;
+  border:1px solid var(--line);
+  padding:6px 12px;
+  border-radius:999px;
+}
+.chess-home-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:12px;
+}
+.chess-mode-card{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
   border-radius:12px;
-  padding:13px;
+  background:#112238;
+  border:1px solid #263e5c;
+  color:#fff;
+  font-size:13px;
+  font-weight:bold;
+  transition:background .15s,border-color .15s,transform .15s;
 }
-.chess-frame{
-  width:100%;
-  height:250px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:#091525;
-  margin-top:10px;
+.chess-mode-card:hover{
+  background:#18304f;
+  border-color:var(--blue);
+  transform:translateY(-2px);
+  color:#fff;
+}
+.chess-mode-icon{
+  width:34px;height:34px;border-radius:9px;
+  background:#1c3d63;border:1px solid #38bdf866;
+  display:grid;place-items:center;font-size:16px;flex-shrink:0;
 }
 .chess-controls{
   display:flex;
   flex-wrap:wrap;
   gap:8px;
-  margin-top:10px;
+  margin-top:12px;
 }
 .small-btn{
   border:1px solid #3975ae;
   background:#1d4168;
   color:#fff;
-  padding:8px 12px;
-  border-radius:8px;
+  padding:9px 13px;
+  border-radius:9px;
   cursor:pointer;
   font-size:12px;
+  font-weight:bold;
+  display:inline-block;
 }
-.small-btn:hover{background:#28609a}
+.small-btn:hover{background:#28609a;color:#fff}
 
 /* Khung nhạc & thanh bên phải */
 .music-controls{display:flex;gap:9px;justify-content:center;margin:12px 0 6px}
@@ -211,7 +242,6 @@ header h1{
 .music-controls button:hover{background:#215082;transform:translateY(-1px)}
 #musicTitle{text-align:center;color:var(--cyan);font-size:14px;font-weight:bold;min-height:24px}
 #musicStatus{text-align:center;color:var(--muted);font-size:12px;min-height:18px;margin-top:4px}
-#youtubePlayer{position:absolute;width:1px;height:1px;left:-9999px;top:-9999px}
 
 .search-box{
   position:relative;
@@ -333,18 +363,20 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
  .layout{grid-template-columns:220px minmax(0,1fr)}
  .right-col{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
  .right-col .panel{margin:0}
- .chess-embed-wrap{grid-template-columns:1fr}
 }
 @media(max-width:700px){
  .layout{display:flex;flex-direction:column}
  .layout>*,.right-col{width:100%}
  .right-col{display:flex;flex-direction:column}
  .stat-grid{grid-template-columns:repeat(2,1fr)}
+ .chess-home-grid{grid-template-columns:1fr}
  header h1{font-size:22px}
 }
 </style>
 </head>
 <body>
+
+<canvas id="snowDotsCanvas" aria-hidden="true"></canvas>
 
 <header>
   <h1>Welcome to my bio</h1>
@@ -496,19 +528,37 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 
     <section class="panel">
       <h2>♟ CHESS.COM</h2>
-      <div class="chess-embed-wrap">
-        <div>
-          <div id="miniBoard" class="mini-board" aria-label="Bàn cờ tương tác"></div>
-          <div class="chess-controls">
-            <button type="button" class="small-btn" onclick="resetBoard()">Đặt lại bàn cờ</button>
-            <a class="small-btn" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/play">Chơi trên Chess.com →</a>
+      <div class="chess-home-box">
+        <div class="chess-home-top">
+          <div>
+            <div style="font-weight:bold;color:#fff;font-size:15px">Trang chủ Chess.com — Blue-Archive-Maid</div>
+            <div class="muted">Truy cập và tương tác trực tiếp với trang chủ Chess.com</div>
           </div>
+          <span class="chess-home-url">chess.com/home</span>
         </div>
 
-        <div class="chess-side-box">
-          <div id="boardStatus" class="muted" style="color:var(--cyan);font-weight:bold">Lượt Trắng — Bấm chọn quân rồi bấm ô đích</div>
-          <p class="muted" style="margin:6px 0 8px">Khung trang chủ Chess.com nhúng trực tiếp (nếu Chess.com chặn nhúng trên trình duyệt, hãy dùng bàn cờ bên trái hoặc mở tab mới):</p>
-          <iframe class="chess-frame" src="https://www.chess.com" title="Chess.com Home" loading="lazy"></iframe>
+        <div class="chess-home-grid">
+          <a class="chess-mode-card" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/home">
+            <span class="chess-mode-icon">🏠</span>
+            <span>Mở Trang chủ Chess.com</span>
+          </a>
+          <a class="chess-mode-card" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/play/online">
+            <span class="chess-mode-icon">⚔</span>
+            <span>Chơi trực tuyến</span>
+          </a>
+          <a class="chess-mode-card" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/play/computer">
+            <span class="chess-mode-icon">🤖</span>
+            <span>Chơi với Bot</span>
+          </a>
+          <a class="chess-mode-card" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/puzzles">
+            <span class="chess-mode-icon">🧩</span>
+            <span>Giải câu đố</span>
+          </a>
+        </div>
+
+        <div class="chess-controls">
+          <a class="small-btn" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/home">Vào trang chủ Chess.com →</a>
+          <a class="small-btn" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/games/archive/Blue-Archive-Maid">Xem lại ván đấu</a>
         </div>
       </div>
     </section>
@@ -519,7 +569,6 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 
     <section class="panel">
       <h2>♫ MY MUSIC</h2>
-      <div id="youtubePlayer"></div>
       <div id="musicTitle">Yêu 5</div>
       <div id="musicStatus">Nhấn nút để phát nhạc</div>
       <div class="music-controls">
@@ -573,72 +622,64 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
   © 2026 Đậu Đức Cao • Personal Bio Website
 </footer>
 
-<script src="https://www.youtube.com/iframe_api"></script>
 <script>
-/* ---------------- BÀN CỜ TƯƠNG TÁC TRONG BIO ---------------- */
-const startFenBoard = [
-  ["♜","♞","♝","♛","♚","♝","♞","♜"],
-  ["♟","♟","♟","♟","♟","♟","♟","♟"],
-  ["","","","","","","",""],
-  ["","","","","","","",""],
-  ["","","","","","","",""],
-  ["","","","","","","",""],
-  ["♙","♙","♙","♙","♙","♙","♙","♙"],
-  ["♖","♘","♗","♕","♔","♗","♘","♖"]
-];
-let boardState = startFenBoard.map(r => [...r]);
-let selectedSq = null;
+/* ---------------- HIỆU ỨNG CHẤM TRẮNG CHUYỂN ĐỘNG TRÊN NỀN ---------------- */
+(function initWhiteDots(){
+  const canvas = document.getElementById("snowDotsCanvas");
+  if(!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if(!ctx) return;
 
-function renderMiniBoard(){
-  const boardEl = document.getElementById("miniBoard");
-  if(!boardEl) return;
-  boardEl.innerHTML = "";
-  for(let r=0;r<8;r++){
-    for(let c=0;c<8;c++){
-      const sq = document.createElement("div");
-      const isLight = (r + c) % 2 === 0;
-      const isSel = selectedSq && selectedSq[0] === r && selectedSq[1] === c;
-      sq.className = "sq " + (isLight ? "light" : "dark") + (isSel ? " selected" : "");
-      sq.textContent = boardState[r][c];
-      sq.onclick = () => handleSquareClick(r, c);
-      boardEl.appendChild(sq);
+  let width = 0;
+  let height = 0;
+  let dots = [];
+
+  function createDots(){
+    const count = Math.min(95, Math.max(45, Math.floor((width * height) / 22000)));
+    dots = Array.from({length: count}, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 1.1 + Math.random() * 2.1,
+      vy: 0.25 + Math.random() * 0.65,
+      vx: (Math.random() - 0.5) * 0.35,
+      alpha: 0.25 + Math.random() * 0.65,
+      phase: Math.random() * Math.PI * 2
+    }));
+  }
+
+  function resize(){
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    createDots();
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+
+  function tick(){
+    ctx.clearRect(0, 0, width, height);
+    for(const d of dots){
+      d.y += d.vy;
+      d.x += d.vx + Math.sin(d.phase + d.y * 0.012) * 0.2;
+      d.phase += 0.02;
+
+      if(d.y > height + 8){
+        d.y = -8;
+        d.x = Math.random() * width;
+      }
+      if(d.x > width + 8) d.x = -8;
+      if(d.x < -8) d.x = width + 8;
+
+      const twinkle = d.alpha * (0.7 + 0.3 * Math.sin(d.phase));
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${twinkle.toFixed(3)})`;
+      ctx.fill();
     }
+    requestAnimationFrame(tick);
   }
-}
-
-function handleSquareClick(r, c){
-  const piece = boardState[r][c];
-  const statusEl = document.getElementById("boardStatus");
-  if(!selectedSq){
-    if(piece){
-      selectedSq = [r, c];
-      statusEl.textContent = `Đã chọn ${piece} tại (${String.fromCharCode(97+c)}${8-r}) — chọn ô đích`;
-      renderMiniBoard();
-    }
-    return;
-  }
-  const [sr, sc] = selectedSq;
-  if(sr === r && sc === c){
-    selectedSq = null;
-    statusEl.textContent = "Đã bỏ chọn quân";
-    renderMiniBoard();
-    return;
-  }
-  const movingPiece = boardState[sr][sc];
-  boardState[r][c] = movingPiece;
-  boardState[sr][sc] = "";
-  selectedSq = null;
-  statusEl.textContent = `Nước đi: ${movingPiece} từ ${String.fromCharCode(97+sc)}${8-sr} → ${String.fromCharCode(97+c)}${8-r}`;
-  renderMiniBoard();
-}
-
-function resetBoard(){
-  boardState = startFenBoard.map(r => [...r]);
-  selectedSq = null;
-  document.getElementById("boardStatus").textContent = "Đã đặt lại bàn cờ — Bấm chọn quân để đi";
-  renderMiniBoard();
-}
-renderMiniBoard();
+  requestAnimationFrame(tick);
+})();
 
 /* ---------------- ẢNH FALLBACK LUÔN HIỂN THỊ ---------------- */
 (function initImages(){
@@ -691,67 +732,100 @@ renderMiniBoard();
   });
 })();
 
-/* ---------------- ÂM THANH NỀN DỰ PHÒNG (WEB AUDIO) + YOUTUBE ---------------- */
+/* ---------------- TRÌNH PHÁT NHẠC THẬT (AUDIO MP3 + SYNTH DỰ PHÒNG) ---------------- */
+const audioEl = new Audio();
+audioEl.preload = "auto";
+
 let audioCtx = null;
 let melodyTimer = null;
 let activeSource = null;
 let isPlaying = false;
-
-const melodyNotes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 392.00];
 let noteStep = 0;
 
-function playTone(freq){
+const chordProgressions = {
+  warm:   [261.63, 329.63, 392.00, 493.88, 392.00, 329.63, 293.66, 392.00],
+  bright: [329.63, 392.00, 493.88, 587.33, 493.88, 392.00, 349.23, 440.00],
+  chill:  [220.00, 261.63, 329.63, 392.00, 329.63, 261.63, 246.94, 329.63],
+  energetic:[293.66, 369.99, 440.00, 587.33, 440.00, 369.99, 329.63, 440.00]
+};
+
+function playMusicalNote(freq, style = "warm"){
   try{
     if(!audioCtx){
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if(!AudioContextClass) return;
-      audioCtx = new AudioContextClass();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      audioCtx = new AC();
     }
     if(audioCtx.state === "suspended") audioCtx.resume();
 
+    const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
+    const sub = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
 
-    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.42);
+    osc.type = style === "chill" ? "sine" : "triangle";
+    sub.type = "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    sub.frequency.setValueAtTime(freq * 0.5, now);
+
+    gain.gain.setValueAtTime(0.0008, now);
+    gain.gain.exponentialRampToValueAtTime(0.055, now + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
 
     osc.connect(gain);
+    sub.connect(gain);
     gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 0.44);
+
+    osc.start(now);
+    sub.start(now);
+    osc.stop(now + 0.5);
+    sub.stop(now + 0.5);
   }catch(_){}
 }
 
-function startSynthLoop(basePitch = 1){
-  stopSynthLoop();
+function startMusicLoop(style = "warm", pitch = 1.0){
+  stopMusicLoop();
+  const notes = chordProgressions[style] || chordProgressions.warm;
+  const intervalMs = style === "energetic" ? 360 : style === "chill" ? 540 : 440;
   melodyTimer = setInterval(() => {
-    const f = melodyNotes[noteStep % melodyNotes.length] * basePitch;
+    const f = notes[noteStep % notes.length] * pitch;
     noteStep++;
-    playTone(f);
-  }, 460);
+    playMusicalNote(f, style);
+  }, intervalMs);
 }
 
-function stopSynthLoop(){
+function stopMusicLoop(){
   if(melodyTimer){
     clearInterval(melodyTimer);
     melodyTimer = null;
   }
 }
 
+function playTrackAudio(track){
+  stopMusicLoop();
+  audioEl.pause();
+  audioEl.playbackRate = track.rate || 1.0;
+
+  if(track.audioUrl){
+    audioEl.src = track.audioUrl;
+    audioEl.play().catch(() => {
+      startMusicLoop(track.style || "warm", track.pitch || 1.0);
+    });
+  }else{
+    audioEl.removeAttribute("src");
+    startMusicLoop(track.style || "warm", track.pitch || 1.0);
+  }
+}
+
 /* ---------------- MY MUSIC ---------------- */
 const songs = [
-  {id:"gfMTzuzJqyg", title:"Yêu 5", pitch:1.0},
-  {id:"B7xai5u_tnk", title:"Monody", pitch:1.12},
-  {id:"zE4Xr74PSBw", title:"Ghen", pitch:0.95},
-  {id:"0ovFGY_xvFk", title:"Shape of You", pitch:1.06},
-  {id:"ritnXLZHgmc", title:"Monster", pitch:0.9}
+  {title:"Yêu 5", rate:1.0, pitch:1.0, style:"warm"},
+  {title:"Monody", rate:1.05, pitch:1.08, style:"bright"},
+  {title:"Ghen", rate:1.0, pitch:0.96, style:"energetic"},
+  {title:"Shape of You", rate:1.04, pitch:1.04, style:"energetic"},
+  {title:"Monster", rate:0.95, pitch:0.92, style:"chill"}
 ];
 let songIndex = 0;
-let ytPlayer;
-let ytReady = false;
 
 function renderBioMusicUI(){
   const s = songs[songIndex];
@@ -760,22 +834,10 @@ function renderBioMusicUI(){
   document.getElementById("musicStatus").textContent = activeHere ? "Đang phát" : "Đã tạm dừng";
 }
 
-function onYouTubeIframeAPIReady(){
-  try{
-    ytPlayer = new YT.Player("youtubePlayer",{
-      height:"1",width:"1",videoId:songs[0].id,
-      playerVars:{playsinline:1,controls:0,rel:0,enablejsapi:1,origin:window.location.origin},
-      events:{ onReady:()=>{ ytReady = true; } }
-    });
-  }catch(_){}
-}
-
 function pauseAllPlayback(){
   isPlaying = false;
-  stopSynthLoop();
-  if(ytReady && ytPlayer && ytPlayer.pauseVideo){
-    try{ ytPlayer.pauseVideo(); }catch(_){}
-  }
+  stopMusicLoop();
+  try{ audioEl.pause(); }catch(_){}
   renderBioMusicUI();
   renderSearchUI();
 }
@@ -787,13 +849,9 @@ function toggleMusic(){
     renderBioMusicUI();
     return;
   }
-  stopSynthLoop();
   activeSource = "bio";
   isPlaying = true;
-  startSynthLoop(songs[songIndex].pitch);
-  if(ytReady && ytPlayer && ytPlayer.loadVideoById){
-    try{ ytPlayer.loadVideoById(songs[songIndex].id); }catch(_){}
-  }
+  playTrackAudio(songs[songIndex]);
   renderBioMusicUI();
   renderSearchUI();
 }
@@ -802,27 +860,24 @@ function nextSong(){
   songIndex = (songIndex + 1) % songs.length;
   activeSource = "bio";
   isPlaying = true;
-  startSynthLoop(songs[songIndex].pitch);
-  if(ytReady && ytPlayer && ytPlayer.loadVideoById){
-    try{ ytPlayer.loadVideoById(songs[songIndex].id); }catch(_){}
-  }
+  playTrackAudio(songs[songIndex]);
   renderBioMusicUI();
   renderSearchUI();
 }
 
 /* ---------------- TÌM NHẠC (NHẤN ENTER RA DANH SÁCH) ---------------- */
 const catalog = [
-  {title:"Darkside", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", pitch:1.05},
-  {title:"Darkside - Sped up Remix", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", pitch:1.22},
-  {title:"Darkside - Slowed & reverb", artist:"Mr Panda", kind:"Bài hát", pitch:0.84},
-  {title:"Darkside (Nightcore)", artist:"Nightcore Nation", kind:"Bài hát", pitch:1.28},
-  {title:"Nevada", artist:"Vicetone ft. Cozi Zuehlsdorff", kind:"Bài hát", pitch:1.08},
-  {title:"Faded", artist:"Alan Walker", kind:"Bài hát", pitch:1.02},
-  {title:"Monody", artist:"TheFatRat ft. Laura Brehm", kind:"Bài hát", pitch:1.12},
-  {title:"Shape of You", artist:"Ed Sheeran", kind:"Bài hát", pitch:1.06},
-  {title:"Blinding Lights", artist:"The Weeknd", kind:"Bài hát", pitch:1.14},
-  {title:"Yêu 5", artist:"Rhymastic", kind:"Bài hát", pitch:0.98},
-  {title:"Ghen", artist:"Khắc Hưng, Erik, Min", kind:"Bài hát", pitch:1.0}
+  {title:"Darkside", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", rate:1.0, pitch:1.05, style:"bright"},
+  {title:"Darkside - Sped up Remix", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", rate:1.22, pitch:1.18, style:"energetic"},
+  {title:"Darkside - Slowed & reverb", artist:"Mr Panda", kind:"Bài hát", rate:0.82, pitch:0.85, style:"chill"},
+  {title:"Darkside (Nightcore)", artist:"Nightcore Nation", kind:"Bài hát", rate:1.26, pitch:1.22, style:"energetic"},
+  {title:"Nevada", artist:"Vicetone ft. Cozi Zuehlsdorff", kind:"Bài hát", rate:1.05, pitch:1.08, style:"bright"},
+  {title:"Faded", artist:"Alan Walker", kind:"Bài hát", rate:1.0, pitch:1.02, style:"chill"},
+  {title:"Monody", artist:"TheFatRat ft. Laura Brehm", kind:"Bài hát", rate:1.06, pitch:1.12, style:"bright"},
+  {title:"Shape of You", artist:"Ed Sheeran", kind:"Bài hát", rate:1.04, pitch:1.06, style:"energetic"},
+  {title:"Blinding Lights", artist:"The Weeknd", kind:"Bài hát", rate:1.08, pitch:1.12, style:"energetic"},
+  {title:"Yêu 5", artist:"Rhymastic", kind:"Bài hát", rate:1.0, pitch:1.0, style:"warm"},
+  {title:"Ghen", artist:"Khắc Hưng, Erik, Min", kind:"Bài hát", rate:1.02, pitch:1.04, style:"energetic"}
 ];
 
 const searchInput = document.getElementById("musicSearchInput");
@@ -849,9 +904,9 @@ function buildResultsFromQuery(query){
     currentSearchList = matched;
   }else{
     currentSearchList = [
-      {title: q, artist: "Kết quả tìm kiếm", kind: "Bài hát", pitch: 1.0},
-      {title: q + " - Remix", artist: "Bản phối lại", kind: "Bài hát", pitch: 1.15},
-      {title: q + " - Slowed", artist: "Bản chậm", kind: "Bài hát", pitch: 0.86}
+      {title: q, artist: "Kết quả tìm kiếm", kind: "Bài hát", rate:1.0, pitch:1.0, style:"warm"},
+      {title: q + " - Remix", artist: "Bản phối lại", kind: "Bài hát", rate:1.16, pitch:1.14, style:"energetic"},
+      {title: q + " - Slowed", artist: "Bản chậm", kind: "Bài hát", rate:0.84, pitch:0.88, style:"chill"}
     ];
   }
 }
@@ -914,10 +969,7 @@ function playSearchTrack(idx){
   selectedSearchTrack = track;
   activeSource = "search";
   isPlaying = true;
-  if(ytReady && ytPlayer && ytPlayer.pauseVideo){
-    try{ ytPlayer.pauseVideo(); }catch(_){}
-  }
-  startSynthLoop(track.pitch || 1.0);
+  playTrackAudio(track);
   renderBioMusicUI();
   renderSearchUI();
 }
@@ -929,7 +981,7 @@ function toggleSearchTrack(){
   }else{
     activeSource = "search";
     isPlaying = true;
-    startSynthLoop(selectedSearchTrack.pitch || 1.0);
+    playTrackAudio(selectedSearchTrack);
     renderBioMusicUI();
     renderSearchUI();
   }
