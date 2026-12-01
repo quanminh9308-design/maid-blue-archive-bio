@@ -20,22 +20,6 @@ body{
   color:var(--text);
   font-family:Arial,sans-serif;
   min-height:100vh;
-  position:relative;
-  overflow-x:hidden;
-}
-#snowDotsCanvas{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-  z-index:0;
-}
-header,
-.layout,
-footer{
-  position:relative;
-  z-index:1;
 }
 a{color:var(--cyan);text-decoration:none}
 a:hover{color:white}
@@ -46,20 +30,13 @@ header{
   background:#091626d9;
   text-align:center;
 }
-header h1{
-  margin:0 0 18px;
-  font-size:27px;
-  letter-spacing:1.5px;
-}
+header h1{margin:0 0 18px;font-size:27px;letter-spacing:1.5px}
 .top-avatar{
   width:110px;height:110px;border-radius:50%;object-fit:cover;
   border:3px solid var(--blue);box-shadow:0 0 16px #38bdf866;
-  background:var(--panel2);
-  display:block;margin:0 auto 10px;
+  background:var(--panel2);display:block;margin:0 auto 10px;
 }
-.top-nick{
-  font-size:18px;font-weight:bold;color:var(--cyan);
-}
+.top-nick{font-size:18px;font-weight:bold;color:var(--cyan)}
 
 .layout{
   width:min(1500px,96%);margin:22px auto;
@@ -97,43 +74,12 @@ header h1{
 }
 .chat-link:hover{background:#1b304b;color:#fff}
 
-@keyframes iconFloatPulse{
-  0%,100%{
-    transform:translateY(0) scale(1);
-    box-shadow:0 0 8px #38bdf855, inset 0 0 6px #7dd3fc26;
-  }
-  50%{
-    transform:translateY(-3px) scale(1.03);
-    box-shadow:0 0 15px #38bdf8aa, inset 0 0 10px #7dd3fc44;
-  }
-}
-
 .socials{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
 .socials a{
   height:48px;border-radius:12px;background:#132b47;
-  display:grid;place-items:center;
-  border:1.5px solid #38bdf8;
-  animation:iconFloatPulse 2.8s ease-in-out infinite;
-  transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  display:grid;place-items:center;border:1.5px solid #38bdf8;
 }
-.socials a:nth-child(2){animation-delay:.25s}
-.socials a:nth-child(3){animation-delay:.5s}
-.socials a:nth-child(4){animation-delay:.75s}
-.socials a:nth-child(5){animation-delay:1s}
-.socials a:nth-child(6){animation-delay:1.25s}
-.socials a:hover{
-  animation:none;
-  transform:translateY(-4px) scale(1.09) rotate(-2deg);
-  background:#1b3e66;
-  border-color:#bae6fd;
-  box-shadow:0 0 18px #38bdf8, 0 6px 16px #0284c788;
-}
-.socials a img{
-  width:23px;height:23px;max-width:23px;max-height:23px;
-  object-fit:contain;display:block;
-  transition:transform .25s ease;
-}
-.socials a:hover img{transform:scale(1.12)}
+.socials a img{width:23px;height:23px;object-fit:contain;display:block}
 
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .stat{
@@ -142,11 +88,6 @@ header h1{
 }
 .stat .label{font-size:12px;color:var(--muted)}
 .stat .value{font-size:23px;font-weight:bold;color:#fff;margin-top:8px}
-.stat small{
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  color:var(--muted);font-size:12px;margin-top:6px;
-}
-.stat-icon{width:16px;height:16px;flex-shrink:0}
 
 .action-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .action{
@@ -161,238 +102,50 @@ header h1{
 }
 .game a{font-weight:bold}
 
-.chess-home-box{
-  background:linear-gradient(160deg,#152942,#0d1b2e);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:15px;
-}
-.chess-home-top{
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  padding-bottom:10px;
-  border-bottom:1px solid #223854;
-}
-.chess-home-url{
-  font-size:12px;
-  color:var(--cyan);
-  background:#0a1524;
-  border:1px solid var(--line);
-  padding:6px 12px;
-  border-radius:999px;
-}
-.chess-home-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin-top:12px;
-}
-.chess-mode-card{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:12px;
-  border-radius:12px;
-  background:#112238;
-  border:1px solid #263e5c;
-  color:#fff;
-  font-size:13px;
-  font-weight:bold;
-  transition:background .15s,border-color .15s,transform .15s;
-}
-.chess-mode-card:hover{
-  background:#18304f;
-  border-color:var(--blue);
-  transform:translateY(-2px);
-  color:#fff;
-}
-.chess-mode-icon{
-  width:34px;height:34px;border-radius:9px;
-  background:#1c3d63;border:1px solid #38bdf866;
-  display:grid;place-items:center;font-size:16px;flex-shrink:0;
-}
-.chess-controls{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:12px;
-}
-.small-btn{
-  border:1px solid #3975ae;
-  background:#1d4168;
-  color:#fff;
-  padding:9px 13px;
-  border-radius:9px;
-  cursor:pointer;
-  font-size:12px;
-  font-weight:bold;
-  display:inline-block;
-}
-.small-btn:hover{background:#28609a;color:#fff}
-
 .music-controls{display:flex;gap:9px;justify-content:center;margin:12px 0 6px;flex-wrap:wrap}
 .music-controls button{
   border:1px solid #38bdf8;background:#163659;color:white;
   padding:9px 14px;border-radius:10px;cursor:pointer;font-size:13px;
-  transition:background .2s, transform .15s;
 }
-.music-controls button:hover{background:#215082;transform:translateY(-1px)}
+.music-controls button:hover{background:#215082}
 #musicTitle{text-align:center;color:var(--cyan);font-size:14px;font-weight:bold;min-height:24px}
 #musicStatus{text-align:center;color:var(--muted);font-size:12px;min-height:18px;margin-top:4px}
 
-.seek-row{
-  margin-top:10px;
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-.seek-slider{
-  -webkit-appearance:none;
-  appearance:none;
-  width:100%;
-  height:7px;
-  border-radius:999px;
-  background:#0a1524;
-  border:1px solid #223b59;
-  outline:none;
-  cursor:pointer;
-}
-.seek-slider::-webkit-slider-thumb{
-  -webkit-appearance:none;
-  appearance:none;
-  width:15px;
-  height:15px;
-  border-radius:50%;
-  background:#38bdf8;
-  border:2px solid #ffffff;
-  cursor:pointer;
-  box-shadow:0 0 8px #38bdf8aa;
-}
-.seek-slider::-moz-range-thumb{
-  width:15px;
-  height:15px;
-  border-radius:50%;
-  background:#38bdf8;
-  border:2px solid #ffffff;
-  cursor:pointer;
-}
-.seek-time{
-  display:flex;
-  justify-content:space-between;
-  font-size:11px;
-  color:var(--muted);
-}
+.seek-slider{width:100%;cursor:pointer;margin-top:10px}
+.seek-time{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
 
 .search-box{
-  position:relative;
-  display:flex;
-  align-items:center;
-  background:#0a1524;
-  border:1.5px solid #2b4c70;
-  border-radius:999px;
-  padding:2px 14px;
-  margin-bottom:12px;
-}
-.search-box:focus-within{
-  border-color:var(--blue);
-  box-shadow:0 0 12px #38bdf844;
+  display:flex;align-items:center;background:#0a1524;
+  border:1.5px solid #2b4c70;border-radius:999px;padding:2px 14px;margin-bottom:12px;
 }
 .search-box input{
-  width:100%;
-  border:0;
-  background:transparent;
-  color:white;
-  padding:10px 6px;
-  margin:0;
-  outline:none;
-  font-size:13px;
+  width:100%;border:0;background:transparent;color:white;
+  padding:10px 6px;outline:none;font-size:13px;
 }
-.search-clear{
-  border:0;
-  background:transparent;
-  color:var(--muted);
-  cursor:pointer;
-  font-size:14px;
-  padding:4px 6px;
-}
-.search-clear:hover{color:white}
+.search-clear{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px}
 
-.track-results{
-  display:grid;
-  gap:8px;
-  max-height:340px;
-  overflow-y:auto;
-}
+.track-results{display:grid;gap:8px;max-height:320px;overflow-y:auto}
 .track-card{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:9px 11px;
-  border-radius:12px;
-  background:#0b1728;
-  border:1px solid #1e334d;
-  transition:background .15s,border-color .15s;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 11px;border-radius:12px;background:#0b1728;border:1px solid #1e334d;
 }
-.track-card:hover{
-  background:#132640;
-  border-color:#38bdf8;
-}
-.track-card.playing{
-  background:#152c49;
-  border-color:var(--green);
-}
-.track-left{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  min-width:0;
-}
-.track-cover{
-  width:42px;height:42px;border-radius:8px;
-  object-fit:cover;flex-shrink:0;background:#172b45;
-}
-.track-meta{min-width:0}
-.track-title{
-  font-size:13px;font-weight:bold;color:#fff;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.track-sub{
-  font-size:11px;color:var(--muted);margin-top:2px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
+.track-card.playing{border-color:var(--green);background:#152c49}
+.track-title{font-size:13px;font-weight:bold;color:#fff}
+.track-sub{font-size:11px;color:var(--muted);margin-top:2px}
 .track-play-btn{
-  width:34px;height:34px;border-radius:50%;flex-shrink:0;
-  border:0;background:var(--green);color:#06110a;
-  font-weight:bold;font-size:13px;cursor:pointer;
-  display:grid;place-items:center;
+  width:34px;height:34px;border-radius:50%;border:0;
+  background:var(--green);color:#06110a;font-weight:bold;cursor:pointer;
 }
-.track-play-btn:hover{filter:brightness(1.08);transform:scale(1.04)}
 
-.mini-now-playing{
-  margin-top:10px;
-  padding:10px 12px;
-  border-radius:12px;
-  background:#091423;
-  border:1px solid var(--line);
-  display:none;
-  flex-direction:column;
-  gap:8px;
+.mini-now{
+  margin-top:10px;padding:10px 12px;border-radius:12px;
+  background:#091423;border:1px solid var(--line);display:none;
 }
-.mini-now-playing.show{display:flex}
-.mini-top-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-}
-.mini-now-text{min-width:0}
-.mini-now-title{font-size:12px;font-weight:bold;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mini-now-status{font-size:11px;color:var(--muted);margin-top:2px}
-.mini-toggle-btn{
+.mini-now.show{display:block}
+.mini-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mini-btn{
   border:1px solid #38bdf8;background:#163659;color:#fff;
-  border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;flex-shrink:0;
+  border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;
 }
 
 .club{
@@ -415,26 +168,24 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
  .layout>*,.right-col{width:100%}
  .right-col{display:flex;flex-direction:column}
  .stat-grid{grid-template-columns:repeat(2,1fr)}
- .chess-home-grid{grid-template-columns:1fr}
  header h1{font-size:22px}
 }
 </style>
 </head>
 <body>
 
-<canvas id="snowDotsCanvas" aria-hidden="true"></canvas>
-
 <header>
   <h1>Welcome to my bio</h1>
-  <img class="top-avatar" data-img-kind="avatar" src="avatar.jpg" alt="Avatar">
+  <!-- Thay đường dẫn ảnh của bạn nếu đặt tên khác trên GitHub -->
+  <img class="top-avatar" src="avatar.jpg" alt="Avatar">
   <div class="top-nick">Blue-Archive-Maid</div>
 </header>
 
 <div class="layout">
-
   <aside class="left-col">
     <section class="panel profile">
-      <img class="avatar" data-img-kind="avatar" src="avatar.jpg" alt="Ảnh đại diện">
+      <!-- Thay đường dẫn ảnh của bạn nếu đặt tên khác trên GitHub -->
+      <img class="avatar" src="avatar.jpg" alt="Ảnh đại diện">
       <div class="name">Đậu Đức Cao</div>
       <div class="muted">Chess.com: Blue-Archive-Maid</div>
 
@@ -444,37 +195,19 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
         <div><b>Hobby:</b> Chơi cờ, đi chơi xa cùng bạn bè</div>
       </div>
 
-      <a class="badge-link" target="_blank" rel="noopener noreferrer"
-         href="https://www.chess.com/member/Blue-Archive-Maid">
-        ♟ Chess.com Profile
-      </a>
-      <a class="chat-link" target="_blank" rel="noopener noreferrer"
-         href="https://www.chess.com/messages/Blue-Archive-Maid">
-        chat me here
-      </a>
+      <a class="badge-link" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/member/Blue-Archive-Maid">♟ Chess.com Profile</a>
+      <a class="chat-link" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/messages/Blue-Archive-Maid">chat me here</a>
     </section>
 
     <section class="panel">
       <h2>✦ SOCIAL MEDIA</h2>
       <div class="socials">
-        <a href="https://www.chess.com/member/Blue-Archive-Maid" target="_blank" rel="noopener noreferrer" title="Chess.com">
-          <img src="https://cdn.simpleicons.org/chessdotcom/81B64C" alt="Chess.com">
-        </a>
-        <a href="https://web.facebook.com/profile.php?id=61572330066852" target="_blank" rel="noopener noreferrer" title="Facebook">
-          <img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook">
-        </a>
-        <a href="https://x.com/qunnguyn736744" target="_blank" rel="noopener noreferrer" title="X">
-          <img src="https://cdn.simpleicons.org/x/FFFFFF" alt="X">
-        </a>
-        <a href="https://discord.com/users/1525867155155849347" target="_blank" rel="noopener noreferrer" title="Discord">
-          <img src="https://cdn.simpleicons.org/discord/5865F2" alt="Discord">
-        </a>
-        <a href="https://www.twitch.tv/hoshinotakanashi2022012" target="_blank" rel="noopener noreferrer" title="Twitch">
-          <img src="https://cdn.simpleicons.org/twitch/9146FF" alt="Twitch">
-        </a>
-        <a href="https://www.pixiv.net/en/users/131022434" target="_blank" rel="noopener noreferrer" title="Pixiv">
-          <img src="https://cdn.simpleicons.org/pixiv/0096FA" alt="Pixiv">
-        </a>
+        <a href="https://www.chess.com/member/Blue-Archive-Maid" target="_blank" rel="noopener noreferrer" title="Chess.com"><img src="https://cdn.simpleicons.org/chessdotcom/81B64C" alt="Chess.com"></a>
+        <a href="https://web.facebook.com/profile.php?id=61572330066852" target="_blank" rel="noopener noreferrer" title="Facebook"><img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook"></a>
+        <a href="https://x.com/qunnguyn736744" target="_blank" rel="noopener noreferrer" title="X"><img src="https://cdn.simpleicons.org/x/FFFFFF" alt="X"></a>
+        <a href="https://discord.com/users/1525867155155849347" target="_blank" rel="noopener noreferrer" title="Discord"><img src="https://cdn.simpleicons.org/discord/5865F2" alt="Discord"></a>
+        <a href="https://www.twitch.tv/hoshinotakanashi2022012" target="_blank" rel="noopener noreferrer" title="Twitch"><img src="https://cdn.simpleicons.org/twitch/9146FF" alt="Twitch"></a>
+        <a href="https://www.pixiv.net/en/users/131022434" target="_blank" rel="noopener noreferrer" title="Pixiv"><img src="https://cdn.simpleicons.org/pixiv/0096FA" alt="Pixiv"></a>
       </div>
     </section>
   </aside>
@@ -483,61 +216,17 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
     <section class="panel">
       <h2>♟ CHESS STATISTICS</h2>
       <div class="stat-grid">
-        <div class="stat">
-          <div class="label">DAILY</div>
-          <div class="value" id="dailyElo">—</div>
-          <small>
-            <svg class="stat-icon" viewBox="0 0 24 24" fill="#f7c52b" aria-hidden="true">
-              <circle cx="12" cy="12" r="4.5"/>
-              <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12" stroke="#f7c52b" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-            Daily
-          </small>
-        </div>
-
-        <div class="stat">
-          <div class="label">RAPID</div>
-          <div class="value" id="rapidElo">—</div>
-          <small>
-            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="#7bc043" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M10 2h4M12 2v4"/>
-              <circle cx="12" cy="13" r="8"/>
-              <path d="M12 13l3-3"/>
-            </svg>
-            Rapid
-          </small>
-        </div>
-
-        <div class="stat">
-          <div class="label">BLITZ</div>
-          <div class="value" id="blitzElo">—</div>
-          <small>
-            <svg class="stat-icon" viewBox="0 0 24 24" fill="#ffd426" aria-hidden="true">
-              <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
-            </svg>
-            Blitz
-          </small>
-        </div>
-
-        <div class="stat">
-          <div class="label">BULLET</div>
-          <div class="value" id="bulletElo">—</div>
-          <small>
-            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M21 3C16.2 3.2 12.2 5.4 9.5 8.8L12.1 11.4L10.3 13.2L12.7 15.6C16.1 12.9 18.3 8.9 21 3Z" fill="#f5b82e"/>
-              <path d="M8.5 11.5L4.5 15.5M10.2 14.2L5.5 18.9M12.8 16.5L8.8 20.5" stroke="#f5b82e" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            Bullet
-          </small>
-        </div>
+        <div class="stat"><div class="label">DAILY</div><div class="value" id="dailyElo">—</div></div>
+        <div class="stat"><div class="label">RAPID</div><div class="value" id="rapidElo">—</div></div>
+        <div class="stat"><div class="label">BLITZ</div><div class="value" id="blitzElo">—</div></div>
+        <div class="stat"><div class="label">BULLET</div><div class="value" id="bulletElo">—</div></div>
       </div>
       <p class="muted" id="eloUpdated">Đang tải dữ liệu Chess.com...</p>
     </section>
 
     <section class="panel">
       <h2>🏅 AWARDS & ACHIEVEMENTS</h2>
-      <a class="action" target="_blank" rel="noopener noreferrer"
-         href="https://www.chess.com/member/Blue-Archive-Maid/awards">
+      <a class="action" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/member/Blue-Archive-Maid/awards">
         <span>🏅</span> Xem huy chương và thành tích của tôi trên Chess.com
       </a>
     </section>
@@ -545,707 +234,284 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
     <section class="panel">
       <h2>📚 CHESS CORNER</h2>
       <div class="action-grid">
-        <a class="action" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/member/Blue-Archive-Maid/games">
-          <span>♟</span> Lịch sử ván đấu
-        </a>
-        <a class="action" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/daily">
-          <span>🧩</span> Daily Puzzle
-        </a>
-        <a class="action" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/member/Blue-Archive-Maid">
-          <span>👤</span> Hồ sơ Chess.com
-        </a>
-        <a class="action" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/leaderboard?friendsOnly=1">
-          <span>🏆</span> Bảng xếp hạng bạn bè
-        </a>
+        <a class="action" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/member/Blue-Archive-Maid/games"><span>♟</span> Lịch sử ván đấu</a>
+        <a class="action" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/daily"><span>🧩</span> Daily Puzzle</a>
+        <a class="action" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/member/Blue-Archive-Maid"><span>👤</span> Hồ sơ Chess.com</a>
+        <a class="action" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/leaderboard?friendsOnly=1"><span>🏆</span> Bảng xếp hạng bạn bè</a>
       </div>
     </section>
 
     <section class="panel">
       <h2>🎮 HISTORY GAME</h2>
-      <div id="gamesList" class="game-list">
-        <div class="muted">Đang tải các ván đấu gần đây...</div>
-      </div>
-      <a class="badge-link" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/member/Blue-Archive-Maid/games">
-        Xem toàn bộ lịch sử đấu →
-      </a>
-    </section>
-
-    <section class="panel">
-      <h2>♟ CHESS.COM</h2>
-      <div class="chess-home-box">
-        <div class="chess-home-top">
-          <span class="chess-home-url">chess.com/home</span>
-        </div>
-
-        <div class="chess-home-grid">
-          <a class="chess-mode-card" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/home">
-            <span class="chess-mode-icon">🏠</span>
-            <span>Mở Trang chủ Chess.com</span>
-          </a>
-          <a class="chess-mode-card" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/play/online">
-            <span class="chess-mode-icon">⚔</span>
-            <span>Chơi trực tuyến</span>
-          </a>
-          <a class="chess-mode-card" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/play/computer">
-            <span class="chess-mode-icon">🤖</span>
-            <span>Chơi với Bot</span>
-          </a>
-          <a class="chess-mode-card" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/puzzles">
-            <span class="chess-mode-icon">🧩</span>
-            <span>Giải câu đố</span>
-          </a>
-        </div>
-
-        <div class="chess-controls">
-          <a class="small-btn" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/home">Vào trang chủ Chess.com →</a>
-          <a class="small-btn" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/games/archive/Blue-Archive-Maid">Xem lại ván đấu</a>
-        </div>
-      </div>
+      <div id="gamesList" class="game-list"><div class="muted">Đang tải các ván đấu gần đây...</div></div>
     </section>
   </main>
 
   <aside class="right-col">
-
     <section class="panel">
       <h2>♫ MY MUSIC</h2>
       <div id="musicTitle">Shape of You</div>
-      <div id="musicStatus">Đang khởi động nhạc...</div>
-      <div class="seek-row">
-        <input id="bioSeekSlider" class="seek-slider" type="range" min="0" max="100" step="0.5" value="0" aria-label="Tua nhạc My Music">
-        <div class="seek-time">
-          <span id="bioCurTime">0:00</span>
-          <span id="bioTotalTime">3:53</span>
-        </div>
-      </div>
+      <div id="musicStatus">Đã tạm dừng</div>
+      <input id="bioSeek" class="seek-slider" type="range" min="0" max="100" step="0.5" value="0">
+      <div class="seek-time"><span id="bioCur">0:00</span><span id="bioTot">3:53</span></div>
       <div class="music-controls">
-        <button type="button" onclick="toggleBioMusic()" id="playButton">▶ / ⏸</button>
-        <button type="button" onclick="nextBioSong()">⏭ Bài tiếp</button>
+        <button type="button" onclick="toggleBio()">▶ / ⏸</button>
+        <button type="button" onclick="nextBio()">⏭ Bài tiếp</button>
       </div>
     </section>
 
     <section class="panel">
       <h2>🎧 SPOTIFY PLAYER</h2>
       <div class="search-box">
-        <input id="musicSearchInput" type="text" placeholder="Bạn muốn phát nội dung gì" autocomplete="off">
-        <button class="search-clear" type="button" onclick="clearSearch()" title="Xóa">✕</button>
+        <input id="searchInput" type="text" placeholder="Bạn muốn phát nội dung gì" autocomplete="off">
+        <button class="search-clear" type="button" onclick="clearSearch()">✕</button>
       </div>
       <div id="searchResults" class="track-results"></div>
-      <div id="miniNowPlaying" class="mini-now-playing">
-        <div class="mini-top-row">
-          <div class="mini-now-text">
-            <div id="miniNowTitle" class="mini-now-title">—</div>
-            <div id="miniNowStatus" class="mini-now-status">Đang phát</div>
+      <div id="miniNow" class="mini-now">
+        <div class="mini-row">
+          <div>
+            <div id="miniTitle" class="track-title">—</div>
+            <div id="miniStatus" class="track-sub">Đang phát</div>
           </div>
-          <button id="miniToggleBtn" class="mini-toggle-btn" type="button" onclick="toggleSearchTrack()">⏸</button>
+          <button id="miniBtn" class="mini-btn" type="button" onclick="toggleSearchPlay()">⏸</button>
         </div>
-        <div class="seek-row" style="margin-top:0">
-          <input id="searchSeekSlider" class="seek-slider" type="range" min="0" max="100" step="0.5" value="0" aria-label="Tua nhạc đang tìm">
-          <div class="seek-time">
-            <span id="searchCurTime">0:00</span>
-            <span id="searchTotalTime">3:20</span>
-          </div>
-        </div>
+        <input id="searchSeek" class="seek-slider" type="range" min="0" max="100" step="0.5" value="0">
+        <div class="seek-time"><span id="searchCur">0:00</span><span id="searchTot">3:15</span></div>
       </div>
-    </section>
-
-    <section class="panel">
-      <h2>🏆 FRIENDS LEADERBOARD</h2>
-      <a class="action" target="_blank" rel="noopener noreferrer"
-         href="https://www.chess.com/leaderboard?friendsOnly=1">
-        <span>🏆</span> Mở bảng xếp hạng bạn bè
-      </a>
     </section>
 
     <section class="panel">
       <h2>♟ MY CLUBS</h2>
-      <a class="club" target="_blank" rel="noopener noreferrer"
-         href="https://www.chess.com/club/thi-vua-lay-tot-tungjohn-playing-chess">
-        <img data-img-kind="club1" src="chessboard-club.png" alt="Thí Vua Lấy Tốt">
+      <a class="club" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/club/thi-vua-lay-tot-tungjohn-playing-chess">
+        <img src="chessboard-club.png" alt="Thí Vua Lấy Tốt">
         <span>Thí Vua Lấy Tốt</span>
       </a>
-      <a class="club" target="_blank" rel="noopener noreferrer"
-         href="https://www.chess.com/club/never-give-up-club-1">
-        <img data-img-kind="club2" src="never-give-up.png" alt="Never Give Up Club">
+      <a class="club" target="_blank" rel="noopener noreferrer" href="https://www.chess.com/club/never-give-up-club-1">
+        <img src="never-give-up.png" alt="Never Give Up Club">
         <span>Never Give Up Club</span>
       </a>
     </section>
-
   </aside>
 </div>
 
-<footer>
-  © 2026 Đậu Đức Cao • Personal Bio Website
-</footer>
+<footer>© 2026 Đậu Đức Cao • Personal Bio Website</footer>
 
 <script>
-(function initWhiteDots(){
-  const canvas = document.getElementById("snowDotsCanvas");
-  if(!canvas) return;
-  const ctx = canvas.getContext("2d");
-  if(!ctx) return;
-
-  let width = 0;
-  let height = 0;
-  let dots = [];
-
-  function createDots(){
-    const count = Math.min(95, Math.max(45, Math.floor((width * height) / 22000)));
-    dots = Array.from({length: count}, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: 1.1 + Math.random() * 2.1,
-      vy: 0.25 + Math.random() * 0.65,
-      vx: (Math.random() - 0.5) * 0.35,
-      alpha: 0.25 + Math.random() * 0.65,
-      phase: Math.random() * Math.PI * 2
-    }));
-  }
-
-  function resize(){
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    createDots();
-  }
-
-  resize();
-  window.addEventListener("resize", resize);
-
-  function tick(){
-    ctx.clearRect(0, 0, width, height);
-    for(const d of dots){
-      d.y += d.vy;
-      d.x += d.vx + Math.sin(d.phase + d.y * 0.012) * 0.2;
-      d.phase += 0.02;
-
-      if(d.y > height + 8){
-        d.y = -8;
-        d.x = Math.random() * width;
-      }
-      if(d.x > width + 8) d.x = -8;
-      if(d.x < -8) d.x = width + 8;
-
-      const twinkle = d.alpha * (0.7 + 0.3 * Math.sin(d.phase));
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${twinkle.toFixed(3)})`;
-      ctx.fill();
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-})();
-
-/* ---------------- AVATAR & ẢNH CỐ ĐỊNH (KHÔNG BAO GIỜ BỊ MẤT) ---------------- */
-(function initImages(){
-  function makeBadgeSvg(bg1, bg2, symbol, borderColor){
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/>
-      </linearGradient></defs>
-      <rect width="160" height="160" rx="80" fill="url(#g)"/>
-      <circle cx="80" cy="80" r="74" fill="none" stroke="${borderColor}" stroke-width="3" opacity="0.55"/>
-      <text x="80" y="96" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="44" font-weight="bold">${symbol}</text>
-    </svg>`;
-    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-  }
-
-  const avatarBadge = makeBadgeSvg("#0ea5e9", "#091526", "♟", "#7dd3fc");
-  const fallbacks = {
-    avatar: [
-      "avatar.jpg", "avatar.png", "avatar.webp",
-      avatarBadge
-    ],
-    club1: [
-      "chessboard-club.png", "chessboard-club.jpg", "chessboard-club.webp",
-      makeBadgeSvg("#1d4ed8", "#0c1a2e", "♔", "#f7c52b")
-    ],
-    club2: [
-      "never-give-up.png", "never-give-up.jpg", "never-give-up.webp",
-      makeBadgeSvg("#0f766e", "#091526", "⚡", "#1ed760")
-    ]
-  };
-
-  document.querySelectorAll("img[data-img-kind]").forEach(img => {
-    const kind = img.getAttribute("data-img-kind");
-    const list = fallbacks[kind] || [];
-    let i = 0;
-
-    function tryNext(){
-      i++;
-      if(i < list.length){
-        img.src = list[i];
-      }else{
-        img.onerror = null;
-      }
-    }
-
-    img.onerror = tryNext;
-    if(img.complete && img.naturalWidth === 0){
-      tryNext();
-    }
-  });
-})();
-
-/* ---------------- TRÌNH PHÁT NHẠC GỌN SẠCH NHƯ LÚC ĐẦU ---------------- */
-let audioCtx = null;
-
-function ensureAudioContext(){
-  if(!audioCtx){
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if(AC) audioCtx = new AC();
-  }
-  if(audioCtx && audioCtx.state === "suspended"){
-    audioCtx.resume().catch(() => {});
-  }
-  return audioCtx;
-}
-
-const tracksPattern = [
-  {
-    bass:  [130.81, 130.81, 164.81, 164.81, 174.61, 174.61, 196.00, 196.00],
-    lead:  [523.25, 659.25, 783.99, 659.25, 698.46, 587.33, 523.25, 587.33],
-    tempo: 380,
-    pitch: 1.0
-  },
-  {
-    bass:  [146.83, 146.83, 196.00, 196.00, 220.00, 220.00, 164.81, 164.81],
-    lead:  [587.33, 739.99, 880.00, 739.99, 659.25, 587.33, 493.88, 587.33],
-    tempo: 350,
-    pitch: 1.05
-  },
-  {
-    bass:  [110.00, 110.00, 130.81, 130.81, 146.83, 146.83, 164.81, 164.81],
-    lead:  [440.00, 523.25, 659.25, 523.25, 493.88, 440.00, 392.00, 440.00],
-    tempo: 450,
-    pitch: 0.94
-  }
-];
-
-function formatTimeSec(sec){
-  const s = Math.max(0, Math.floor(sec || 0));
-  const m = Math.floor(s / 60);
-  const r = s % 60;
-  return m + ":" + (r < 10 ? "0" + r : r);
-}
-
-function createIndependentDeck(opts){
-  const deck = {
-    playing: false,
-    pausedByUser: false,
-    currentSec: 0,
-    durationSec: opts.durationSec || 210,
-    stepIdx: 0,
-    timer: null,
-    patIdx: opts.patIdx || 0,
-    pitch: opts.pitch || 1.0,
-    title: opts.title || "",
-    sliderEl: opts.sliderEl || null,
-    curTimeEl: opts.curTimeEl || null,
-    totTimeEl: opts.totTimeEl || null,
-    onUpdate: opts.onUpdate || function(){}
-  };
-
-  function renderTimeAndSlider(){
-    const pct = deck.durationSec > 0 ? Math.min(100, Math.max(0, (deck.currentSec / deck.durationSec) * 100)) : 0;
-    if(deck.sliderEl) deck.sliderEl.value = pct.toFixed(1);
-    if(deck.curTimeEl) deck.curTimeEl.textContent = formatTimeSec(deck.currentSec);
-    if(deck.totTimeEl) deck.totTimeEl.textContent = formatTimeSec(deck.durationSec);
-  }
-
-  function triggerChordStep(){
-    try{
-      const ctx = ensureAudioContext();
-      if(!ctx) return;
-
-      const pat = tracksPattern[deck.patIdx % tracksPattern.length];
-      const now = ctx.currentTime;
-      const dur = Math.min(0.45, (pat.tempo / 1000) * 0.95);
-
-      const bassFreq = pat.bass[deck.stepIdx % pat.bass.length] * deck.pitch;
-      const leadFreq = pat.lead[deck.stepIdx % pat.lead.length] * deck.pitch;
-      deck.stepIdx++;
-
-      const bassOsc = ctx.createOscillator();
-      const bassGain = ctx.createGain();
-      bassOsc.type = "sine";
-      bassOsc.frequency.setValueAtTime(bassFreq, now);
-      bassGain.gain.setValueAtTime(0.001, now);
-      bassGain.gain.exponentialRampToValueAtTime(0.065, now + 0.03);
-      bassGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-      bassOsc.connect(bassGain);
-      bassGain.connect(ctx.destination);
-      bassOsc.start(now);
-      bassOsc.stop(now + dur + 0.02);
-
-      const leadOsc = ctx.createOscillator();
-      const leadGain = ctx.createGain();
-      leadOsc.type = "triangle";
-      leadOsc.frequency.setValueAtTime(leadFreq, now);
-      leadGain.gain.setValueAtTime(0.001, now);
-      leadGain.gain.exponentialRampToValueAtTime(0.04, now + 0.03);
-      leadGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.85);
-      leadOsc.connect(leadGain);
-      leadGain.connect(ctx.destination);
-      leadOsc.start(now);
-      leadOsc.stop(now + dur + 0.02);
-    }catch(_){}
-  }
-
-  function stopLoop(){
-    if(deck.timer){
-      clearInterval(deck.timer);
-      deck.timer = null;
-    }
-  }
-
-  function start(){
-    stopLoop();
-    deck.playing = true;
-    deck.pausedByUser = false;
-    const pat = tracksPattern[deck.patIdx % tracksPattern.length];
-    const tickMs = 250;
-    let noteAcc = pat.tempo;
-
-    triggerChordStep();
-    deck.timer = setInterval(() => {
-      if(!deck.playing) return;
-      deck.currentSec += tickMs / 1000;
-      if(deck.currentSec >= deck.durationSec){
-        deck.currentSec = 0;
-      }
-      noteAcc += tickMs;
-      if(noteAcc >= pat.tempo){
-        noteAcc = 0;
-        triggerChordStep();
-      }
-      renderTimeAndSlider();
-    }, tickMs);
-
-    renderTimeAndSlider();
-    deck.onUpdate();
-  }
-
-  function pause(byUser = false){
-    deck.playing = false;
-    if(byUser) deck.pausedByUser = true;
-    stopLoop();
-    renderTimeAndSlider();
-    deck.onUpdate();
-  }
-
-  function seekToPercent(pct){
-    const clamped = Math.min(100, Math.max(0, Number(pct) || 0));
-    deck.currentSec = (clamped / 100) * deck.durationSec;
-    deck.stepIdx = Math.floor(deck.currentSec * 2);
-    renderTimeAndSlider();
-    deck.onUpdate();
-  }
-
-  function setTrack(meta){
-    deck.title = meta.title;
-    deck.patIdx = meta.pat ?? 0;
-    deck.pitch = meta.pitch ?? 1.0;
-    deck.durationSec = meta.durationSec ?? 210;
-    deck.currentSec = 0;
-    deck.stepIdx = 0;
-    renderTimeAndSlider();
-  }
-
-  if(deck.sliderEl){
-    deck.sliderEl.addEventListener("input", (e) => {
-      seekToPercent(e.target.value);
-    });
-  }
-
-  renderTimeAndSlider();
-
-  return { deck, start, pause, seekToPercent, setTrack };
-}
-
-/* ---------------- DECK 1: MY MUSIC ---------------- */
+/* ---------------- NHẠC MY MUSIC (CÓ DANCIN GIỮA GHEN & MONODY) ---------------- */
 const bioSongs = [
-  {title:"Shape of You", pat:1, pitch:1.02, durationSec:233},
-  {title:"Yêu 5", pat:0, pitch:1.0, durationSec:248},
-  {title:"Ghen", pat:0, pitch:0.96, durationSec:232},
-  {title:"Dancin (KRONO Remix)", pat:1, pitch:1.08, durationSec:195},
-  {title:"Monody", pat:1, pitch:1.06, durationSec:290},
-  {title:"Monster", pat:2, pitch:0.92, durationSec:255}
+  {title:"Shape of You", durationSec:233},
+  {title:"Yêu 5", durationSec:248},
+  {title:"Ghen", durationSec:232},
+  {title:"Dancin (KRONO Remix)", durationSec:195},
+  {title:"Monody", durationSec:290},
+  {title:"Monster", durationSec:255}
 ];
-let bioIdx = 0;
+let bioIdx = 0, bioPlaying = false, bioSec = 0, bioTimer = null;
 
-const bioController = createIndependentDeck({
-  title: bioSongs[0].title,
-  patIdx: bioSongs[0].pat,
-  pitch: bioSongs[0].pitch,
-  durationSec: bioSongs[0].durationSec,
-  sliderEl: document.getElementById("bioSeekSlider"),
-  curTimeEl: document.getElementById("bioCurTime"),
-  totTimeEl: document.getElementById("bioTotalTime"),
-  onUpdate: renderBioUI
-});
+function fmtTime(sec){
+  const v = Math.max(0, Math.floor(sec || 0));
+  return Math.floor(v / 60) + ":" + String(v % 60).padStart(2, "0");
+}
 
-function renderBioUI(){
+function renderBio(){
   const s = bioSongs[bioIdx];
   document.getElementById("musicTitle").textContent = s.title;
-  document.getElementById("musicStatus").textContent = bioController.deck.playing ? "Đang phát" : "Đã tạm dừng";
+  document.getElementById("musicStatus").textContent = bioPlaying ? "Đang phát" : "Đã tạm dừng";
+  document.getElementById("bioCur").textContent = fmtTime(bioSec);
+  document.getElementById("bioTot").textContent = fmtTime(s.durationSec);
+  document.getElementById("bioSeek").value = ((bioSec / s.durationSec) * 100).toFixed(1);
 }
 
-function toggleBioMusic(){
-  if(bioController.deck.playing){
-    bioController.pause(true);
-  }else{
-    bioController.start();
-  }
+function startBio(){
+  clearInterval(bioTimer);
+  bioPlaying = true;
+  bioTimer = setInterval(() => {
+    const s = bioSongs[bioIdx];
+    bioSec += 0.5;
+    if(bioSec >= s.durationSec) bioSec = 0;
+    renderBio();
+  }, 500);
+  renderBio();
 }
 
-function nextBioSong(){
+function pauseBio(){
+  bioPlaying = false;
+  clearInterval(bioTimer);
+  renderBio();
+}
+
+function toggleBio(){ bioPlaying ? pauseBio() : startBio(); }
+function nextBio(){
   bioIdx = (bioIdx + 1) % bioSongs.length;
-  const s = bioSongs[bioIdx];
-  bioController.setTrack(s);
-  bioController.start();
+  bioSec = 0;
+  startBio();
 }
 
-renderBioUI();
-
-window.addEventListener("DOMContentLoaded", () => {
-  bioController.start();
+document.getElementById("bioSeek").addEventListener("input", (e) => {
+  const s = bioSongs[bioIdx];
+  bioSec = (Number(e.target.value) / 100) * s.durationSec;
+  renderBio();
 });
 
-["pointerdown", "keydown", "touchstart"].forEach(evtName => {
-  window.addEventListener(evtName, () => {
-    if(!bioController.deck.pausedByUser && !bioController.deck.playing){
-      bioController.start();
-    }else if(audioCtx && audioCtx.state === "suspended"){
-      audioCtx.resume().catch(() => {});
-    }
-  }, { passive: true });
-});
+renderBio();
 
-/* ---------------- DECK 2: SPOTIFY PLAYER ---------------- */
+/* ---------------- SPOTIFY PLAYER ---------------- */
 const catalog = [
-  {title:"Dancin (KRONO Remix)", artist:"Aaron Smith, KRONO", kind:"Bài hát", pat:1, pitch:1.08, durationSec:195},
-  {title:"Darkside", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", pat:1, pitch:1.05, durationSec:211},
-  {title:"Darkside - Sped up Remix", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", pat:1, pitch:1.18, durationSec:178},
-  {title:"Darkside - Slowed & reverb", artist:"Mr Panda", kind:"Bài hát", pat:2, pitch:0.86, durationSec:246},
-  {title:"Darkside (Nightcore)", artist:"Nightcore Nation", kind:"Bài hát", pat:1, pitch:1.22, durationSec:184},
-  {title:"Nevada", artist:"Vicetone ft. Cozi Zuehlsdorff", kind:"Bài hát", pat:1, pitch:1.08, durationSec:207},
-  {title:"Faded", artist:"Alan Walker", kind:"Bài hát", pat:2, pitch:1.02, durationSec:212},
-  {title:"Monody", artist:"TheFatRat ft. Laura Brehm", kind:"Bài hát", pat:1, pitch:1.12, durationSec:290},
-  {title:"Shape of You", artist:"Ed Sheeran", kind:"Bài hát", pat:0, pitch:1.06, durationSec:233},
-  {title:"Blinding Lights", artist:"The Weeknd", kind:"Bài hát", pat:1, pitch:1.12, durationSec:200},
-  {title:"Yêu 5", artist:"Rhymastic", kind:"Bài hát", pat:0, pitch:1.0, durationSec:248},
-  {title:"Ghen", artist:"Khắc Hưng, Erik, Min", kind:"Bài hát", pat:0, pitch:1.04, durationSec:232}
+  {title:"Dancin (KRONO Remix)", artist:"Aaron Smith, KRONO", durationSec:195},
+  {title:"Darkside", artist:"Alan Walker", durationSec:211},
+  {title:"Monody", artist:"TheFatRat", durationSec:290},
+  {title:"Shape of You", artist:"Ed Sheeran", durationSec:233},
+  {title:"Yêu 5", artist:"Rhymastic", durationSec:248},
+  {title:"Ghen", artist:"Khắc Hưng, Erik, Min", durationSec:232}
 ];
 
-const searchInput = document.getElementById("musicSearchInput");
-const searchResultsEl = document.getElementById("searchResults");
-const miniBox = document.getElementById("miniNowPlaying");
-const miniTitle = document.getElementById("miniNowTitle");
-const miniStatus = document.getElementById("miniNowStatus");
-const miniToggleBtn = document.getElementById("miniToggleBtn");
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+const miniNow = document.getElementById("miniNow");
+const miniTitle = document.getElementById("miniTitle");
+const miniStatus = document.getElementById("miniStatus");
+const miniBtn = document.getElementById("miniBtn");
 
-let currentSearchList = [];
-let selectedSearchTrack = null;
+let searchList = [];
+let activeTrack = null;
+let searchPlaying = false;
+let searchSec = 0;
+let searchTimer = null;
 
-const searchController = createIndependentDeck({
-  title: "",
-  patIdx: 1,
-  pitch: 1.05,
-  durationSec: 200,
-  sliderEl: document.getElementById("searchSeekSlider"),
-  curTimeEl: document.getElementById("searchCurTime"),
-  totTimeEl: document.getElementById("searchTotalTime"),
-  onUpdate: renderSearchUI
-});
-
-function buildResultsFromQuery(query){
-  const q = (query || "").trim();
-  if(!q){
-    currentSearchList = [];
-    return;
-  }
-  const lower = q.toLowerCase();
-  const matched = catalog.filter(
-    t => t.title.toLowerCase().includes(lower) || t.artist.toLowerCase().includes(lower)
-  );
-  if(matched.length){
-    currentSearchList = matched;
-  }else{
-    currentSearchList = [
-      {title: q, artist: "Kết quả tìm kiếm", kind: "Bài hát", pat:0, pitch:1.0, durationSec:205},
-      {title: q + " - Remix", artist: "Bản phối lại", kind: "Bài hát", pat:1, pitch:1.14, durationSec:186},
-      {title: q + " - Slowed", artist: "Bản chậm", kind: "Bài hát", pat:2, pitch:0.88, durationSec:238}
-    ];
-  }
-}
-
-function renderSearchUI(){
-  searchResultsEl.innerHTML = "";
-  currentSearchList.forEach((track, idx) => {
-    const isThisPlaying = selectedSearchTrack && selectedSearchTrack.title === track.title && searchController.deck.playing;
-    const card = document.createElement("div");
-    card.className = "track-card" + (isThisPlaying ? " playing" : "");
-
-    const left = document.createElement("div");
-    left.className = "track-left";
-
-    const cover = document.createElement("img");
-    cover.className = "track-cover";
-    cover.alt = track.title;
-    cover.src = "data:image/svg+xml;utf8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="10" fill="#172f4d"/><circle cx="32" cy="32" r="14" fill="#1ed760" opacity="0.85"/></svg>`
-    );
-
-    const meta = document.createElement("div");
-    meta.className = "track-meta";
-    const titleDiv = document.createElement("div");
-    titleDiv.className = "track-title";
-    titleDiv.textContent = track.title;
-    const subDiv = document.createElement("div");
-    subDiv.className = "track-sub";
-    subDiv.textContent = `${track.kind} • ${track.artist}`;
-    meta.append(titleDiv, subDiv);
-    left.append(cover, meta);
-
+function renderSearchPlayer(){
+  searchResults.innerHTML = "";
+  searchList.forEach((item, idx) => {
+    const isPlaying = activeTrack && activeTrack.title === item.title && searchPlaying;
+    const row = document.createElement("div");
+    row.className = "track-card" + (isPlaying ? " playing" : "");
+    row.innerHTML = `<div><div class="track-title">${item.title}</div><div class="track-sub">${item.artist}</div></div>`;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "track-play-btn";
-    btn.textContent = isThisPlaying ? "⏸" : "▶";
-    btn.onclick = () => playSearchTrack(idx);
-
-    card.append(left, btn);
-    searchResultsEl.appendChild(card);
+    btn.textContent = isPlaying ? "⏸" : "▶";
+    btn.onclick = () => selectSearchTrack(idx);
+    row.appendChild(btn);
+    searchResults.appendChild(row);
   });
 
-  if(selectedSearchTrack){
-    miniBox.classList.add("show");
-    miniTitle.textContent = selectedSearchTrack.title;
-    miniStatus.textContent = searchController.deck.playing ? "Đang phát" : "Đã tạm dừng";
-    miniToggleBtn.textContent = searchController.deck.playing ? "⏸" : "▶";
+  if(activeTrack){
+    const dur = activeTrack.durationSec || 195;
+    miniNow.classList.add("show");
+    miniTitle.textContent = activeTrack.title;
+    miniStatus.textContent = searchPlaying ? "Đang phát" : "Đã tạm dừng";
+    miniBtn.textContent = searchPlaying ? "⏸" : "▶";
+    document.getElementById("searchCur").textContent = fmtTime(searchSec);
+    document.getElementById("searchTot").textContent = fmtTime(dur);
+    document.getElementById("searchSeek").value = ((searchSec / dur) * 100).toFixed(1);
   }else{
-    miniBox.classList.remove("show");
+    miniNow.classList.remove("show");
   }
 }
 
-function playSearchTrack(idx){
-  const track = currentSearchList[idx];
-  if(!track) return;
-  const sameTrack = selectedSearchTrack && selectedSearchTrack.title === track.title;
-  if(sameTrack && searchController.deck.playing){
-    searchController.pause(true);
+function startSearchLoop(){
+  clearInterval(searchTimer);
+  searchPlaying = true;
+  searchTimer = setInterval(() => {
+    if(!activeTrack) return;
+    const dur = activeTrack.durationSec || 195;
+    searchSec += 0.5;
+    if(searchSec >= dur) searchSec = 0;
+    renderSearchPlayer();
+  }, 500);
+  renderSearchPlayer();
+}
+
+function pauseSearchLoop(){
+  searchPlaying = false;
+  clearInterval(searchTimer);
+  renderSearchPlayer();
+}
+
+function selectSearchTrack(idx){
+  const item = searchList[idx];
+  if(!item) return;
+  if(activeTrack && activeTrack.title === item.title && searchPlaying){
+    pauseSearchLoop();
     return;
   }
-  if(bioController.deck.playing){
-    bioController.pause(true);
-  }
-  selectedSearchTrack = track;
-  searchController.setTrack(track);
-  searchController.start();
+  activeTrack = item;
+  searchSec = 0;
+  startSearchLoop();
 }
 
-function toggleSearchTrack(){
-  if(!selectedSearchTrack) return;
-  if(searchController.deck.playing){
-    searchController.pause(true);
-  }else{
-    if(bioController.deck.playing){
-      bioController.pause(true);
-    }
-    searchController.start();
-  }
+function toggleSearchPlay(){
+  if(!activeTrack) return;
+  searchPlaying ? pauseSearchLoop() : startSearchLoop();
 }
 
 function clearSearch(){
   searchInput.value = "";
-  currentSearchList = [];
-  selectedSearchTrack = null;
-  searchController.pause(true);
-  renderSearchUI();
+  searchList = [];
+  activeTrack = null;
+  searchSec = 0;
+  pauseSearchLoop();
 }
 
-searchInput.addEventListener("keydown", (e) => {
-  if(e.key === "Enter"){
-    e.preventDefault();
-    buildResultsFromQuery(searchInput.value);
-    renderSearchUI();
-  }
+document.getElementById("searchSeek").addEventListener("input", (e) => {
+  if(!activeTrack) return;
+  const dur = activeTrack.durationSec || 195;
+  searchSec = (Number(e.target.value) / 100) * dur;
+  renderSearchPlayer();
 });
 
-const chessUser="Blue-Archive-Maid";
-const chessAPI="https://api.chess.com/pub/player/"+chessUser;
+searchInput.addEventListener("input", () => {
+  const q = searchInput.value.trim().toLowerCase();
+  if(!q){
+    searchList = [];
+    renderSearchPlayer();
+    return;
+  }
+  const matched = catalog.filter(x => x.title.toLowerCase().includes(q) || x.artist.toLowerCase().includes(q));
+  searchList = matched.length ? matched : [{title: searchInput.value.trim(), artist: "Bài hát", durationSec: 200}];
+  renderSearchPlayer();
+});
+
+/* ---------------- CHESS.COM STATS & HISTORY ---------------- */
+const chessUser = "Blue-Archive-Maid";
+const chessAPI = "https://api.chess.com/pub/player/" + chessUser;
 
 async function loadChessStats(){
   try{
-    const response=await fetch(chessAPI+"/stats");
-    if(!response.ok) throw new Error("Lỗi tải");
-    const data=await response.json();
-
-    const values=[
-      ["dailyElo",data.chess_daily?.last?.rating],
-      ["rapidElo",data.chess_rapid?.last?.rating],
-      ["blitzElo",data.chess_blitz?.last?.rating],
-      ["bulletElo",data.chess_bullet?.last?.rating]
-    ];
-    values.forEach(([id,value])=>{
-      document.getElementById(id).textContent=
-        value ? Number(value).toLocaleString("vi-VN") : "—";
-    });
-    document.getElementById("eloUpdated").textContent=
-      "Dữ liệu công khai từ Chess.com";
-  }catch(error){
-    document.getElementById("eloUpdated").textContent=
-      "Chưa tải được Elo. Bạn có thể xem trực tiếp trên hồ sơ Chess.com.";
+    const r = await fetch(chessAPI + "/stats");
+    const d = await r.json();
+    document.getElementById("dailyElo").textContent = d.chess_daily?.last?.rating ? Number(d.chess_daily.last.rating).toLocaleString("vi-VN") : "—";
+    document.getElementById("rapidElo").textContent = d.chess_rapid?.last?.rating ? Number(d.chess_rapid.last.rating).toLocaleString("vi-VN") : "—";
+    document.getElementById("blitzElo").textContent = d.chess_blitz?.last?.rating ? Number(d.chess_blitz.last.rating).toLocaleString("vi-VN") : "—";
+    document.getElementById("bulletElo").textContent = d.chess_bullet?.last?.rating ? Number(d.chess_bullet.last.rating).toLocaleString("vi-VN") : "—";
+    document.getElementById("eloUpdated").textContent = "Dữ liệu công khai từ Chess.com";
+  }catch(_){
+    document.getElementById("eloUpdated").textContent = "Không tải được dữ liệu Chess.com.";
   }
 }
 
 async function loadRecentGames(){
-  const list=document.getElementById("gamesList");
+  const box = document.getElementById("gamesList");
   try{
-    const archiveResponse=await fetch(chessAPI+"/games/archives");
-    if(!archiveResponse.ok) throw new Error("Lỗi tải");
-    const archiveData=await archiveResponse.json();
-    const archives=archiveData.archives||[];
-    if(!archives.length) throw new Error("Chưa có ván đấu");
-
-    const latestUrl=archives[archives.length-1];
-    const gamesResponse=await fetch(latestUrl);
-    if(!gamesResponse.ok) throw new Error("Lỗi tải");
-    const gamesData=await gamesResponse.json();
-    const games=(gamesData.games||[]).slice(-5).reverse();
-
-    if(!games.length){
-      list.innerHTML='<div class="muted">Chưa tìm thấy ván đấu gần đây.</div>';
-      return;
-    }
-    list.innerHTML="";
-    games.forEach(game=>{
-      const white=game.white?.username||"White";
-      const black=game.black?.username||"Black";
-      const result=game.white?.result||"";
-      const date=game.end_time
-        ? new Date(game.end_time*1000).toLocaleDateString("vi-VN")
-        : "Ngày không rõ";
-      const item=document.createElement("div");
-      item.className="game";
-      const link=document.createElement("a");
-      link.href=game.url||"#";
-      link.target="_blank";
-      link.rel="noopener noreferrer";
-      link.textContent=white+" vs "+black;
-      const detail=document.createElement("div");
-      detail.className="muted";
-      detail.textContent=date+" • Kết quả: "+result;
-      item.append(link,detail);
-      list.appendChild(item);
+    const ar = await (await fetch(chessAPI + "/games/archives")).json();
+    const last = (ar.archives || []).slice(-1)[0];
+    if(!last) return;
+    const gr = await (await fetch(last)).json();
+    const games = (gr.games || []).slice(-5).reverse();
+    box.innerHTML = "";
+    games.forEach(g => {
+      const div = document.createElement("div");
+      div.className = "game";
+      const dateStr = g.end_time ? new Date(g.end_time * 1000).toLocaleDateString("vi-VN") : "";
+      div.innerHTML = `<a target="_blank" rel="noopener noreferrer" href="${g.url || "#"}">${g.white?.username || "White"} vs ${g.black?.username || "Black"}</a><div class="muted">${dateStr} • Kết quả: ${g.white?.result || ""}</div>`;
+      box.appendChild(div);
     });
-  }catch(error){
-    list.innerHTML='<div class="muted">Không tải được ván đấu. Hãy mở lịch sử trực tiếp trên Chess.com.</div>';
+  }catch(_){
+    box.innerHTML = '<div class="muted">Chưa tải được lịch sử ván đấu.</div>';
   }
 }
+
 loadChessStats();
 loadRecentGames();
-setInterval(loadChessStats,30*60*1000);
-setInterval(loadRecentGames,30*60*1000);
 </script>
 </body>
 </html>
