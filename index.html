@@ -74,28 +74,28 @@ header h1{
 }
 .top-nick{font-size:18px;font-weight:bold;color:var(--cyan)}
 
-/* Các quân cờ vua treo giữa không trung ở phần trên cùng */
+/* Các quân cờ vua chuyển động ở phần đầu trang */
 .floating-chess-layer{
   position:absolute;
   inset:0;
   pointer-events:none;
   z-index:1;
 }
-@keyframes chessFloatSwing{
+@keyframes chessDriftHang{
   0%, 100%{
-    transform:translateY(0px) rotate(-6deg);
+    transform:translate(0px, 0px) rotate(-10deg);
   }
   50%{
-    transform:translateY(-11px) rotate(7deg);
+    transform:translate(6px, -12px) rotate(12deg);
   }
 }
 .chess-piece-hang{
   position:absolute;
-  font-size:26px;
+  font-size:28px;
   line-height:1;
-  color:rgba(224, 242, 254, 0.52);
-  text-shadow:0 0 14px rgba(56, 189, 248, 0.45);
-  animation:chessFloatSwing 3.8s ease-in-out infinite;
+  color:rgba(240, 249, 255, 0.72);
+  text-shadow:0 0 16px rgba(56, 189, 248, 0.65);
+  animation:chessDriftHang 3.4s ease-in-out infinite;
   user-select:none;
 }
 .chess-piece-hang::before{
@@ -105,23 +105,21 @@ header h1{
   bottom:100%;
   width:1px;
   height:140px;
-  background:linear-gradient(180deg, transparent, rgba(125, 211, 252, 0.28));
+  background:linear-gradient(180deg, transparent, rgba(125, 211, 252, 0.35));
   transform:translateX(-50%);
 }
-.cp-1{ left:4%; top:14%; font-size:28px; animation-delay:0s; }
-.cp-2{ left:9%; top:58%; font-size:22px; animation-delay:.4s; }
-.cp-3{ left:15%; top:24%; font-size:32px; animation-delay:.8s; }
-.cp-4{ left:21%; top:64%; font-size:24px; animation-delay:1.2s; }
-.cp-5{ left:27%; top:18%; font-size:26px; animation-delay:1.6s; }
-.cp-6{ left:33%; top:56%; font-size:21px; animation-delay:2.0s; }
-.cp-7{ left:39%; top:12%; font-size:25px; animation-delay:.3s; }
-.cp-8{ left:60%; top:15%; font-size:25px; animation-delay:.7s; }
-.cp-9{ left:66%; top:60%; font-size:22px; animation-delay:1.1s; }
-.cp-10{ left:72%; top:20%; font-size:28px; animation-delay:1.5s; }
-.cp-11{ left:78%; top:62%; font-size:24px; animation-delay:1.9s; }
-.cp-12{ left:84%; top:16%; font-size:31px; animation-delay:.5s; }
-.cp-13{ left:90%; top:55%; font-size:23px; animation-delay:.9s; }
-.cp-14{ left:95%; top:24%; font-size:27px; animation-delay:1.3s; }
+.cp-1{ left:5%; top:16%; font-size:30px; animation-delay:0s; }
+.cp-2{ left:11%; top:56%; font-size:24px; animation-delay:.35s; }
+.cp-3{ left:17%; top:22%; font-size:34px; animation-delay:.7s; }
+.cp-4{ left:23%; top:62%; font-size:26px; animation-delay:1.05s; }
+.cp-5{ left:29%; top:18%; font-size:28px; animation-delay:1.4s; }
+.cp-6{ left:35%; top:58%; font-size:23px; animation-delay:1.75s; }
+.cp-7{ left:64%; top:18%; font-size:26px; animation-delay:.25s; }
+.cp-8{ left:70%; top:58%; font-size:24px; animation-delay:.6s; }
+.cp-9{ left:76%; top:22%; font-size:32px; animation-delay:.95s; }
+.cp-10{ left:82%; top:62%; font-size:26px; animation-delay:1.3s; }
+.cp-11{ left:88%; top:16%; font-size:34px; animation-delay:1.65s; }
+.cp-12{ left:94%; top:54%; font-size:28px; animation-delay:2.0s; }
 
 .layout{
   width:min(1500px,96%);margin:22px auto;
@@ -189,24 +187,6 @@ header h1{
   box-shadow:0 0 16px rgba(56, 189, 248, 0.55);
 }
 .socials a img{width:23px;height:23px;object-fit:contain;display:block}
-
-.center-camping-banner{
-  margin-bottom:16px;
-  border-radius:17px;
-  overflow:hidden;
-  border:1px solid var(--line);
-  background:var(--panel);
-  box-shadow:0 12px 32px rgba(0,0,0,0.35);
-  backdrop-filter:blur(10px);
-  text-align:center;
-}
-.center-camping-banner img{
-  display:block;
-  width:100%;
-  max-height:220px;
-  object-fit:cover;
-  background:#0a1524;
-}
 
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .stat{
@@ -355,29 +335,24 @@ header h1{
 }
 .search-clear{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px}
 
-.custom-search-player{
-  margin-top:10px;
-  border-radius:12px;
-  overflow:hidden;
-  border:1px solid var(--line);
-  background:#07111f;
-  display:none;
+.yt-direct-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  background:#ff0033;
+  color:#fff;
+  font-size:13px;
+  font-weight:bold;
+  border:0;
+  cursor:pointer;
 }
-.custom-search-player.show{display:block}
-.custom-search-head{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:8px 10px;background:rgba(16, 32, 54, 0.95);font-size:12px;
-}
-.custom-search-title{font-weight:bold;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.custom-stop-btn{
-  border:0;background:#ef4444;color:#fff;padding:4px 9px;border-radius:7px;
-  cursor:pointer;font-size:11px;font-weight:bold;flex-shrink:0;
-}
-.custom-iframe-box{
-  position:relative;padding-bottom:56.25%;height:0;
-}
-.custom-iframe-box iframe{
-  position:absolute;inset:0;width:100%;height:100%;border:0;
+.yt-direct-btn:hover{
+  background:#d9002b;
+  color:#fff;
 }
 
 .club{
@@ -417,14 +392,12 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
     <span class="chess-piece-hang cp-4">♞</span>
     <span class="chess-piece-hang cp-5">♜</span>
     <span class="chess-piece-hang cp-6">♝</span>
-    <span class="chess-piece-hang cp-7">♟</span>
-    <span class="chess-piece-hang cp-8">♘</span>
-    <span class="chess-piece-hang cp-9">♙</span>
-    <span class="chess-piece-hang cp-10">♕</span>
-    <span class="chess-piece-hang cp-11">♖</span>
-    <span class="chess-piece-hang cp-12">♔</span>
-    <span class="chess-piece-hang cp-13">♗</span>
-    <span class="chess-piece-hang cp-14">♞</span>
+    <span class="chess-piece-hang cp-7">♘</span>
+    <span class="chess-piece-hang cp-8">♙</span>
+    <span class="chess-piece-hang cp-9">♕</span>
+    <span class="chess-piece-hang cp-10">♖</span>
+    <span class="chess-piece-hang cp-11">♔</span>
+    <span class="chess-piece-hang cp-12">♗</span>
   </div>
 
   <div class="top-header-content">
@@ -465,10 +438,6 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
   </aside>
 
   <main class="center-col">
-    <div class="center-camping-banner">
-      <img id="campingGifImg" src="camping.gif" alt="Camping GIF">
-    </div>
-
     <section class="panel">
       <h2>♟ CHESS STATISTICS</h2>
       <div class="stat-grid">
@@ -544,17 +513,7 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
         <input id="searchInput" type="text" placeholder="Gõ tên bài" autocomplete="off">
         <button class="search-clear" type="button" onclick="clearSearch()">✕</button>
       </div>
-      <button id="playTypedSongBtn" type="button" class="track-play-btn" style="width:100%;padding:8px 12px" onclick="playTypedSong()">▶ Phát bài vừa gõ</button>
-
-      <div id="customSearchPlayer" class="custom-search-player">
-        <div class="custom-search-head">
-          <span id="customSearchTitle" class="custom-search-title">—</span>
-          <button type="button" class="custom-stop-btn" onclick="stopTypedSong()">Tắt</button>
-        </div>
-        <div class="custom-iframe-box">
-          <iframe id="customSearchIframe" allow="autoplay; encrypted-media; picture-in-picture"></iframe>
-        </div>
-      </div>
+      <div id="ytDirectAction"></div>
     </section>
 
     <section class="panel">
@@ -574,8 +533,8 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
 <footer>© 2026 Đậu Đức Cao • Personal Bio Website</footer>
 
 <script>
-/* Tự động thử các biến thể đuôi file nếu ảnh trên repo lệch đuôi */
-(function bindMediaFallback(){
+/* Dự phòng nếu avatar bị đổi đuôi khi tải lên GitHub */
+(function bindAvatarFallback(){
   const configs = [
     {
       id: "topAvatarImg",
@@ -584,10 +543,6 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
     {
       id: "profileAvatarImg",
       candidates: ["avatar.jpg.png", "avatar.jpg", "avatar.png", "avatar.webp", "top-avatar.jpg.jpg", "top-avatar.jpg"]
-    },
-    {
-      id: "campingGifImg",
-      candidates: ["camping.gif", "camping.gif.gif", "camping.webp", "camping.png", "camping.jpg"]
     }
   ];
 
@@ -735,6 +690,22 @@ const songs = [
   { title: "Way Back Home", artist: "Shaun", videoId: "zIV291usljE" }
 ];
 
+const directVideoLookup = {
+  "darkside": "M-P4QBt-FWw",
+  "kill bill": "MSRcC626prA",
+  "faded": "60ItHLz5WEA",
+  "alone": "1-xGerv5FOk",
+  "on my way": "dhYOPzcsbGM",
+  "unstoppable": "YaEG2aWJnZ8",
+  "counting stars": "hT_nvWreIhg",
+  "let me down slowly": "50VNCymTn-4",
+  "past lives": "84t7p_4P9gI",
+  "golden hour": "PEM0Vs8jf1w",
+  "nevada": "0BIaDVnYp2A",
+  "unity": "n8X9_MgEdCg",
+  "fly away": "cMg8KaXfLVo"
+};
+
 let currentIdx = 0;
 let isPlaying = true;
 let ytPlayer = null;
@@ -747,9 +718,7 @@ const musicState = document.getElementById("musicState");
 const togglePlayBtn = document.getElementById("togglePlayBtn");
 const playlistBox = document.getElementById("playlistBox");
 const searchInput = document.getElementById("searchInput");
-const customSearchPlayer = document.getElementById("customSearchPlayer");
-const customSearchTitle = document.getElementById("customSearchTitle");
-const customSearchIframe = document.getElementById("customSearchIframe");
+const ytDirectAction = document.getElementById("ytDirectAction");
 const scrubberTrack = document.getElementById("scrubberTrack");
 const scrubberFill = document.getElementById("scrubberFill");
 const scrubberKnob = document.getElementById("scrubberKnob");
@@ -826,7 +795,7 @@ setInterval(() => {
   }catch(_){}
 }, 300);
 
-function syncBioPlayerUI(){
+function syncPlayerUI(){
   musicTitle.textContent = songs[currentIdx].title;
   musicState.textContent = isPlaying ? "Đang phát" : "Đã dừng";
   togglePlayBtn.textContent = isPlaying ? "⏸ Dừng" : "▶ Phát";
@@ -845,21 +814,12 @@ function renderPlaylist(){
   });
 }
 
-function pauseBioMusic(){
-  isPlaying = false;
-  syncBioPlayerUI();
-  if(ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function"){
-    try{ ytPlayer.pauseVideo(); }catch(_){}
-  }
-}
-
 function selectSong(idx, autoPlay){
-  stopTypedSong(true);
   currentIdx = (idx + songs.length) % songs.length;
   isPlaying = autoPlay !== false;
   currentDuration = 0;
   updateScrubberVisual(0, 0);
-  syncBioPlayerUI();
+  syncPlayerUI();
 
   const videoId = songs[currentIdx].videoId;
   if(ytReady && ytPlayer && typeof ytPlayer.loadVideoById === "function"){
@@ -880,10 +840,9 @@ function selectSong(idx, autoPlay){
 }
 
 function togglePlay(){
-  stopTypedSong(true);
   if(!isPlaying){
     isPlaying = true;
-    syncBioPlayerUI();
+    syncPlayerUI();
     if(ytReady && ytPlayer && typeof ytPlayer.playVideo === "function"){
       try{
         ytPlayer.unMute();
@@ -892,41 +851,75 @@ function togglePlay(){
       }catch(_){}
     }
   }else{
-    pauseBioMusic();
+    isPlaying = false;
+    syncPlayerUI();
+    if(ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function"){
+      try{ ytPlayer.pauseVideo(); }catch(_){}
+    }
   }
 }
 
 function nextSong(){ selectSong(currentIdx + 1, true); }
 function prevSong(){ selectSong(currentIdx - 1, true); }
 
-function playTypedSong(){
-  const query = (searchInput.value || "").trim();
-  if(!query){
-    searchInput.focus();
-    return;
+function resolveDirectWatchUrl(rawText){
+  const clean = (rawText || "").trim();
+  if(!clean) return "";
+  const lower = clean.toLowerCase();
+
+  const inBio = songs.find(s => s.title.toLowerCase().includes(lower) || s.artist.toLowerCase().includes(lower));
+  if(inBio) return `https://www.youtube.com/watch?v=${inBio.videoId}&autoplay=1`;
+
+  for(const [key, vid] of Object.entries(directVideoLookup)){
+    if(lower.includes(key) || key.includes(lower)){
+      return `https://www.youtube.com/watch?v=${vid}&autoplay=1`;
+    }
   }
-  pauseBioMusic();
-  customSearchTitle.textContent = query;
-  customSearchPlayer.classList.add("show");
-  customSearchIframe.src = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(query)}&autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+
+  const ytIdMatch = clean.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if(ytIdMatch) return `https://www.youtube.com/watch?v=${ytIdMatch[1]}&autoplay=1`;
+
+  return "";
 }
 
-function stopTypedSong(silent){
-  customSearchIframe.src = "";
-  customSearchPlayer.classList.remove("show");
-  if(!silent) customSearchTitle.textContent = "—";
+function renderSearchAction(){
+  const raw = (searchInput.value || "").trim();
+  ytDirectAction.innerHTML = "";
+  if(!raw) return;
+
+  const watchUrl = resolveDirectWatchUrl(raw);
+  const btn = document.createElement("a");
+  btn.className = "yt-direct-btn";
+  btn.target = "_blank";
+  btn.rel = "noopener noreferrer";
+
+  if(watchUrl){
+    btn.href = watchUrl;
+    btn.textContent = `▶ Mở thẳng video: ${raw}`;
+  }else{
+    btn.href = "#";
+    btn.textContent = `▶ Tìm & mở video: ${raw}`;
+    btn.onclick = (e) => {
+      e.preventDefault();
+      const q = encodeURIComponent(raw);
+      window.open(`https://www.youtube.com/embed?listType=search&list=${q}&autoplay=1`, "_blank", "noopener,noreferrer");
+    };
+  }
+  ytDirectAction.appendChild(btn);
 }
 
 function clearSearch(){
   searchInput.value = "";
-  stopTypedSong();
+  renderSearchAction();
   searchInput.focus();
 }
 
+searchInput.addEventListener("input", renderSearchAction);
 searchInput.addEventListener("keydown", (e) => {
-  if(e.key === "Enter"){
+  if(e.key === "Enter" && searchInput.value.trim()){
     e.preventDefault();
-    playTypedSong();
+    const link = ytDirectAction.querySelector("a");
+    if(link) link.click();
   }
 });
 
@@ -946,22 +939,22 @@ window.onYouTubeIframeAPIReady = function(){
     events: {
       onReady: (ev) => {
         ytReady = true;
-        if(isPlaying){
-          try{
-            ev.target.unMute();
-            ev.target.setVolume(100);
-            ev.target.playVideo();
-          }catch(_){}
-        }
+        isPlaying = true;
+        syncPlayerUI();
+        try{
+          ev.target.unMute();
+          ev.target.setVolume(100);
+          ev.target.playVideo();
+        }catch(_){}
       },
       onStateChange: (ev) => {
         if(ev.data === YT.PlayerState.PLAYING){
           isPlaying = true;
           currentDuration = Number(ev.target.getDuration() || currentDuration || 0);
-          syncBioPlayerUI();
+          syncPlayerUI();
         }else if(ev.data === YT.PlayerState.PAUSED){
           isPlaying = false;
-          syncBioPlayerUI();
+          syncPlayerUI();
         }else if(ev.data === YT.PlayerState.ENDED){
           nextSong();
         }
@@ -976,7 +969,7 @@ window.onYouTubeIframeAPIReady = function(){
   document.head.appendChild(tag);
 })();
 
-syncBioPlayerUI();
+syncPlayerUI();
 
 const chessUser = "Blue-Archive-Maid";
 const chessAPI = "https://api.chess.com/pub/player/" + chessUser;
