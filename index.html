@@ -87,13 +87,15 @@ header h1{
 .upload-mini-btn{
   display:inline-block;
   margin-top:10px;
-  padding:6px 11px;
+  padding:7px 12px;
   border-radius:8px;
   background:#112640;
   border:1px dashed #38bdf8;
   color:var(--cyan);
   font-size:12px;
+  font-weight:bold;
   cursor:pointer;
+  transition:background .15s,color .15s;
 }
 .upload-mini-btn:hover{background:#19375c;color:#fff}
 
@@ -601,7 +603,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
     <section class="panel">
       <h2>♫ MY MUSIC</h2>
       <div id="musicTitle">Yêu 5</div>
-      <div id="musicStatus">Nhấn nút để phát nhạc</div>
+      <div id="musicStatus">Đang khởi động nhạc...</div>
       <div class="progress-wrap" aria-hidden="true">
         <div id="musicProgressBar" class="progress-bar"></div>
       </div>
@@ -797,7 +799,7 @@ function applyAvatarSrc(src){
   }
 })();
 
-/* ---------------- TRÌNH PHÁT NHẠC (FILE NHẠC THẬT + HỢP ÂM NỀN ỔN ĐỊNH) ---------------- */
+/* ---------------- TRÌNH PHÁT NHẠC (TỰ ĐỘNG PHÁT KHI VÀO BIO) ---------------- */
 const fileAudio = new Audio();
 fileAudio.preload = "auto";
 let hasCustomFileAudio = false;
@@ -808,10 +810,10 @@ let stepTimer = null;
 let progressTimer = null;
 let activeSource = null;
 let isPlaying = false;
+let userPausedManually = false;
 let stepIndex = 0;
 let progressPct = 0;
 
-/* Tiến trình hợp âm + giai điệu nền (bass + chord + melody) để nghe đầy đặn hơn nốt đơn */
 const tracksPattern = [
   {
     bass:  [130.81, 130.81, 164.81, 164.81, 174.61, 174.61, 196.00, 196.00],
@@ -833,46 +835,51 @@ const tracksPattern = [
   }
 ];
 
+function ensureAudioContext(){
+  if(!audioCtx){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(AC) audioCtx = new AC();
+  }
+  if(audioCtx && audioCtx.state === "suspended"){
+    audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
+
 function triggerChordStep(patternIdx, pitchMult = 1.0){
   try{
-    if(!audioCtx){
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if(!AC) return;
-      audioCtx = new AC();
-    }
-    if(audioCtx.state === "suspended") audioCtx.resume();
+    const ctx = ensureAudioContext();
+    if(!ctx) return;
 
     const pat = tracksPattern[patternIdx % tracksPattern.length];
-    const now = audioCtx.currentTime;
+    const now = ctx.currentTime;
     const dur = Math.min(0.45, (pat.tempo / 1000) * 0.95);
 
     const bassFreq = pat.bass[stepIndex % pat.bass.length] * pitchMult;
     const leadFreq = pat.lead[stepIndex % pat.lead.length] * pitchMult;
     stepIndex++;
 
-    // Tiếng bass ấm
-    const bassOsc = audioCtx.createOscillator();
-    const bassGain = audioCtx.createGain();
+    const bassOsc = ctx.createOscillator();
+    const bassGain = ctx.createGain();
     bassOsc.type = "sine";
     bassOsc.frequency.setValueAtTime(bassFreq, now);
     bassGain.gain.setValueAtTime(0.001, now);
     bassGain.gain.exponentialRampToValueAtTime(0.065, now + 0.03);
     bassGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     bassOsc.connect(bassGain);
-    bassGain.connect(audioCtx.destination);
+    bassGain.connect(ctx.destination);
     bassOsc.start(now);
     bassOsc.stop(now + dur + 0.02);
 
-    // Giai điệu chính
-    const leadOsc = audioCtx.createOscillator();
-    const leadGain = audioCtx.createGain();
+    const leadOsc = ctx.createOscillator();
+    const leadGain = ctx.createGain();
     leadOsc.type = "triangle";
     leadOsc.frequency.setValueAtTime(leadFreq, now);
     leadGain.gain.setValueAtTime(0.001, now);
     leadGain.gain.exponentialRampToValueAtTime(0.04, now + 0.03);
     leadGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.85);
     leadOsc.connect(leadGain);
-    leadGain.connect(audioCtx.destination);
+    leadGain.connect(ctx.destination);
     leadOsc.start(now);
     leadOsc.stop(now + dur + 0.02);
   }catch(_){}
@@ -912,6 +919,7 @@ function startPlaybackEngine(patternIdx = 0, pitchMult = 1.0){
     return;
   }
   const pat = tracksPattern[patternIdx % tracksPattern.length];
+  triggerChordStep(patternIdx, pitchMult);
   stepTimer = setInterval(() => triggerChordStep(patternIdx, pitchMult), pat.tempo);
   startProgressTicker();
 }
@@ -948,11 +956,13 @@ function pauseAllPlayback(){
 
 function toggleMusic(){
   if(activeSource === "bio" && isPlaying){
+    userPausedManually = true;
     pauseAllPlayback();
     activeSource = null;
     renderBioMusicUI();
     return;
   }
+  userPausedManually = false;
   const s = songs[songIndex];
   activeSource = "bio";
   isPlaying = true;
@@ -962,6 +972,7 @@ function toggleMusic(){
 }
 
 function nextSong(){
+  userPausedManually = false;
   hasCustomFileAudio = false;
   songIndex = (songIndex + 1) % songs.length;
   const s = songs[songIndex];
@@ -972,9 +983,34 @@ function nextSong(){
   renderSearchUI();
 }
 
+function triggerAutoPlayOnEnter(){
+  if(userPausedManually || isPlaying) return;
+  const s = songs[songIndex];
+  activeSource = "bio";
+  isPlaying = true;
+  startPlaybackEngine(s.pat, s.pitch);
+  renderBioMusicUI();
+  renderSearchUI();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  triggerAutoPlayOnEnter();
+});
+
+["pointerdown", "keydown", "touchstart"].forEach(evtName => {
+  window.addEventListener(evtName, () => {
+    if(!userPausedManually && !isPlaying){
+      triggerAutoPlayOnEnter();
+    }else if(audioCtx && audioCtx.state === "suspended"){
+      audioCtx.resume().catch(() => {});
+    }
+  }, { passive: true });
+});
+
 document.getElementById("localAudioInput").addEventListener("change", (e) => {
   const file = e.target.files && e.target.files[0];
   if(!file) return;
+  userPausedManually = false;
   const url = URL.createObjectURL(file);
   fileAudio.src = url;
   hasCustomFileAudio = true;
@@ -1084,9 +1120,11 @@ function playSearchTrack(idx){
   const track = currentSearchList[idx];
   if(!track) return;
   if(activeSource === "search" && selectedSearchTrack && selectedSearchTrack.title === track.title && isPlaying){
+    userPausedManually = true;
     pauseAllPlayback();
     return;
   }
+  userPausedManually = false;
   hasCustomFileAudio = false;
   selectedSearchTrack = track;
   activeSource = "search";
@@ -1099,8 +1137,10 @@ function playSearchTrack(idx){
 function toggleSearchTrack(){
   if(!selectedSearchTrack) return;
   if(activeSource === "search" && isPlaying){
+    userPausedManually = true;
     pauseAllPlayback();
   }else{
+    userPausedManually = false;
     activeSource = "search";
     isPlaying = true;
     startPlaybackEngine(selectedSearchTrack.pat ?? 0, selectedSearchTrack.pitch ?? 1.0);
