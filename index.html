@@ -187,11 +187,67 @@ header h1{
   cursor:default;
 }
 
+/* Thanh kéo -o----------- rõ nét với chấm tròn kéo */
+.scrubber-wrap{
+  margin-top:11px;
+  padding:6px 2px 2px;
+}
+.scrubber-track{
+  position:relative;
+  height:18px;
+  display:flex;
+  align-items:center;
+  cursor:pointer;
+  touch-action:none;
+  user-select:none;
+}
+.scrubber-rail{
+  position:relative;
+  width:100%;
+  height:5px;
+  border-radius:999px;
+  background:rgba(255, 255, 255, 0.22);
+  overflow:visible;
+}
+.scrubber-fill{
+  position:absolute;
+  left:0;
+  top:0;
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg, #38bdf8 0%, #f43f5e 100%);
+}
+.scrubber-knob{
+  position:absolute;
+  top:50%;
+  left:0%;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#ffffff;
+  border:3px solid #f43f5e;
+  box-shadow:0 0 10px rgba(244, 63, 94, 0.75);
+  transform:translate(-50%, -50%);
+  transition:transform .12s ease;
+}
+.scrubber-track:hover .scrubber-knob,
+.scrubber-track.dragging .scrubber-knob{
+  transform:translate(-50%, -50%) scale(1.22);
+}
+.scrubber-time{
+  margin-top:4px;
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--muted);
+}
+
 .music-controls{
   display:grid;
   grid-template-columns:repeat(3, 1fr);
   gap:8px;
-  margin-top:11px;
+  margin-top:10px;
 }
 .music-controls button{
   border:1px solid rgba(56, 189, 248, 0.75);
@@ -271,14 +327,14 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
 
 <header>
   <h1>Welcome to my bio</h1>
-  <img id="topAvatarImg" class="top-avatar" src="top-avatar.jpg.jpg" alt="Avatar Chess.com">
+  <img class="top-avatar" src="top-avatar.jpg.jpg" alt="Avatar Chess.com">
   <div class="top-nick">Blue-Archive-Maid</div>
 </header>
 
 <div class="layout">
   <aside class="left-col">
     <section class="panel profile">
-      <img id="profileAvatarImg" class="avatar" src="avatar.jpg.png" alt="Ảnh đại diện">
+      <img class="avatar" src="avatar.jpg.png" alt="Ảnh đại diện">
       <div class="name">Đậu Đức Cao</div>
       <div class="muted">Chess.com: Blue-Archive-Maid</div>
 
@@ -353,6 +409,19 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
         <div class="video-lock-shield" title="Điều khiển bằng các nút bên dưới"></div>
       </div>
 
+      <div class="scrubber-wrap">
+        <div id="scrubberTrack" class="scrubber-track" role="slider" aria-label="Thanh kéo thời gian nhạc" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="scrubber-rail">
+            <div id="scrubberFill" class="scrubber-fill"></div>
+            <div id="scrubberKnob" class="scrubber-knob"></div>
+          </div>
+        </div>
+        <div class="scrubber-time">
+          <span id="curTimeLabel">0:00</span>
+          <span id="durTimeLabel">0:00</span>
+        </div>
+      </div>
+
       <div class="music-controls">
         <button type="button" onclick="prevSong()">⏮ Bài trước</button>
         <button type="button" id="togglePlayBtn" onclick="togglePlay()">⏸ Dừng</button>
@@ -365,10 +434,10 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
     <section class="panel">
       <h2>🎧 TÌM KIẾM NHẠC</h2>
       <div class="search-box">
-        <input id="searchInput" type="text" placeholder="Gõ tên bài hát (vd: darkside, dancin...)" autocomplete="off">
+        <input id="searchInput" type="text" placeholder="Gõ tên bài hát (vd: darkside, love for you...)" autocomplete="off">
         <button class="search-clear" type="button" onclick="clearSearch()">✕</button>
       </div>
-      <div class="muted" style="margin-bottom:8px">Phát trực tiếp ngay trên trang bio, tự dừng bài cũ.</div>
+      <div class="muted" style="margin-bottom:8px">Phát trực tiếp ngay trên bio, tự dừng bài cũ.</div>
       <div id="searchResults" class="track-results"></div>
     </section>
 
@@ -389,34 +458,6 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
 <footer>© 2026 Đậu Đức Cao • Personal Bio Website</footer>
 
 <script>
-/* Tự động thử các biến thể tên/đuôi nếu avatar bị lệch đuôi trên repo */
-(function bindAvatarFallback(){
-  const configs = [
-    {
-      id: "topAvatarImg",
-      candidates: ["top-avatar.jpg.jpg", "top-avatar.jpg", "top-avatar.png", "top-avatar.webp", "avatar.jpg.png", "avatar.jpg"]
-    },
-    {
-      id: "profileAvatarImg",
-      candidates: ["avatar.jpg.png", "avatar.jpg", "avatar.png", "avatar.webp", "top-avatar.jpg.jpg", "top-avatar.jpg"]
-    }
-  ];
-
-  configs.forEach(({ id, candidates }) => {
-    const img = document.getElementById(id);
-    if(!img) return;
-    let idx = 0;
-    img.onerror = function(){
-      idx += 1;
-      if(idx < candidates.length){
-        img.src = candidates[idx];
-      }else{
-        img.onerror = null;
-      }
-    };
-  });
-})();
-
 /* Nền sóng biển xanh + trắng uốn lượn phía dưới & chấm trắng bay lên */
 (function initOceanWaveAndDots(){
   const canvas = document.getElementById("bgWaveCanvas");
@@ -547,10 +588,12 @@ const songs = [
 ];
 
 let currentIdx = 0;
-let customSong = null; // { title, query, videoId } khi phát bài gõ tìm kiếm trực tiếp trên bio
+let customSong = null;
 let isPlaying = true;
 let ytPlayer = null;
 let ytReady = false;
+let isDraggingKnob = false;
+let currentDuration = 0;
 
 const musicTitle = document.getElementById("musicTitle");
 const musicState = document.getElementById("musicState");
@@ -558,6 +601,81 @@ const togglePlayBtn = document.getElementById("togglePlayBtn");
 const playlistBox = document.getElementById("playlistBox");
 const searchInput = document.getElementById("searchInput");
 const searchResults = document.getElementById("searchResults");
+const scrubberTrack = document.getElementById("scrubberTrack");
+const scrubberFill = document.getElementById("scrubberFill");
+const scrubberKnob = document.getElementById("scrubberKnob");
+const curTimeLabel = document.getElementById("curTimeLabel");
+const durTimeLabel = document.getElementById("durTimeLabel");
+
+function fmtShortTime(sec){
+  const s = Math.max(0, Math.floor(Number(sec) || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${String(r).padStart(2, "0")}`;
+}
+
+function updateScrubberVisual(curSec, durSec){
+  const safeDur = Math.max(0, Number(durSec) || 0);
+  const safeCur = safeDur > 0 ? Math.max(0, Math.min(safeDur, Number(curSec) || 0)) : 0;
+  const pct = safeDur > 0 ? (safeCur / safeDur) * 100 : 0;
+  scrubberFill.style.width = `${pct}%`;
+  scrubberKnob.style.left = `${pct}%`;
+  curTimeLabel.textContent = fmtShortTime(safeCur);
+  durTimeLabel.textContent = fmtShortTime(safeDur);
+  scrubberTrack.setAttribute("aria-valuemax", String(Math.floor(safeDur) || 100));
+  scrubberTrack.setAttribute("aria-valuenow", String(Math.floor(safeCur)));
+}
+
+function ratioFromClientX(clientX){
+  const rect = scrubberTrack.getBoundingClientRect();
+  if(!rect.width) return 0;
+  return Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+}
+
+function applySeekRatio(ratio, commitToPlayer){
+  const dur = Number(ytPlayer?.getDuration?.() || currentDuration || 0);
+  if(dur > 0) currentDuration = dur;
+  const targetSec = dur > 0 ? ratio * dur : 0;
+  updateScrubberVisual(targetSec, dur);
+  if(commitToPlayer && ytReady && ytPlayer && dur > 0){
+    try{ ytPlayer.seekTo(targetSec, true); }catch(_){}
+  }
+}
+
+scrubberTrack.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  isDraggingKnob = true;
+  scrubberTrack.classList.add("dragging");
+  scrubberTrack.setPointerCapture(e.pointerId);
+  applySeekRatio(ratioFromClientX(e.clientX), false);
+});
+
+scrubberTrack.addEventListener("pointermove", (e) => {
+  if(!isDraggingKnob) return;
+  applySeekRatio(ratioFromClientX(e.clientX), false);
+});
+
+function finishKnobDrag(e){
+  if(!isDraggingKnob) return;
+  isDraggingKnob = false;
+  scrubberTrack.classList.remove("dragging");
+  applySeekRatio(ratioFromClientX(e.clientX), true);
+}
+
+scrubberTrack.addEventListener("pointerup", finishKnobDrag);
+scrubberTrack.addEventListener("pointercancel", finishKnobDrag);
+
+setInterval(() => {
+  if(!ytReady || !ytPlayer || isDraggingKnob) return;
+  try{
+    const dur = Number(ytPlayer.getDuration() || 0);
+    const cur = Number(ytPlayer.getCurrentTime() || 0);
+    if(dur > 0){
+      currentDuration = dur;
+      updateScrubberVisual(cur, dur);
+    }
+  }catch(_){}
+}, 300);
 
 function getActiveTitle(){
   return customSong ? customSong.title : songs[currentIdx].title;
@@ -602,6 +720,8 @@ function loadVideoByIndex(idx, autoPlay){
   customSong = null;
   currentIdx = (idx + songs.length) % songs.length;
   isPlaying = Boolean(autoPlay);
+  currentDuration = 0;
+  updateScrubberVisual(0, 0);
   const song = songs[currentIdx];
 
   if(ytReady && ytPlayer){
@@ -628,10 +748,11 @@ function playCustomQueryInline(queryText){
   const q = (queryText || "").trim();
   if(!q) return;
 
-  // Dừng bài hiện tại trước khi chuyển sang bài tìm kiếm mới
   stopCurrentAudio();
   customSong = { title: q, query: q };
   isPlaying = true;
+  currentDuration = 0;
+  updateScrubberVisual(0, 0);
 
   if(ytReady && ytPlayer){
     ytPlayer.loadPlaylist({
@@ -694,7 +815,7 @@ function renderSearch(q){
   const isCustomActive = customSong && customSong.query.toLowerCase() === k && isPlaying;
   const extCard = document.createElement("div");
   extCard.className = "track-card" + (isCustomActive ? " active" : "");
-  extCard.innerHTML = `<div><div class="track-title">${raw}</div><div class="track-sub">Phát ngay trong khung nhạc của bio</div></div>`;
+  extCard.innerHTML = `<div><div class="track-title">${raw}</div><div class="track-sub">Phát ngay trên bio (không mở tab mới)</div></div>`;
   const extBtn = document.createElement("button");
   extBtn.type = "button";
   extBtn.className = "track-play-btn";
@@ -747,6 +868,7 @@ window.onYouTubeIframeAPIReady = function(){
       onStateChange: (ev) => {
         if(ev.data === YT.PlayerState.PLAYING){
           isPlaying = true;
+          currentDuration = Number(ev.target.getDuration() || currentDuration || 0);
           syncPlayerUI();
         }else if(ev.data === YT.PlayerState.PAUSED){
           isPlaying = false;
