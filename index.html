@@ -92,9 +92,9 @@ header h1{
 .stat .value{font-size:23px;font-weight:bold;color:#fff;margin-top:8px}
 .stat small{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  color:var(--muted);font-size:11px;margin-top:6px;
+  color:var(--muted);font-size:12px;margin-top:6px;
 }
-.stat-icon{width:15px;height:15px;flex-shrink:0}
+.stat-icon{width:16px;height:16px;flex-shrink:0}
 
 .action-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .action{
@@ -110,26 +110,31 @@ header h1{
 .game a{font-weight:bold}
 
 .music-controls{display:flex;gap:9px;justify-content:center;margin:12px 0}
-.music-controls button,.btn{
+.music-controls button{
   border:1px solid #3975ae;background:#1d4168;color:white;
   padding:10px 15px;border-radius:10px;cursor:pointer;font-size:14px;
 }
-.music-controls button:hover,.btn:hover{background:#28609a}
+.music-controls button:hover{background:#28609a}
 #musicTitle{text-align:center;color:var(--cyan);font-size:13px;min-height:34px}
+#musicStatus{text-align:center;color:var(--muted);font-size:12px;min-height:18px;margin-top:4px}
 #youtubePlayer{position:absolute;width:1px;height:1px;left:-9999px;top:-9999px}
 
 input{
   width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);
-  background:#081525;color:white;margin:6px 0 8px;outline:none;
+  background:#081525;color:white;margin:6px 0 10px;outline:none;
 }
 input:focus{border-color:var(--blue)}
-.suggest-list{display:grid;gap:6px;margin:4px 0 10px}
+.suggest-list{display:grid;gap:8px;margin:6px 0 8px}
 .suggest-btn{
-  width:100%;text-align:left;padding:8px 10px;border-radius:9px;
+  width:100%;text-align:left;padding:10px 12px;border-radius:10px;
   background:var(--panel2);border:1px solid var(--line);
-  color:var(--text);font-size:12px;cursor:pointer;
+  color:var(--text);font-size:13px;cursor:pointer;
 }
 .suggest-btn:hover{background:#1b304b;border-color:var(--blue)}
+.suggest-btn.active{background:#1d4168;border-color:var(--cyan);color:#fff}
+#spotifyNotice{
+  color:var(--cyan);font-size:12px;margin-top:8px;min-height:18px;line-height:1.4;
+}
 .spotify-frame{width:100%;height:152px;border:0;border-radius:12px;margin-top:10px}
 
 .club{
@@ -137,7 +142,10 @@ input:focus{border-color:var(--blue)}
   background:var(--panel2);border-radius:12px;margin:9px 0;
   border:1px solid var(--line);color:white;
 }
-.club img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#081525}
+.club img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:transparent}
+.club-no-bg{
+  mix-blend-mode:lighten;
+}
 .club span{font-size:13px;font-weight:bold}
 
 footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
@@ -160,7 +168,9 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 
 <header>
   <h1>Welcome to my bio</h1>
-  <img class="top-avatar" data-avatar src="avatar.jpg" alt="Avatar">
+  <img class="top-avatar"
+       src="https://lh3.googleusercontent.com/rd-gg/AJWXcNcNQr2heUW0uD0d_01zrnjagHL38wy0_qOZpjFeZf2xZCe_2VaB3KnDgycHhxYhasuYIBGoSzDSrkzyadSG7fhcgIz8OdfBrqGD6m1MEtr92XW-80V_QnZxy-n8MVBHlT5E_JQ6FY1pfN76JCHz3MXX0SImoOs628ZWkKe4OIFb2_gKTi8JkiGHV1Bvm2k2fxSyOO1_ZdXQnkIorVBATQJq8Hl_uRK814Z4Et9Sf7bJv-SIfcgdY62iRw2zRQGpKfvrwF8uMKwIoD3srmU0lRSQWb4U1a5SCO2jAiKbObbtuz6IheKCHl89IjHGwcO3XwCFZ8OyLpx7-3bjtVG8rGXSExgLvAn5YB3aaNioVdmZsSqY5wsgFZH6Uq2oBDidscxcqRXjE-Bmn4gxG23u5MH80N2JFcuS6Wn3yd0nEl3EIMW3BmF-1ri7x88v7pd9UpyEBz9dhBGYmuCcRdeCYIob2QOAvWfSlsG2_dVX5z7f8bNtyb6w96fQ6jqrj9_zV-xjRv6B_IAb-z5Fc4zPhMiE21__3bGpoJdY-F2MFeOZpTWyiei0pycnzgK7a_297kZV52zT6FxMCu-gY_Cdi3GwP-bOBS3Y5kwFM2j5F5HAm4En7XHqdphgTGpfTySltmJp68VVl0vxB82SyyFBqy5heY5sycs46n3uAbRrWQ8mIDTzjQDwCCzbmBBl9YuUDUxsO2ErQldzE-hLbC8bbIaLHCSGTQi5mwYyMIzBGeNwHgPP4giAF5ZHu3n7anY9XfnDhT6vqJwe4UMKmUFIjF7y6gd6_cXYuw_LJI0kro2VcnLkizoAZa-f3tmj48IbrHUm1_NgIpWBxTwC6W9x4CSRW-Xh5qdNyhwGI3bWgUS1rTh-q8R87HWbukDqOhs1TaBij88JVOhFkXjgzgCJg6PeuMUEos6VoU9XK8-sfCqlI2jGeERm4uW1OMczwrstIubzCuMbD48CpDaJ-aZYW7KXapdTCFcLIoMocIzjgmP-KiCJRppEHhq4226VYAh-2v8nBabVBBfd7wJKawyWgwEuw9e1nur7XWAaFaWQ7_aMrUxTPZycQTBP5XG1vuewDlzUx7zXrWxN-hM82W0TrsxV8tRhHUSLF4m7wyBJuGbfHOFQe1ihSJllcizsOUSuRXvwV7t4hX6jO4N2TQ93wSxnGC4cR6b6jiZU6cmkO-XBEoJchLVhpv8ZrNw3d5EcwbfjW2rlF0ryqDGoVM2X5PVEDQctLsyfPGBflqEGS9leZfzk_1kHsnI1lU5-oVFCqCwgm7rsFctEgul0BtpM3kgWJ6bina4xHcV5-X8qIc61-Y65hrfyKmCLqQLoJNqCqZe9tg1LvuONgh1jS-S0TJ9W2Bh9fU0a8NN3obW7oxLSRCA2OxmX8ayY6qujrOwzj9ZVRMy5eyKrv2l9AcVQmaClD3L0n4WgL-hlFx50D4aoT0wRnhR3Neh-YetE2Q=s512"
+       alt="Avatar">
   <div class="top-nick">blue-archive-maid</div>
 </header>
 
@@ -169,7 +179,9 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
   <!-- CỘT TRÁI: THÔNG TIN CÁ NHÂN -->
   <aside class="left-col">
     <section class="panel profile">
-      <img class="avatar" data-avatar src="avatar.jpg" alt="Ảnh đại diện">
+      <img class="avatar"
+           src="https://lh3.googleusercontent.com/rd-gg/AJWXcNcNQr2heUW0uD0d_01zrnjagHL38wy0_qOZpjFeZf2xZCe_2VaB3KnDgycHhxYhasuYIBGoSzDSrkzyadSG7fhcgIz8OdfBrqGD6m1MEtr92XW-80V_QnZxy-n8MVBHlT5E_JQ6FY1pfN76JCHz3MXX0SImoOs628ZWkKe4OIFb2_gKTi8JkiGHV1Bvm2k2fxSyOO1_ZdXQnkIorVBATQJq8Hl_uRK814Z4Et9Sf7bJv-SIfcgdY62iRw2zRQGpKfvrwF8uMKwIoD3srmU0lRSQWb4U1a5SCO2jAiKbObbtuz6IheKCHl89IjHGwcO3XwCFZ8OyLpx7-3bjtVG8rGXSExgLvAn5YB3aaNioVdmZsSqY5wsgFZH6Uq2oBDidscxcqRXjE-Bmn4gxG23u5MH80N2JFcuS6Wn3yd0nEl3EIMW3BmF-1ri7x88v7pd9UpyEBz9dhBGYmuCcRdeCYIob2QOAvWfSlsG2_dVX5z7f8bNtyb6w96fQ6jqrj9_zV-xjRv6B_IAb-z5Fc4zPhMiE21__3bGpoJdY-F2MFeOZpTWyiei0pycnzgK7a_297kZV52zT6FxMCu-gY_Cdi3GwP-bOBS3Y5kwFM2j5F5HAm4En7XHqdphgTGpfTySltmJp68VVl0vxB82SyyFBqy5heY5sycs46n3uAbRrWQ8mIDTzjQDwCCzbmBBl9YuUDUxsO2ErQldzE-hLbC8bbIaLHCSGTQi5mwYyMIzBGeNwHgPP4giAF5ZHu3n7anY9XfnDhT6vqJwe4UMKmUFIjF7y6gd6_cXYuw_LJI0kro2VcnLkizoAZa-f3tmj48IbrHUm1_NgIpWBxTwC6W9x4CSRW-Xh5qdNyhwGI3bWgUS1rTh-q8R87HWbukDqOhs1TaBij88JVOhFkXjgzgCJg6PeuMUEos6VoU9XK8-sfCqlI2jGeERm4uW1OMczwrstIubzCuMbD48CpDaJ-aZYW7KXapdTCFcLIoMocIzjgmP-KiCJRppEHhq4226VYAh-2v8nBabVBBfd7wJKawyWgwEuw9e1nur7XWAaFaWQ7_aMrUxTPZycQTBP5XG1vuewDlzUx7zXrWxN-hM82W0TrsxV8tRhHUSLF4m7wyBJuGbfHOFQe1ihSJllcizsOUSuRXvwV7t4hX6jO4N2TQ93wSxnGC4cR6b6jiZU6cmkO-XBEoJchLVhpv8ZrNw3d5EcwbfjW2rlF0ryqDGoVM2X5PVEDQctLsyfPGBflqEGS9leZfzk_1kHsnI1lU5-oVFCqCwgm7rsFctEgul0BtpM3kgWJ6bina4xHcV5-X8qIc61-Y65hrfyKmCLqQLoJNqCqZe9tg1LvuONgh1jS-S0TJ9W2Bh9fU0a8NN3obW7oxLSRCA2OxmX8ayY6qujrOwzj9ZVRMy5eyKrv2l9AcVQmaClD3L0n4WgL-hlFx50D4aoT0wRnhR3Neh-YetE2Q=s512"
+           alt="Ảnh đại diện">
       <div class="name">Đậu Đức Cao</div>
       <div class="muted">Chess.com: blue-archive-maid</div>
 
@@ -227,7 +239,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
               <circle cx="12" cy="12" r="4.5"/>
               <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12" stroke="#f7c52b" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
-            Cờ hằng ngày
+            Daily
           </small>
         </div>
 
@@ -240,7 +252,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
               <circle cx="12" cy="13" r="8"/>
               <path d="M12 13l3-3"/>
             </svg>
-            Cờ nhanh
+            Rapid
           </small>
         </div>
 
@@ -251,7 +263,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
             <svg class="stat-icon" viewBox="0 0 24 24" fill="#ffd426" aria-hidden="true">
               <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
             </svg>
-            Cờ chớp
+            Blitz
           </small>
         </div>
 
@@ -259,11 +271,12 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
           <div class="label">BULLET</div>
           <div class="value" id="bulletElo">—</div>
           <small>
-            <svg class="stat-icon" viewBox="0 0 24 24" fill="#f5b82e" aria-hidden="true">
-              <path d="M6 17c4 0 11-3.5 13-9-5.5 2-9 9-13 9z"/>
-              <path d="M4 19l3-2M3 16l2-1M7 20l1-2" stroke="#f5b82e" stroke-width="2" stroke-linecap="round"/>
+            <!-- Icon Bullet chuẩn Chess.com: đầu đạn hướng chéo lên phải + 3 vệt gió phía sau -->
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M21 3C16.2 3.2 12.2 5.4 9.5 8.8L12.1 11.4L10.3 13.2L12.7 15.6C16.1 12.9 18.3 8.9 21 3Z" fill="#f5b82e"/>
+              <path d="M8.5 11.5L4.5 15.5M10.2 14.2L5.5 18.9M12.8 16.5L8.8 20.5" stroke="#f5b82e" stroke-width="2" stroke-linecap="round"/>
             </svg>
-            Siêu chớp
+            Bullet
           </small>
         </div>
       </div>
@@ -320,7 +333,8 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
     <section class="panel">
       <h2>♫ MY MUSIC</h2>
       <div id="youtubePlayer"></div>
-      <div id="musicTitle">Sẵn sàng phát nhạc</div>
+      <div id="musicTitle">♪ Yêu 5</div>
+      <div id="musicStatus">Nhấn nút để phát hoặc chuyển bài</div>
       <div class="music-controls">
         <button type="button" onclick="toggleMusic()" id="playButton">▶ / ⏸</button>
         <button type="button" onclick="nextSong()">⏭ Bài tiếp</button>
@@ -329,10 +343,9 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 
     <section class="panel">
       <h2>🎧 SPOTIFY PLAYER</h2>
-      <input id="spotifySearch" type="text" placeholder="Gõ tên bài hát để gợi ý..." autocomplete="off">
+      <input id="spotifySearch" type="text" placeholder="Tìm bài hát đề xuất..." autocomplete="off">
       <div id="spotifySuggestions" class="suggest-list"></div>
-      <input id="spotifyUrl" type="url" placeholder="Hoặc dán link bài hát / playlist Spotify">
-      <button class="btn" type="button" onclick="loadSpotifyFromInput()">Phát trên Bio</button>
+      <div id="spotifyNotice">Chọn một bài ở trên để phát trên Spotify.</div>
       <div id="spotifyPlayer"></div>
     </section>
 
@@ -348,12 +361,16 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
       <h2>♟ MY CLUBS</h2>
       <a class="club" target="_blank" rel="noopener noreferrer"
          href="https://www.chess.com/club/thi-vua-lay-tot-tungjohn-playing-chess">
-        <img id="club1Img" src="chessboard-club.png" alt="Thí Vua Lấy Tốt">
+        <img class="club-no-bg"
+             src="https://lh3.googleusercontent.com/rd-gg/AJWXcNc36eU8LDgaOtSGDvlaPbsnc9zhs3jjD1TCqIzUcPvHWP2zq-LaMT250z0ENwf4yx_YoM1yM_0Qwp_VWkVjRvx1m2ZNpOYY7Amh6Efy7yAO3Wk-bmjtVYZssGMgFekuP-tMaxNFdpblUdxQc8eXp7dapWtAOHv4sBiTVNMs1vNmbhjuP8U1tWPOpVI-wgA7Wn_58DG2WS0VpKHsa9_KXNIimsN1-CitNhlSkhAazCMPeVv3kdBiGIG_ycsjhuHuK0HzXdEjibqVK8tWXdLlVTpZR8DYdhfiifG682ZLCadN9nYDmvfA1WPsFuo2YincWKT_sIqyU2wn2MPVI5i057GpVHvyy-r5MBRp_36cGHYL5CVp0KhQf17I2fc_xjNAO8xXRcTvNJuUkmROGqQSyO8LwJ4O83WI1OjuKH6S152XKWc-FJcdOH0TbAJIucSpkLR6j4eA-MeMjs62pqbKxZLPi7nQZafxT-w2tgxFIkYoCL62hFBkT1by-D8stMylyqfNW5VMGzhqSMaCln0WQtd39RnAd9Xn1uOTooH8T-ODLxBVDBF50uP1fjS9NoDl81SDxpIasmDlCQT18vHb2x32jz8-FH8JqaYBjOA1T4sw3DbAenAZWeFw7S3b0qFdeT6qrUeZ7WLxsg7hW3OHv4bLNRqr7u6qeYqjkwNHxAscGd7IeXN7tp_wB6V08y13pATLDBUx_C5d1lRk3ctQEJpnVsswJEiG0pGeebQPtLAeudDYyzitBfjRvAdqUVf1NVedsr3-shDslNtZPub9pcNtd_F0-0sAadBQMpRACxlhBFvEKV5-iYH6PZ6A7a6xpmLroIYDrltESQesV-8SgmRCvj5otJLTl8qB_L4G03p-Ap51U3J8Jo7Tx9VbSzXe8l2fSZO7ulmX9mSgm3Vocr1c-XCWiC70b7Qqw4WaHQvd3s1IIyfR_nAmmsEFA4eGvra5GpMlw35n-1udtpPbHNclaw1niEArfj-GrJvMIcCQUl5LOyerelALgE_60-1pjAK_ChPstlQmOV21S_E4lSGSrhbeHJl-X-C_jg7uN1Vq9aFu4Fbt8yzHsRov1DUTyrRIu2TDnY9CFVHInFfyTPK9AW8lGJUCMxPy-6op4ZKjrck_ZFvBjPnvltsrq8xqWbcPlhP2gGGvkg3uXuX6kQ1yQhPHGn7mXTHn_wT6NgHcMMKA0qqcct6coGEGNF36Kt2KxTp6c-qrJMqeCYrl4OjsRnKwrnK6UxtTCa1RwxDJGd5NKf8ARb27YRrJKjfb3p3Zye8LxYIwhZ88-OePHZXeDsKAM3HpNRtRS8H9xiPd_joYu-qiqgymNMP8DoK-f3MiFg0vfzL_LWqCBlF0cK7-1Wjx-9KQwUssmdYz79nOUaZhhOtf6-T-ARtLF6kdMCl4yLHyIzPNiLx3jzGUWeZXcIORJUyOS9LiWYATNHKG5EidQvnYJu2RwfSB=s512"
+             alt="Thí Vua Lấy Tốt">
         <span>Thí Vua Lấy Tốt</span>
       </a>
       <a class="club" target="_blank" rel="noopener noreferrer"
          href="https://www.chess.com/club/never-give-up-club-1">
-        <img id="club2Img" src="never-give-up.jpg" alt="Never Give Up Club">
+        <img class="club-no-bg"
+             src="https://lh3.googleusercontent.com/rd-gg/AJWXcNcOOKjzCD639CgK9ZFggdOobCYmAqfaCEWKGR8xNesgSgkAg6NDvcQDGRYwNzZJWC-kmosiBc50CRYYaJewzfzuWIgmU7pUfya5y99m7X8KoZOk240yjZ14LBV18JvIIAGiokFTUsMUZ2ODltBeZ8gq54aD6VbyJvWB51iE850SbljZQ9pWDhOSALO8wQFx2XRiJeUWLXOgad2Sm8ruWpJuFGsllL7JIUiFB8zvwDl7eZgnL9hvkJSk9-B-eDtqJj1_ZoMDMf8PQwN7XC7GU1QhaLtU_PQ8RvKNrJ0c7WORPatDie03f8zcb1SccP1dSXq862x2T1wJ0XgvVyCFqdKx4Lg_PPMj2upYIIwa8MG0g_-6vG0Bw0gKoDryydR44w-Vj0eabxvg52271TIHxtERmwlfS6-B6z5ms8LmzMny2T-qZern2NVHzdzedTKuYiK_29DDNjXJM5iP_kf72K_LHakdKJEXgT043CuX0D4ebmx2qNN80HYqmZySL9ClqWrlTKtQYMXRgdyFNEnYUQkBf0W9N2iVNuglK_nQ6dkA7DkmykOoMgWHbW4PlLPaKb21WDREFfNww8OhcUftYGGJg2rhtwOBtfyFct5TqVVJm4geTqQWb9a2b6ZCWpvNRxgIbaQxPJPsxy3uwyd6H6Ps-YByCVYc2vWufRAUeg7RG1d1ZkKsUCyOcVk7vbMjafjzGYmKaEO-bMj5hcOMM0SNXp6Ya6TVzaZtvC0ea_dsuQarTVKzdPi6MeMIL-CWFKpSCKXmykvu6y6qHYgOgAEEgQn1ZSGxL2t02ODHhNn7jd1fRZOt83w_wcHN3AHhXO14NKP6M23IH9s-4N1oD4hOd7Rp-Z83lZDawpVejPei-GA3QW2GmPCAlW30L-QmjFmpdJ1Lg-Sm1pi2FZ5QbdUlwydIbY0F4wekNr-CNniCtG81R7QaD5xgBIH4mkG_RMZHJ-uymuVa-DjUWaLWVWCxbfwnoaxA_r3JngJa5hnJe6OdrapzvTTYXUNfv5O5HjcCaHRqdoauRNgFdMYzqf441_prGUft_oM8exnR9LaS2ldJrfCyxtDJasedVR0K2tlGk9NSbXpuNGA9ExhAN-m8R_hd2xhlZH1r7N6XtPjFY-cZBJQAMFR0l-duPMRIozBFZJ0fEql-KdtGOOOnQN7_j3R9gKP-eWaLR83MwlQMTjxoGAehySP9zf5YrgbqlutG_A3KKCDK-9a68-90q8Ls47F_46hHa0-nmYcojHBrZBBDlIAlR1q6LcwLGA1bKKOTyKSyWnifDHo-qkBpojsDTnjDfbRiLla16LA6qINBarg37dGJYy7Ukmo7-khjmFdtQacc1OJ0Exxp-KfjNxGYSUdT22IdDU8QLzQflsMieNy328yd3O2FSxAWyjDN1lDVIkZX4vaaj3UIbBcro4yvwCOSVARtaqnR_jRmjHj8eLD0rTAYuDeYsft4A=s512"
+             alt="Never Give Up Club">
         <span>Never Give Up Club</span>
       </a>
     </section>
@@ -367,53 +384,6 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-/* ---------------- AVATAR & CLUB IMAGE FALLBACK ---------------- */
-(function setupImageFallbacks(){
-  const svgFallbackAvatar = "data:image/svg+xml;utf8," + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
-    '<rect width="160" height="160" rx="80" fill="#142640"/>' +
-    '<circle cx="80" cy="60" r="28" fill="#55aaff"/>' +
-    '<path d="M30 142c6-26 26-40 50-40s44 14 50 40" fill="#68d7ef"/>' +
-    '</svg>'
-  );
-
-  const candidates = ["avatar.jpg", "avatar.png", "avatar.webp", "Avatar.jpg", "Avatar.png"];
-  document.querySelectorAll("img[data-avatar]").forEach(img => {
-    let idx = 0;
-    img.onerror = function(){
-      idx++;
-      if(idx < candidates.length){
-        img.src = candidates[idx];
-      }else{
-        img.onerror = null;
-        img.src = svgFallbackAvatar;
-      }
-    };
-  });
-
-  const c1 = document.getElementById("club1Img");
-  if(c1){
-    const list1 = ["chessboard-club.png", "chessboard-club.jpg", "https://www.chess.com/bundles/web/images/noavatar_l.84a92436.gif"];
-    let i1 = 0;
-    c1.onerror = function(){
-      i1++;
-      if(i1 < list1.length) c1.src = list1[i1];
-      else c1.onerror = null;
-    };
-  }
-
-  const c2 = document.getElementById("club2Img");
-  if(c2){
-    const list2 = ["never-give-up.jpg", "never-give-up.png", "https://www.chess.com/bundles/web/images/noavatar_l.84a92436.gif"];
-    let i2 = 0;
-    c2.onerror = function(){
-      i2++;
-      if(i2 < list2.length) c2.src = list2[i2];
-      else c2.onerror = null;
-    };
-  }
-})();
-
 /* ---------------- YOUTUBE MUSIC PLAYER ---------------- */
 const songs = [
   {id:"gfMTzuzJqyg", title:"Yêu 5"},
@@ -427,10 +397,9 @@ let ytPlayer;
 let ytReady = false;
 let isPlayingBioMusic = false;
 
-function updateMusicLabel(prefix = ""){
-  const titleEl = document.getElementById("musicTitle");
-  const statusText = isPlayingBioMusic ? " (Đang phát)" : " (Tạm dừng)";
-  titleEl.textContent = (prefix ? prefix + " " : "♪ ") + songs[songIndex].title + statusText;
+function setMusicUI(titlePrefix, statusText){
+  document.getElementById("musicTitle").textContent = titlePrefix + " " + songs[songIndex].title;
+  document.getElementById("musicStatus").textContent = statusText;
 }
 
 function onYouTubeIframeAPIReady(){
@@ -447,28 +416,27 @@ function onYouTubeIframeAPIReady(){
       events:{
         onReady:()=>{
           ytReady = true;
-          updateMusicLabel("♪");
+          setMusicUI("♪", "Sẵn sàng phát nhạc");
         },
         onStateChange:(e)=>{
           if(e.data === YT.PlayerState.PLAYING){
             isPlayingBioMusic = true;
-            updateMusicLabel("▶");
+            setMusicUI("▶", "Đang phát nhạc");
           }else if(e.data === YT.PlayerState.PAUSED){
             isPlayingBioMusic = false;
-            updateMusicLabel("⏸");
+            setMusicUI("⏸", "Đã tạm dừng");
           }else if(e.data === YT.PlayerState.ENDED){
             nextSong();
           }
         },
         onError:()=>{
           isPlayingBioMusic = false;
-          document.getElementById("musicTitle").textContent =
-            "♪ " + songs[songIndex].title + " — Không nhúng được trên trình duyệt, bấm Bài tiếp";
+          setMusicUI("♪", "Bài này bị chặn phát trên trình duyệt, bấm Bài tiếp");
         }
       }
     });
   }catch(_){
-    updateMusicLabel("♪");
+    setMusicUI("♪", "Không khởi tạo được trình phát YouTube");
   }
 }
 
@@ -477,7 +445,7 @@ function stopYoutube(){
   if(ytReady && ytPlayer && ytPlayer.pauseVideo){
     try{ ytPlayer.pauseVideo(); }catch(_){}
   }
-  updateMusicLabel("⏸");
+  setMusicUI("⏸", "Đã tạm dừng để phát Spotify");
 }
 
 function toggleMusic(){
@@ -488,10 +456,10 @@ function toggleMusic(){
     if(state === YT.PlayerState.PLAYING){
       ytPlayer.pauseVideo();
       isPlayingBioMusic = false;
-      updateMusicLabel("⏸");
+      setMusicUI("⏸", "Đã tạm dừng");
     }else{
       isPlayingBioMusic = true;
-      updateMusicLabel("▶");
+      setMusicUI("▶", "Đang tải / phát...");
       try{
         if(ytPlayer.getVideoData && ytPlayer.getVideoData().video_id === id){
           ytPlayer.playVideo();
@@ -504,7 +472,10 @@ function toggleMusic(){
     }
   }else{
     isPlayingBioMusic = !isPlayingBioMusic;
-    updateMusicLabel(isPlayingBioMusic ? "▶" : "⏸");
+    setMusicUI(
+      isPlayingBioMusic ? "▶" : "⏸",
+      isPlayingBioMusic ? "Đang thử phát (nếu không có tiếng là do trình duyệt/video chặn phát)" : "Đã tạm dừng"
+    );
   }
 }
 
@@ -512,47 +483,51 @@ function nextSong(){
   stopSpotify();
   songIndex = (songIndex + 1) % songs.length;
   isPlayingBioMusic = true;
-  updateMusicLabel("▶");
+  setMusicUI("▶", "Đang chuyển sang bài tiếp...");
   if(ytReady && ytPlayer && ytPlayer.loadVideoById){
     try{
       ytPlayer.loadVideoById(songs[songIndex].id);
     }catch(_){}
+  }else{
+    setMusicUI("♪", "Chưa tải xong trình phát YouTube");
   }
 }
 
-/* ---------------- SPOTIFY SUGGEST & EMBED (ID THẬT) ---------------- */
+/* ---------------- SPOTIFY SUGGEST & EMBED ---------------- */
 const spotifySuggestionsData = [
   {title:"Shape of You - Ed Sheeran", path:"track/7qiZfU4dY1lWllzX7mPBI3"},
   {title:"Blinding Lights - The Weeknd", path:"track/0VjIjW4GlUZ98FQhVX6muLj"},
-  {title:"Faded - Alan Walker", path:"track/698ItKud5w9Z6y3z5a7b9c"},
-  {title:"Counting Stars - OneRepublic", path:"track/2gi6euAbd70f8w6p8q0r2s"},
-  {title:"See You Again - Wiz Khalifa, Charlie Puth", path:"track/2JzZzCx78v2v4x6z8a0b2c"}
+  {title:"Faded - Alan Walker", path:"track/698ItKud5w9Z6y3z5a7b9c"}
 ];
 
 const spotifySearch = document.getElementById("spotifySearch");
 const spotifySuggestList = document.getElementById("spotifySuggestions");
 const spotifyPlayerDiv = document.getElementById("spotifyPlayer");
+const spotifyNotice = document.getElementById("spotifyNotice");
+let selectedSpotifyTitle = "";
 
 function renderSpotifySuggestions(q){
   const term = (q || "").trim().toLowerCase();
   const list = term
     ? spotifySuggestionsData.filter(x => x.title.toLowerCase().includes(term))
-    : spotifySuggestionsData.slice(0, 3);
+    : spotifySuggestionsData;
 
   spotifySuggestList.innerHTML = "";
   if(!list.length){
-    spotifySuggestList.innerHTML = '<div class="muted">Không có trong danh sách sẵn — dán link track/album/playlist Spotify vào ô dưới.</div>';
+    spotifySuggestList.innerHTML = '<div class="muted">Không tìm thấy bài phù hợp trong danh sách gợi ý.</div>';
     return;
   }
 
   list.forEach(item => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "suggest-btn";
+    b.className = "suggest-btn" + (selectedSpotifyTitle === item.title ? " active" : "");
     b.textContent = "♪ " + item.title;
     b.onclick = () => {
+      selectedSpotifyTitle = item.title;
       spotifySearch.value = item.title;
-      playSpotify(item.path);
+      renderSpotifySuggestions(spotifySearch.value);
+      playSpotify(item);
     };
     spotifySuggestList.appendChild(b);
   });
@@ -566,27 +541,27 @@ function stopSpotify(){
   spotifyPlayerDiv.innerHTML = "";
 }
 
-function playSpotify(path){
+function playSpotify(item){
   stopYoutube();
+  spotifyNotice.textContent = "Đang tải Spotify cho: " + item.title + "...";
   spotifyPlayerDiv.innerHTML = "";
+
   const iframe = document.createElement("iframe");
   iframe.className = "spotify-frame";
-  iframe.src = "https://open.spotify.com/embed/" + path + "?utm_source=generator";
+  iframe.src = "https://open.spotify.com/embed/" + item.path + "?utm_source=generator";
   iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
   iframe.loading = "eager";
   iframe.addEventListener("mouseenter", stopYoutube);
   iframe.addEventListener("click", stopYoutube);
-  spotifyPlayerDiv.appendChild(iframe);
-}
+  iframe.addEventListener("load", () => {
+    spotifyNotice.textContent =
+      "Đã mở khung Spotify: " + item.title + " (nếu khung báo không tìm thấy, hãy cập nhật đúng ID track từ open.spotify.com).";
+  });
+  iframe.addEventListener("error", () => {
+    spotifyNotice.textContent = "Không tải được khung Spotify cho: " + item.title;
+  });
 
-function loadSpotifyFromInput(){
-  const raw = document.getElementById("spotifyUrl").value.trim();
-  const m = raw.match(/open\.spotify\.com\/(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/);
-  if(!m){
-    alert("Hãy chọn bài gợi ý ở trên hoặc dán link track / album / playlist hợp lệ từ Spotify.");
-    return;
-  }
-  playSpotify(m[1] + "/" + m[2]);
+  spotifyPlayerDiv.appendChild(iframe);
 }
 
 /* ---------------- CHESS.COM PUBLIC STATS ---------------- */
