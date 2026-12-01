@@ -13,7 +13,10 @@
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:radial-gradient(circle at top,#142b49 0,#07111f 52%);
+  background:
+    radial-gradient(circle at 18% 12%, #2b3a78 0%, transparent 45%),
+    radial-gradient(circle at 82% 20%, #0e4c78 0%, transparent 48%),
+    radial-gradient(circle at 50% 85%, #1d2454 0%, #060d18 75%);
   color:var(--text);
   font-family:Arial,sans-serif;
   min-height:100vh;
@@ -80,9 +83,23 @@ header h1{
 .name{font-size:20px;font-weight:bold;margin:13px 0 5px}
 .info{text-align:left;margin-top:18px;line-height:1.9;font-size:14px}
 .info b{color:var(--cyan)}
+
+.upload-mini-btn{
+  display:inline-block;
+  margin-top:10px;
+  padding:6px 11px;
+  border-radius:8px;
+  background:#112640;
+  border:1px dashed #38bdf8;
+  color:var(--cyan);
+  font-size:12px;
+  cursor:pointer;
+}
+.upload-mini-btn:hover{background:#19375c;color:#fff}
+
 .badge-link{
   display:inline-block;padding:10px 13px;border-radius:10px;
-  background:#1d4168;border:1px solid #3975ae;margin-top:7px;
+  background:#1d4168;border:1px solid #3975ae;margin-top:9px;
   color:#fff;font-size:13px;
 }
 .badge-link:hover{background:#28609a;color:#fff}
@@ -231,15 +248,32 @@ header h1{
 .small-btn:hover{background:#28609a;color:#fff}
 
 /* Khung nhạc & thanh bên phải */
-.music-controls{display:flex;gap:9px;justify-content:center;margin:12px 0 6px}
-.music-controls button{
+.music-controls{display:flex;gap:9px;justify-content:center;margin:12px 0 6px;flex-wrap:wrap}
+.music-controls button,
+.music-controls label{
   border:1px solid #38bdf8;background:#163659;color:white;
-  padding:10px 15px;border-radius:10px;cursor:pointer;font-size:14px;
+  padding:9px 13px;border-radius:10px;cursor:pointer;font-size:13px;
   transition:background .2s, transform .15s;
 }
-.music-controls button:hover{background:#215082;transform:translateY(-1px)}
+.music-controls button:hover,
+.music-controls label:hover{background:#215082;transform:translateY(-1px)}
 #musicTitle{text-align:center;color:var(--cyan);font-size:14px;font-weight:bold;min-height:24px}
 #musicStatus{text-align:center;color:var(--muted);font-size:12px;min-height:18px;margin-top:4px}
+
+.progress-wrap{
+  margin-top:10px;
+  background:#0a1524;
+  border:1px solid #223b59;
+  border-radius:999px;
+  height:7px;
+  overflow:hidden;
+}
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#38bdf8,#1ed760);
+  transition:width .25s linear;
+}
 
 .search-box{
   position:relative;
@@ -390,6 +424,9 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
       <img class="avatar" data-img-kind="avatar" src="avatar.jpg" alt="Ảnh đại diện">
       <div class="name">Đậu Đức Cao</div>
       <div class="muted">Chess.com: Blue-Archive-Maid</div>
+
+      <label class="upload-mini-btn" for="avatarPicker">🖼 Đổi ảnh avatar</label>
+      <input id="avatarPicker" type="file" accept="image/*" style="display:none">
 
       <div class="info">
         <div><b>Name:</b> Đậu Đức Cao</div>
@@ -565,9 +602,14 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
       <h2>♫ MY MUSIC</h2>
       <div id="musicTitle">Yêu 5</div>
       <div id="musicStatus">Nhấn nút để phát nhạc</div>
+      <div class="progress-wrap" aria-hidden="true">
+        <div id="musicProgressBar" class="progress-bar"></div>
+      </div>
       <div class="music-controls">
         <button type="button" onclick="toggleMusic()" id="playButton">▶ / ⏸</button>
         <button type="button" onclick="nextSong()">⏭ Bài tiếp</button>
+        <label for="localAudioInput">📁 File nhạc</label>
+        <input id="localAudioInput" type="file" accept="audio/*" style="display:none">
       </div>
     </section>
 
@@ -675,76 +717,42 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
   requestAnimationFrame(tick);
 })();
 
-/* ---------------- ẢNH ANIME & FALLBACK LUÔN HIỂN THỊ ---------------- */
-(function initImages(){
-  function makeAnimeMaidAvatar(){
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#38bdf8"/>
-          <stop offset="55%" stop-color="#1d4ed8"/>
-          <stop offset="100%" stop-color="#091526"/>
-        </linearGradient>
-        <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#e0f2fe"/>
-          <stop offset="100%" stop-color="#7dd3fc"/>
-        </linearGradient>
-      </defs>
-      <rect width="220" height="220" rx="110" fill="url(#sky)"/>
-      <circle cx="110" cy="110" r="96" fill="none" stroke="#bae6fd" stroke-width="2.5" opacity="0.65"/>
-      <!-- Tóc dài hai bên kiểu anime -->
-      <path d="M52 86c-8 38-4 76 12 104h92c16-28 20-66 12-104-6-36-32-56-58-56s-52 20-58 56z" fill="url(#hair)"/>
-      <!-- Vai áo Maid -->
-      <path d="M44 214c8-36 33-52 66-52s58 16 66 52z" fill="#0f172a"/>
-      <path d="M74 166l36 28 36-28-12 48H86z" fill="#f8fafc"/>
-      <!-- Khuôn mặt -->
-      <path d="M68 92c0-26 18-42 42-42s42 16 42 42c0 28-18 46-42 46s-42-18-42-46z" fill="#ffe4d6"/>
-      <!-- Mái tóc -->
-      <path d="M65 88c6-32 24-44 45-44 22 0 40 12 45 44-10-14-20-20-26-22-4 11-9 18-14 21-3-10-8-16-14-18-5 9-12 16-20 20-3-9-8-14-14-16-5 6-10 9-14 10z" fill="url(#hair)"/>
-      <!-- Mắt xanh biển anime -->
-      <ellipse cx="90" cy="103" rx="7.5" ry="9" fill="#0f172a"/>
-      <ellipse cx="130" cy="103" rx="7.5" ry="9" fill="#0f172a"/>
-      <circle cx="88" cy="100" r="3" fill="#ffffff"/>
-      <circle cx="128" cy="100" r="3" fill="#ffffff"/>
-      <circle cx="91" cy="106" r="2.2" fill="#38bdf8"/>
-      <circle cx="131" cy="106" r="2.2" fill="#38bdf8"/>
-      <!-- Má hồng & miệng cười -->
-      <ellipse cx="78" cy="115" rx="7" ry="4" fill="#fb7185" opacity="0.45"/>
-      <ellipse cx="142" cy="115" rx="7" ry="4" fill="#fb7185" opacity="0.45"/>
-      <path d="M104 120q6 6 12 0" fill="none" stroke="#be123c" stroke-width="2.2" stroke-linecap="round"/>
-      <!-- Băng đô / nơ -->
-      <rect x="82" y="54" width="56" height="8" rx="4" fill="#38bdf8"/>
-      <circle cx="110" cy="58" r="6" fill="#f8fafc"/>
-    </svg>`;
-    return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-  }
+/* ---------------- AVATAR (LƯU LOCALSTORAGE + FILE AVATAR.JPG + DỰ PHÒNG) ---------------- */
+const SAVED_AVATAR_KEY = "bio_custom_avatar_v1";
 
-  function makeSvgData(bg1, bg2, label, accent){
+function applyAvatarSrc(src){
+  document.querySelectorAll('img[data-img-kind="avatar"]').forEach(img => {
+    img.src = src;
+  });
+}
+
+(function initImages(){
+  function makeBadgeSvg(bg1, bg2, symbol, borderColor){
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
       <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/>
       </linearGradient></defs>
       <rect width="160" height="160" rx="80" fill="url(#g)"/>
-      <circle cx="80" cy="58" r="26" fill="${accent}" opacity="0.92"/>
-      <path d="M32 140c8-25 26-38 48-38s40 13 48 38" fill="${accent}" opacity="0.78"/>
-      <text x="80" y="150" text-anchor="middle" fill="#eaf3ff" font-family="Arial" font-size="13" font-weight="bold">${label}</text>
+      <circle cx="80" cy="80" r="74" fill="none" stroke="${borderColor}" stroke-width="3" opacity="0.55"/>
+      <text x="80" y="96" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="44" font-weight="bold">${symbol}</text>
     </svg>`;
     return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   }
 
-  const animeAvatarUrl = makeAnimeMaidAvatar();
+  const savedAvatar = localStorage.getItem(SAVED_AVATAR_KEY);
+  const avatarFallback = makeBadgeSvg("#0ea5e9", "#091526", "♟", "#7dd3fc");
+
   const fallbacks = {
-    avatar: [
-      "avatar.jpg", "avatar.png", "avatar.webp",
-      animeAvatarUrl
-    ],
+    avatar: savedAvatar
+      ? [savedAvatar, "avatar.jpg", "avatar.png", avatarFallback]
+      : ["avatar.jpg", "avatar.png", "avatar.webp", avatarFallback],
     club1: [
-      "chessboard-club.png", "chessboard-club.jpg",
-      makeSvgData("#1a3454", "#0c1a2e", "Chess", "#f7c52b")
+      "chessboard-club.png", "chessboard-club.jpg", "chessboard-club.webp",
+      makeBadgeSvg("#1d4ed8", "#0c1a2e", "♔", "#f7c52b")
     ],
     club2: [
-      "never-give-up.png", "never-give-up.jpg",
-      makeSvgData("#1e293b", "#090f1a", "NGU", "#1ed760")
+      "never-give-up.png", "never-give-up.jpg", "never-give-up.webp",
+      makeBadgeSvg("#0f766e", "#091526", "⚡", "#1ed760")
     ]
   };
 
@@ -753,14 +761,8 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
     const list = fallbacks[kind] || [];
     let i = 0;
 
-    if(kind === "avatar"){
-      img.src = animeAvatarUrl;
-      const probe = new Image();
-      probe.onload = function(){
-        if(probe.naturalWidth > 0) img.src = "avatar.jpg";
-      };
-      probe.src = "avatar.jpg";
-      return;
+    if(kind === "avatar" && list.length){
+      img.src = list[0];
     }
 
     function tryNext(){
@@ -777,23 +779,61 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
       tryNext();
     }
   });
+
+  const picker = document.getElementById("avatarPicker");
+  if(picker){
+    picker.addEventListener("change", () => {
+      const file = picker.files && picker.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if(typeof reader.result === "string"){
+          try{ localStorage.setItem(SAVED_AVATAR_KEY, reader.result); }catch(_){}
+          applyAvatarSrc(reader.result);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  }
 })();
 
-/* ---------------- ÂM THANH NHẠC Y HỆT VIDEO 20261201-1016-17 ---------------- */
+/* ---------------- TRÌNH PHÁT NHẠC (FILE NHẠC THẬT + HỢP ÂM NỀN ỔN ĐỊNH) ---------------- */
+const fileAudio = new Audio();
+fileAudio.preload = "auto";
+let hasCustomFileAudio = false;
+let customFileName = "";
+
 let audioCtx = null;
-let melodyTimer = null;
+let stepTimer = null;
+let progressTimer = null;
 let activeSource = null;
 let isPlaying = false;
-let noteStep = 0;
+let stepIndex = 0;
+let progressPct = 0;
 
-const videoMelodies = [
-  {notes:[261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 392.00], tempo:440},
-  {notes:[329.63, 392.00, 493.88, 587.33, 493.88, 392.00, 349.23, 440.00], tempo:400},
-  {notes:[293.66, 369.99, 440.00, 587.33, 440.00, 369.99, 329.63, 440.00], tempo:350},
-  {notes:[220.00, 261.63, 329.63, 392.00, 329.63, 261.63, 246.94, 329.63], tempo:530}
+/* Tiến trình hợp âm + giai điệu nền (bass + chord + melody) để nghe đầy đặn hơn nốt đơn */
+const tracksPattern = [
+  {
+    bass:  [130.81, 130.81, 164.81, 164.81, 174.61, 174.61, 196.00, 196.00],
+    lead:  [523.25, 659.25, 783.99, 659.25, 698.46, 587.33, 523.25, 587.33],
+    tempo: 380,
+    pitch: 1.0
+  },
+  {
+    bass:  [146.83, 146.83, 196.00, 196.00, 220.00, 220.00, 164.81, 164.81],
+    lead:  [587.33, 739.99, 880.00, 739.99, 659.25, 587.33, 493.88, 587.33],
+    tempo: 350,
+    pitch: 1.05
+  },
+  {
+    bass:  [110.00, 110.00, 130.81, 130.81, 146.83, 146.83, 164.81, 164.81],
+    lead:  [440.00, 523.25, 659.25, 523.25, 493.88, 440.00, 392.00, 440.00],
+    tempo: 450,
+    pitch: 0.94
+  }
 ];
 
-function playSynthTone(freq, durationSec = 0.42){
+function triggerChordStep(patternIdx, pitchMult = 1.0){
   try{
     if(!audioCtx){
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -802,62 +842,106 @@ function playSynthTone(freq, durationSec = 0.42){
     }
     if(audioCtx.state === "suspended") audioCtx.resume();
 
+    const pat = tracksPattern[patternIdx % tracksPattern.length];
     const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+    const dur = Math.min(0.45, (pat.tempo / 1000) * 0.95);
 
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(freq, now);
+    const bassFreq = pat.bass[stepIndex % pat.bass.length] * pitchMult;
+    const leadFreq = pat.lead[stepIndex % pat.lead.length] * pitchMult;
+    stepIndex++;
 
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(0.05, now + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+    // Tiếng bass ấm
+    const bassOsc = audioCtx.createOscillator();
+    const bassGain = audioCtx.createGain();
+    bassOsc.type = "sine";
+    bassOsc.frequency.setValueAtTime(bassFreq, now);
+    bassGain.gain.setValueAtTime(0.001, now);
+    bassGain.gain.exponentialRampToValueAtTime(0.065, now + 0.03);
+    bassGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    bassOsc.connect(bassGain);
+    bassGain.connect(audioCtx.destination);
+    bassOsc.start(now);
+    bassOsc.stop(now + dur + 0.02);
 
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    osc.start(now);
-    osc.stop(now + durationSec + 0.02);
+    // Giai điệu chính
+    const leadOsc = audioCtx.createOscillator();
+    const leadGain = audioCtx.createGain();
+    leadOsc.type = "triangle";
+    leadOsc.frequency.setValueAtTime(leadFreq, now);
+    leadGain.gain.setValueAtTime(0.001, now);
+    leadGain.gain.exponentialRampToValueAtTime(0.04, now + 0.03);
+    leadGain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.85);
+    leadOsc.connect(leadGain);
+    leadGain.connect(audioCtx.destination);
+    leadOsc.start(now);
+    leadOsc.stop(now + dur + 0.02);
   }catch(_){}
 }
 
-function startVideoSound(presetIndex = 0, pitch = 1.0){
-  stopVideoSound();
-  const preset = videoMelodies[presetIndex % videoMelodies.length];
-  melodyTimer = setInterval(() => {
-    const baseFreq = preset.notes[noteStep % preset.notes.length];
-    noteStep++;
-    playSynthTone(baseFreq * pitch, Math.min(0.45, (preset.tempo / 1000) * 0.92));
-  }, preset.tempo);
+function stopSynthEngine(){
+  if(stepTimer){
+    clearInterval(stepTimer);
+    stepTimer = null;
+  }
 }
 
-function stopVideoSound(){
-  if(melodyTimer){
-    clearInterval(melodyTimer);
-    melodyTimer = null;
+function startProgressTicker(){
+  if(progressTimer) clearInterval(progressTimer);
+  progressTimer = setInterval(() => {
+    if(!isPlaying) return;
+    if(hasCustomFileAudio && !fileAudio.paused && fileAudio.duration){
+      progressPct = (fileAudio.currentTime / fileAudio.duration) * 100;
+    }else{
+      progressPct = (progressPct + 1.5) % 100;
+    }
+    const bar = document.getElementById("musicProgressBar");
+    if(bar) bar.style.width = progressPct.toFixed(1) + "%";
+  }, 250);
+}
+
+function startPlaybackEngine(patternIdx = 0, pitchMult = 1.0){
+  stopSynthEngine();
+  if(hasCustomFileAudio && fileAudio.src){
+    fileAudio.play().then(() => {
+      startProgressTicker();
+    }).catch(() => {
+      const pat = tracksPattern[patternIdx % tracksPattern.length];
+      stepTimer = setInterval(() => triggerChordStep(patternIdx, pitchMult), pat.tempo);
+      startProgressTicker();
+    });
+    return;
   }
+  const pat = tracksPattern[patternIdx % tracksPattern.length];
+  stepTimer = setInterval(() => triggerChordStep(patternIdx, pitchMult), pat.tempo);
+  startProgressTicker();
 }
 
 /* ---------------- MY MUSIC ---------------- */
 const songs = [
-  {title:"Yêu 5", preset:0, pitch:1.0},
-  {title:"Monody", preset:1, pitch:1.08},
-  {title:"Ghen", preset:2, pitch:0.96},
-  {title:"Shape of You", preset:2, pitch:1.04},
-  {title:"Monster", preset:3, pitch:0.92}
+  {title:"Yêu 5", pat:0, pitch:1.0},
+  {title:"Monody", pat:1, pitch:1.06},
+  {title:"Ghen", pat:0, pitch:0.96},
+  {title:"Shape of You", pat:1, pitch:1.02},
+  {title:"Monster", pat:2, pitch:0.92}
 ];
 let songIndex = 0;
 
 function renderBioMusicUI(){
   const s = songs[songIndex];
+  const displayName = hasCustomFileAudio && customFileName ? customFileName : s.title;
   const activeHere = activeSource === "bio" && isPlaying;
-  document.getElementById("musicTitle").textContent = s.title;
+  document.getElementById("musicTitle").textContent = displayName;
   document.getElementById("musicStatus").textContent = activeHere ? "Đang phát" : "Đã tạm dừng";
 }
 
 function pauseAllPlayback(){
   isPlaying = false;
-  stopVideoSound();
+  stopSynthEngine();
+  if(progressTimer){
+    clearInterval(progressTimer);
+    progressTimer = null;
+  }
+  try{ fileAudio.pause(); }catch(_){}
   renderBioMusicUI();
   renderSearchUI();
 }
@@ -872,34 +956,49 @@ function toggleMusic(){
   const s = songs[songIndex];
   activeSource = "bio";
   isPlaying = true;
-  startVideoSound(s.preset, s.pitch);
+  startPlaybackEngine(s.pat, s.pitch);
   renderBioMusicUI();
   renderSearchUI();
 }
 
 function nextSong(){
+  hasCustomFileAudio = false;
   songIndex = (songIndex + 1) % songs.length;
   const s = songs[songIndex];
   activeSource = "bio";
   isPlaying = true;
-  startVideoSound(s.preset, s.pitch);
+  startPlaybackEngine(s.pat, s.pitch);
   renderBioMusicUI();
   renderSearchUI();
 }
 
+document.getElementById("localAudioInput").addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  const url = URL.createObjectURL(file);
+  fileAudio.src = url;
+  hasCustomFileAudio = true;
+  customFileName = file.name.replace(/\.[^/.]+$/, "");
+  activeSource = "bio";
+  isPlaying = true;
+  startPlaybackEngine(0, 1.0);
+  renderBioMusicUI();
+  renderSearchUI();
+});
+
 /* ---------------- TÌM NHẠC (NHẤN ENTER RA DANH SÁCH) ---------------- */
 const catalog = [
-  {title:"Darkside", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", preset:1, pitch:1.05},
-  {title:"Darkside - Sped up Remix", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", preset:2, pitch:1.18},
-  {title:"Darkside - Slowed & reverb", artist:"Mr Panda", kind:"Bài hát", preset:3, pitch:0.85},
-  {title:"Darkside (Nightcore)", artist:"Nightcore Nation", kind:"Bài hát", preset:2, pitch:1.22},
-  {title:"Nevada", artist:"Vicetone ft. Cozi Zuehlsdorff", kind:"Bài hát", preset:1, pitch:1.08},
-  {title:"Faded", artist:"Alan Walker", kind:"Bài hát", preset:3, pitch:1.02},
-  {title:"Monody", artist:"TheFatRat ft. Laura Brehm", kind:"Bài hát", preset:1, pitch:1.12},
-  {title:"Shape of You", artist:"Ed Sheeran", kind:"Bài hát", preset:2, pitch:1.06},
-  {title:"Blinding Lights", artist:"The Weeknd", kind:"Bài hát", preset:2, pitch:1.12},
-  {title:"Yêu 5", artist:"Rhymastic", kind:"Bài hát", preset:0, pitch:1.0},
-  {title:"Ghen", artist:"Khắc Hưng, Erik, Min", kind:"Bài hát", preset:2, pitch:1.04}
+  {title:"Darkside", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", pat:1, pitch:1.05},
+  {title:"Darkside - Sped up Remix", artist:"Alan Walker, Au/Ra, Tomine Harket", kind:"Bài hát", pat:1, pitch:1.18},
+  {title:"Darkside - Slowed & reverb", artist:"Mr Panda", kind:"Bài hát", pat:2, pitch:0.86},
+  {title:"Darkside (Nightcore)", artist:"Nightcore Nation", kind:"Bài hát", pat:1, pitch:1.22},
+  {title:"Nevada", artist:"Vicetone ft. Cozi Zuehlsdorff", kind:"Bài hát", pat:1, pitch:1.08},
+  {title:"Faded", artist:"Alan Walker", kind:"Bài hát", pat:2, pitch:1.02},
+  {title:"Monody", artist:"TheFatRat ft. Laura Brehm", kind:"Bài hát", pat:1, pitch:1.12},
+  {title:"Shape of You", artist:"Ed Sheeran", kind:"Bài hát", pat:0, pitch:1.06},
+  {title:"Blinding Lights", artist:"The Weeknd", kind:"Bài hát", pat:1, pitch:1.12},
+  {title:"Yêu 5", artist:"Rhymastic", kind:"Bài hát", pat:0, pitch:1.0},
+  {title:"Ghen", artist:"Khắc Hưng, Erik, Min", kind:"Bài hát", pat:0, pitch:1.04}
 ];
 
 const searchInput = document.getElementById("musicSearchInput");
@@ -926,9 +1025,9 @@ function buildResultsFromQuery(query){
     currentSearchList = matched;
   }else{
     currentSearchList = [
-      {title: q, artist: "Kết quả tìm kiếm", kind: "Bài hát", preset:0, pitch:1.0},
-      {title: q + " - Remix", artist: "Bản phối lại", kind: "Bài hát", preset:2, pitch:1.14},
-      {title: q + " - Slowed", artist: "Bản chậm", kind: "Bài hát", preset:3, pitch:0.88}
+      {title: q, artist: "Kết quả tìm kiếm", kind: "Bài hát", pat:0, pitch:1.0},
+      {title: q + " - Remix", artist: "Bản phối lại", kind: "Bài hát", pat:1, pitch:1.14},
+      {title: q + " - Slowed", artist: "Bản chậm", kind: "Bài hát", pat:2, pitch:0.88}
     ];
   }
 }
@@ -988,10 +1087,11 @@ function playSearchTrack(idx){
     pauseAllPlayback();
     return;
   }
+  hasCustomFileAudio = false;
   selectedSearchTrack = track;
   activeSource = "search";
   isPlaying = true;
-  startVideoSound(track.preset ?? 0, track.pitch ?? 1.0);
+  startPlaybackEngine(track.pat ?? 0, track.pitch ?? 1.0);
   renderBioMusicUI();
   renderSearchUI();
 }
@@ -1003,7 +1103,7 @@ function toggleSearchTrack(){
   }else{
     activeSource = "search";
     isPlaying = true;
-    startVideoSound(selectedSearchTrack.preset ?? 0, selectedSearchTrack.pitch ?? 1.0);
+    startPlaybackEngine(selectedSearchTrack.pat ?? 0, selectedSearchTrack.pitch ?? 1.0);
     renderBioMusicUI();
     renderSearchUI();
   }
