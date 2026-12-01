@@ -74,7 +74,6 @@ header h1{
 }
 .top-nick{font-size:18px;font-weight:bold;color:var(--cyan)}
 
-/* Các quân cờ vua chuyển động ở phần đầu trang */
 .floating-chess-layer{
   position:absolute;
   inset:0;
@@ -335,24 +334,41 @@ header h1{
 }
 .search-clear{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px}
 
-.yt-direct-btn{
+/* Nút màu xanh ngọc (cyan - nước đi thiên tài) hiển thị chữ Tìm kiếm */
+.brilliant-search-btn{
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
+  gap:8px;
   width:100%;
-  padding:10px 12px;
-  border-radius:10px;
-  background:#ff0033;
-  color:#fff;
+  padding:10px 14px;
+  border-radius:11px;
+  background:linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%);
+  color:#04121d;
   font-size:13px;
   font-weight:bold;
-  border:0;
+  border:1.5px solid #67e8f9;
+  box-shadow:0 0 16px rgba(34, 211, 238, 0.45);
   cursor:pointer;
+  transition:transform .14s, box-shadow .14s, filter .14s;
 }
-.yt-direct-btn:hover{
-  background:#d9002b;
-  color:#fff;
+.brilliant-search-btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 0 22px rgba(34, 211, 238, 0.75);
+  color:#030c14;
+  filter:brightness(1.06);
+}
+.brilliant-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:20px;
+  height:20px;
+  border-radius:6px;
+  background:#06283d;
+  color:#67e8f9;
+  font-size:12px;
+  font-weight:900;
 }
 
 .club{
@@ -513,7 +529,7 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
         <input id="searchInput" type="text" placeholder="Gõ tên bài" autocomplete="off">
         <button class="search-clear" type="button" onclick="clearSearch()">✕</button>
       </div>
-      <div id="ytDirectAction"></div>
+      <div id="ytSearchAction"></div>
     </section>
 
     <section class="panel">
@@ -690,22 +706,6 @@ const songs = [
   { title: "Way Back Home", artist: "Shaun", videoId: "zIV291usljE" }
 ];
 
-const directVideoLookup = {
-  "darkside": "M-P4QBt-FWw",
-  "kill bill": "MSRcC626prA",
-  "faded": "60ItHLz5WEA",
-  "alone": "1-xGerv5FOk",
-  "on my way": "dhYOPzcsbGM",
-  "unstoppable": "YaEG2aWJnZ8",
-  "counting stars": "hT_nvWreIhg",
-  "let me down slowly": "50VNCymTn-4",
-  "past lives": "84t7p_4P9gI",
-  "golden hour": "PEM0Vs8jf1w",
-  "nevada": "0BIaDVnYp2A",
-  "unity": "n8X9_MgEdCg",
-  "fly away": "cMg8KaXfLVo"
-};
-
 let currentIdx = 0;
 let isPlaying = true;
 let ytPlayer = null;
@@ -718,7 +718,7 @@ const musicState = document.getElementById("musicState");
 const togglePlayBtn = document.getElementById("togglePlayBtn");
 const playlistBox = document.getElementById("playlistBox");
 const searchInput = document.getElementById("searchInput");
-const ytDirectAction = document.getElementById("ytDirectAction");
+const ytSearchAction = document.getElementById("ytSearchAction");
 const scrubberTrack = document.getElementById("scrubberTrack");
 const scrubberFill = document.getElementById("scrubberFill");
 const scrubberKnob = document.getElementById("scrubberKnob");
@@ -814,6 +814,16 @@ function renderPlaylist(){
   });
 }
 
+function startPlaybackNow(){
+  if(ytReady && ytPlayer && typeof ytPlayer.playVideo === "function"){
+    try{
+      ytPlayer.unMute();
+      ytPlayer.setVolume(100);
+      ytPlayer.playVideo();
+    }catch(_){}
+  }
+}
+
 function selectSong(idx, autoPlay){
   currentIdx = (idx + songs.length) % songs.length;
   isPlaying = autoPlay !== false;
@@ -826,9 +836,7 @@ function selectSong(idx, autoPlay){
     try{
       if(isPlaying){
         ytPlayer.loadVideoById({ videoId, startSeconds: 0 });
-        ytPlayer.unMute();
-        ytPlayer.setVolume(100);
-        ytPlayer.playVideo();
+        startPlaybackNow();
       }else{
         ytPlayer.cueVideoById({ videoId, startSeconds: 0 });
       }
@@ -849,6 +857,8 @@ function togglePlay(){
         ytPlayer.setVolume(100);
         ytPlayer.playVideo();
       }catch(_){}
+    }else{
+      selectSong(currentIdx, true);
     }
   }else{
     isPlaying = false;
@@ -862,50 +872,18 @@ function togglePlay(){
 function nextSong(){ selectSong(currentIdx + 1, true); }
 function prevSong(){ selectSong(currentIdx - 1, true); }
 
-function resolveDirectWatchUrl(rawText){
-  const clean = (rawText || "").trim();
-  if(!clean) return "";
-  const lower = clean.toLowerCase();
-
-  const inBio = songs.find(s => s.title.toLowerCase().includes(lower) || s.artist.toLowerCase().includes(lower));
-  if(inBio) return `https://www.youtube.com/watch?v=${inBio.videoId}&autoplay=1`;
-
-  for(const [key, vid] of Object.entries(directVideoLookup)){
-    if(lower.includes(key) || key.includes(lower)){
-      return `https://www.youtube.com/watch?v=${vid}&autoplay=1`;
-    }
-  }
-
-  const ytIdMatch = clean.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-  if(ytIdMatch) return `https://www.youtube.com/watch?v=${ytIdMatch[1]}&autoplay=1`;
-
-  return "";
-}
-
 function renderSearchAction(){
   const raw = (searchInput.value || "").trim();
-  ytDirectAction.innerHTML = "";
+  ytSearchAction.innerHTML = "";
   if(!raw) return;
 
-  const watchUrl = resolveDirectWatchUrl(raw);
-  const btn = document.createElement("a");
-  btn.className = "yt-direct-btn";
-  btn.target = "_blank";
-  btn.rel = "noopener noreferrer";
-
-  if(watchUrl){
-    btn.href = watchUrl;
-    btn.textContent = `▶ Mở thẳng video: ${raw}`;
-  }else{
-    btn.href = "#";
-    btn.textContent = `▶ Tìm & mở video: ${raw}`;
-    btn.onclick = (e) => {
-      e.preventDefault();
-      const q = encodeURIComponent(raw);
-      window.open(`https://www.youtube.com/embed?listType=search&list=${q}&autoplay=1`, "_blank", "noopener,noreferrer");
-    };
-  }
-  ytDirectAction.appendChild(btn);
+  const link = document.createElement("a");
+  link.className = "brilliant-search-btn";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(raw)}`;
+  link.innerHTML = `<span class="brilliant-badge">✦</span><span>Tìm kiếm</span>`;
+  ytSearchAction.appendChild(link);
 }
 
 function clearSearch(){
@@ -918,10 +896,23 @@ searchInput.addEventListener("input", renderSearchAction);
 searchInput.addEventListener("keydown", (e) => {
   if(e.key === "Enter" && searchInput.value.trim()){
     e.preventDefault();
-    const link = ytDirectAction.querySelector("a");
+    const link = ytSearchAction.querySelector("a");
     if(link) link.click();
   }
 });
+
+/* Tự động bật tiếng khi người dùng có thao tác đầu tiên trên trang (nếu trình duyệt chặn autoplay có tiếng) */
+document.addEventListener("pointerdown", () => {
+  if(isPlaying && ytReady && ytPlayer && typeof ytPlayer.unMute === "function"){
+    try{
+      ytPlayer.unMute();
+      ytPlayer.setVolume(100);
+      if(ytPlayer.getPlayerState && ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING){
+        ytPlayer.playVideo();
+      }
+    }catch(_){}
+  }
+}, { once: true });
 
 window.onYouTubeIframeAPIReady = function(){
   ytPlayer = new YT.Player("ytPlayerHost", {
