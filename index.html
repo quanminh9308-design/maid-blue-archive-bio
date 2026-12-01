@@ -187,7 +187,6 @@ header h1{
   cursor:default;
 }
 
-/* Thanh kéo -o----------- rõ nét với chấm tròn kéo */
 .scrubber-wrap{
   margin-top:11px;
   padding:6px 2px 2px;
@@ -283,7 +282,7 @@ header h1{
 }
 .search-clear{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px}
 
-.track-results{display:grid;gap:8px;max-height:260px;overflow-y:auto}
+.track-results{display:grid;gap:8px;max-height:280px;overflow-y:auto}
 .track-card{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:9px 11px;border-radius:12px;background:#0b1728;border:1px solid #1e334d;
@@ -327,14 +326,14 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
 
 <header>
   <h1>Welcome to my bio</h1>
-  <img class="top-avatar" src="top-avatar.jpg.jpg" alt="Avatar Chess.com">
+  <img id="topAvatarImg" class="top-avatar" src="top-avatar.jpg.jpg" alt="Avatar Chess.com">
   <div class="top-nick">Blue-Archive-Maid</div>
 </header>
 
 <div class="layout">
   <aside class="left-col">
     <section class="panel profile">
-      <img class="avatar" src="avatar.jpg.png" alt="Ảnh đại diện">
+      <img id="profileAvatarImg" class="avatar" src="avatar.jpg.png" alt="Ảnh đại diện">
       <div class="name">Đậu Đức Cao</div>
       <div class="muted">Chess.com: Blue-Archive-Maid</div>
 
@@ -434,10 +433,10 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
     <section class="panel">
       <h2>🎧 TÌM KIẾM NHẠC</h2>
       <div class="search-box">
-        <input id="searchInput" type="text" placeholder="Gõ tên bài hát (vd: darkside, love for you...)" autocomplete="off">
+        <input id="searchInput" type="text" placeholder="Gõ tên bài hát để hiện danh sách..." autocomplete="off">
         <button class="search-clear" type="button" onclick="clearSearch()">✕</button>
       </div>
-      <div class="muted" style="margin-bottom:8px">Phát trực tiếp ngay trên bio, tự dừng bài cũ.</div>
+      <div class="muted" style="margin-bottom:8px">Gõ tên bài để liệt kê danh sách gợi ý và bấm nghe ngay trên bio.</div>
       <div id="searchResults" class="track-results"></div>
     </section>
 
@@ -458,6 +457,34 @@ footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12p
 <footer>© 2026 Đậu Đức Cao • Personal Bio Website</footer>
 
 <script>
+/* Dự phòng nếu avatar bị đổi đuôi khi tải lên GitHub */
+(function bindAvatarFallback(){
+  const configs = [
+    {
+      id: "topAvatarImg",
+      candidates: ["top-avatar.jpg.jpg", "top-avatar.jpg", "top-avatar.png", "top-avatar.webp", "avatar.jpg.png", "avatar.jpg"]
+    },
+    {
+      id: "profileAvatarImg",
+      candidates: ["avatar.jpg.png", "avatar.jpg", "avatar.png", "avatar.webp", "top-avatar.jpg.jpg", "top-avatar.jpg"]
+    }
+  ];
+
+  configs.forEach(({ id, candidates }) => {
+    const img = document.getElementById(id);
+    if(!img) return;
+    let idx = 0;
+    img.onerror = function(){
+      idx += 1;
+      if(idx < candidates.length){
+        img.src = candidates[idx];
+      }else{
+        img.onerror = null;
+      }
+    };
+  });
+})();
+
 /* Nền sóng biển xanh + trắng uốn lượn phía dưới & chấm trắng bay lên */
 (function initOceanWaveAndDots(){
   const canvas = document.getElementById("bgWaveCanvas");
@@ -744,12 +771,13 @@ function selectSong(idx, autoPlay){
   loadVideoByIndex(idx, autoPlay !== false);
 }
 
-function playCustomQueryInline(queryText){
-  const q = (queryText || "").trim();
+function playCustomQueryInline(displayTitle, queryText, playlistOffset){
+  const q = (queryText || displayTitle || "").trim();
+  const label = (displayTitle || q).trim();
   if(!q) return;
 
   stopCurrentAudio();
-  customSong = { title: q, query: q };
+  customSong = { title: label, query: q, index: Number(playlistOffset || 0) };
   isPlaying = true;
   currentDuration = 0;
   updateScrubberVisual(0, 0);
@@ -758,7 +786,7 @@ function playCustomQueryInline(queryText){
     ytPlayer.loadPlaylist({
       listType: "search",
       list: q,
-      index: 0
+      index: Number(playlistOffset || 0)
     });
     setTimeout(() => playWithSound(ytPlayer), 160);
   }else{
@@ -783,6 +811,35 @@ function togglePlay(){
 function nextSong(){ selectSong(currentIdx + 1, true); }
 function prevSong(){ selectSong(currentIdx - 1, true); }
 
+function buildKeywordSuggestions(rawName){
+  return [
+    {
+      label: `${rawName}`,
+      sub: "Bản chính • Nghe trực tiếp trên bio",
+      query: rawName,
+      idx: 0
+    },
+    {
+      label: `${rawName} (Lyrics / MV)`,
+      sub: "Bản có lời • Nghe trực tiếp trên bio",
+      query: `${rawName} lyrics`,
+      idx: 0
+    },
+    {
+      label: `${rawName} (Remix / Lofi)`,
+      sub: "Bản phối / Chill • Nghe trực tiếp trên bio",
+      query: `${rawName} remix lofi`,
+      idx: 0
+    },
+    {
+      label: `${rawName} (Acoustic / Piano)`,
+      sub: "Bản Acoustic • Nghe trực tiếp trên bio",
+      query: `${rawName} acoustic cover`,
+      idx: 0
+    }
+  ];
+}
+
 function renderSearch(q){
   const raw = (q || "").trim();
   const k = raw.toLowerCase();
@@ -798,7 +855,7 @@ function renderSearch(q){
       const active = !customSong && idx === currentIdx && isPlaying;
       const card = document.createElement("div");
       card.className = "track-card" + (active ? " active" : "");
-      card.innerHTML = `<div><div class="track-title">${s.title}</div><div class="track-sub">${s.artist}</div></div>`;
+      card.innerHTML = `<div><div class="track-title">${s.title}</div><div class="track-sub">${s.artist} • Danh sách bio</div></div>`;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "track-play-btn";
@@ -812,20 +869,23 @@ function renderSearch(q){
     });
   }
 
-  const isCustomActive = customSong && customSong.query.toLowerCase() === k && isPlaying;
-  const extCard = document.createElement("div");
-  extCard.className = "track-card" + (isCustomActive ? " active" : "");
-  extCard.innerHTML = `<div><div class="track-title">${raw}</div><div class="track-sub">Phát ngay trên bio (không mở tab mới)</div></div>`;
-  const extBtn = document.createElement("button");
-  extBtn.type = "button";
-  extBtn.className = "track-play-btn";
-  extBtn.textContent = isCustomActive ? "⏸ Dừng" : "▶ Phát";
-  extBtn.onclick = () => {
-    if(isCustomActive) togglePlay();
-    else playCustomQueryInline(raw);
-  };
-  extCard.appendChild(extBtn);
-  searchResults.appendChild(extCard);
+  const suggestions = buildKeywordSuggestions(raw);
+  suggestions.forEach((item) => {
+    const isActive = customSong && customSong.title === item.label && isPlaying;
+    const card = document.createElement("div");
+    card.className = "track-card" + (isActive ? " active" : "");
+    card.innerHTML = `<div><div class="track-title">${item.label}</div><div class="track-sub">${item.sub}</div></div>`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "track-play-btn";
+    btn.textContent = isActive ? "⏸ Dừng" : "▶ Phát";
+    btn.onclick = () => {
+      if(isActive) togglePlay();
+      else playCustomQueryInline(item.label, item.query, item.idx);
+    };
+    card.appendChild(btn);
+    searchResults.appendChild(card);
+  });
 }
 
 function clearSearch(){
@@ -842,7 +902,7 @@ searchInput.addEventListener("keydown", (e) => {
     if(match){
       selectSong(songs.indexOf(match), true);
     }else{
-      playCustomQueryInline(q);
+      playCustomQueryInline(q, q, 0);
     }
   }
 });
