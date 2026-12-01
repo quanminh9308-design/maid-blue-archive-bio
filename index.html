@@ -31,32 +31,7 @@ body{
   overflow-x:hidden;
 }
 
-/* Nút bật/tắt âm thanh nổi góc trên trái giống kiểu trong video */
-.sound-fab{
-  position:fixed;
-  top:16px;
-  left:16px;
-  z-index:20;
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  border:1px solid var(--line);
-  background:rgba(10, 20, 35, 0.85);
-  color:#fff;
-  font-size:18px;
-  cursor:pointer;
-  display:grid;
-  place-items:center;
-  backdrop-filter:blur(8px);
-  transition:transform .15s, border-color .15s, background .15s;
-}
-.sound-fab:hover{
-  transform:scale(1.06);
-  border-color:var(--blue);
-  background:rgba(20, 40, 68, 0.95);
-}
-
-#sparklesCanvas{
+#bgWaveCanvas{
   position:fixed;
   inset:0;
   width:100%;
@@ -95,7 +70,7 @@ header h1{
 
 .layout{
   width:min(1500px,96%);margin:22px auto;
-  display:grid;grid-template-columns:250px minmax(400px,1fr) 310px;
+  display:grid;grid-template-columns:250px minmax(400px,1fr) 320px;
   gap:18px;align-items:start;
 }
 .panel{
@@ -163,29 +138,30 @@ header h1{
 }
 .game a{font-weight:bold}
 
-/* Trình phát nhạc mang phong cách thẻ nhạc trong video */
-.now-card{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:10px;
-  border-radius:13px;
-  background:rgba(7, 15, 27, 0.72);
-  border:1px solid var(--line);
+.now-header{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:10px;
 }
-.now-thumb{
-  width:46px;height:46px;border-radius:10px;
-  object-fit:cover;flex-shrink:0;background:var(--panel2);
+#musicTitle{color:#fff;font-size:15px;font-weight:bold}
+#musicSourceBadge{
+  font-size:11px;padding:3px 8px;border-radius:999px;
+  background:rgba(56, 189, 248, 0.16);border:1px solid rgba(125, 211, 252, 0.35);
+  color:var(--cyan);white-space:nowrap;
 }
-.now-meta{min-width:0;flex:1}
-#musicTitle{
-  color:#fff;font-size:14px;font-weight:bold;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-#musicStatus{color:var(--cyan);font-size:12px;margin-top:2px}
 
-.seek-slider{width:100%;cursor:pointer;margin-top:11px;accent-color:var(--blue)}
-.seek-time{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+.embed-box{
+  border-radius:12px;overflow:hidden;
+  border:1px solid var(--line);background:#07111f;
+}
+.embed-yt{
+  position:relative;padding-bottom:56.25%;height:0;
+}
+.embed-yt iframe{
+  position:absolute;top:0;left:0;width:100%;height:100%;border:0;
+}
+.embed-sp iframe{
+  display:block;width:100%;height:152px;border:0;border-radius:12px;
+}
 
 .music-controls{display:flex;gap:8px;justify-content:center;margin-top:11px;flex-wrap:wrap}
 .music-controls button{
@@ -195,19 +171,20 @@ header h1{
 }
 .music-controls button:hover{background:#215082}
 
-.playlist-box{margin-top:12px;display:grid;gap:6px;max-height:180px;overflow-y:auto}
+.playlist-box{margin-top:12px;display:grid;gap:6px;max-height:220px;overflow-y:auto}
 .pl-item{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:7px 10px;border-radius:9px;
-  background:rgba(10, 20, 36, 0.7);border:1px solid transparent;
+  padding:8px 10px;border-radius:9px;
+  background:rgba(10, 20, 36, 0.72);border:1px solid transparent;
   font-size:12px;cursor:pointer;color:var(--muted);
 }
 .pl-item:hover{background:rgba(24, 46, 76, 0.85);color:#fff}
-.pl-item.active{border-color:var(--blue);background:rgba(24, 52, 86, 0.9);color:#fff;font-weight:bold}
+.pl-item.active{border-color:var(--blue);background:rgba(24, 52, 86, 0.92);color:#fff;font-weight:bold}
+.pl-tag{font-size:10px;opacity:.85}
 
 .search-box{
   display:flex;align-items:center;background:#0a1524;
-  border:1.5px solid #2b4c70;border-radius:999px;padding:2px 14px;margin-bottom:12px;
+  border:1.5px solid #2b4c70;border-radius:999px;padding:2px 14px;margin-bottom:10px;
 }
 .search-box input{
   width:100%;border:0;background:transparent;color:white;
@@ -215,16 +192,17 @@ header h1{
 }
 .search-clear{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:14px}
 
-.track-results{display:grid;gap:8px;max-height:280px;overflow-y:auto}
+.track-results{display:grid;gap:8px;max-height:260px;overflow-y:auto}
 .track-card{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:9px 11px;border-radius:12px;background:#0b1728;border:1px solid #1e334d;
 }
+.track-card.active{border-color:var(--green);background:#12293e}
 .track-title{font-size:13px;font-weight:bold;color:#fff}
 .track-sub{font-size:11px;color:var(--muted);margin-top:2px}
 .track-play-btn{
-  width:34px;height:34px;border-radius:50%;border:0;
-  background:var(--green);color:#06110a;font-weight:bold;cursor:pointer;
+  padding:6px 11px;border-radius:999px;border:0;
+  background:var(--green);color:#06110a;font-weight:bold;font-size:12px;cursor:pointer;flex-shrink:0;
 }
 
 .club{
@@ -235,7 +213,7 @@ header h1{
 .club img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#0b1829}
 .club span{font-size:13px;font-weight:bold}
 
-footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+footer{text-align:center;padding:28px 22px 44px;color:var(--muted);font-size:12px}
 
 @media(max-width:1050px){
  .layout{grid-template-columns:220px minmax(0,1fr)}
@@ -253,8 +231,7 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 </head>
 <body>
 
-<button type="button" class="sound-fab" id="fabSoundBtn" onclick="toggleBio()" title="Bật / Tắt nhạc">🔊</button>
-<canvas id="sparklesCanvas" aria-hidden="true"></canvas>
+<canvas id="bgWaveCanvas" aria-hidden="true"></canvas>
 
 <header>
   <h1>Welcome to my bio</h1>
@@ -323,40 +300,35 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 
     <section class="panel">
       <h2>🎮 HISTORY GAME</h2>
-      <div id="gamesList" class="game-list"><div class="muted">Đang tải các ván đấu gần đây...</div></div>
+      <div id="gamesList" class="game-list"><div class="muted">Đang tải 7 ván đấu gần đây...</div></div>
     </section>
   </main>
 
   <aside class="right-col">
     <section class="panel">
       <h2>♫ MY MUSIC</h2>
-      <div class="now-card">
-        <img class="now-thumb" id="nowThumb" src="avatar.jpg" alt="Cover">
-        <div class="now-meta">
-          <div id="musicTitle">Shape of You</div>
-          <div id="musicStatus">Đã tạm dừng</div>
-        </div>
+      <div class="now-header">
+        <div id="musicTitle">Yêu 5</div>
+        <span id="musicSourceBadge">YouTube</span>
       </div>
 
-      <audio id="audioPlayer" preload="metadata"></audio>
-      <input id="bioSeek" class="seek-slider" type="range" min="0" max="100" step="0.2" value="0">
-      <div class="seek-time"><span id="bioCur">0:00</span><span id="bioTot">3:53</span></div>
+      <div id="embedHost" class="embed-box"></div>
 
       <div class="music-controls">
-        <button type="button" onclick="prevBio()">⏮ Trước</button>
-        <button type="button" onclick="toggleBio()" id="mainPlayBtn">▶ Phát</button>
-        <button type="button" onclick="nextBio()">⏭ Tiếp</button>
+        <button type="button" onclick="prevSong()">⏮ Bài trước</button>
+        <button type="button" onclick="nextSong()">⏭ Bài tiếp</button>
       </div>
 
       <div class="playlist-box" id="playlistBox"></div>
     </section>
 
     <section class="panel">
-      <h2>🎧 SPOTIFY PLAYER</h2>
+      <h2>🎧 SPOTIFY & SEARCH</h2>
       <div class="search-box">
-        <input id="searchInput" type="text" placeholder="Bạn muốn phát nội dung gì" autocomplete="off">
+        <input id="searchInput" type="text" placeholder="Tìm bài hát (vd: Shape of You, Dancin...)" autocomplete="off">
         <button class="search-clear" type="button" onclick="clearSearch()">✕</button>
       </div>
+      <div class="muted" style="margin-bottom:8px">Chọn bài để nạp trình phát YouTube hoặc Spotify tương ứng.</div>
       <div id="searchResults" class="track-results"></div>
     </section>
 
@@ -377,246 +349,255 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
 <footer>© 2026 Đậu Đức Cao • Personal Bio Website</footer>
 
 <script>
-/* Hiệu ứng hạt sáng lấp lánh nhẹ trên nền giống phong cách bio trong video */
-(function initSparkles(){
-  const canvas = document.getElementById("sparklesCanvas");
+/* Nền sóng biển xanh + trắng uốn lượn phía dưới & chấm trắng bay lên nhiều hơn */
+(function initOceanWaveAndDots(){
+  const canvas = document.getElementById("bgWaveCanvas");
   if(!canvas) return;
   const ctx = canvas.getContext("2d");
   if(!ctx) return;
 
-  let w = 0, h = 0, pts = [];
+  let w = 0, h = 0, dots = [], t = 0;
+
+  function makeDot(fromBottom){
+    const waveBaseY = h - Math.min(170, Math.max(105, h * 0.16));
+    return {
+      x: Math.random() * w,
+      y: fromBottom ? waveBaseY + Math.random() * 55 : Math.random() * h,
+      r: 1.1 + Math.random() * 2.5,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: -0.45 - Math.random() * 0.95,
+      alpha: 0.35 + Math.random() * 0.65,
+      phase: Math.random() * Math.PI * 2
+    };
+  }
+
   function resize(){
     w = canvas.width = window.innerWidth;
     h = canvas.height = window.innerHeight;
-    const n = Math.min(80, Math.max(35, Math.floor((w * h) / 26000)));
-    pts = Array.from({length: n}, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 1 + Math.random() * 2.2,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: -0.18 - Math.random() * 0.45,
-      a: 0.25 + Math.random() * 0.65,
-      p: Math.random() * Math.PI * 2
-    }));
+    const count = Math.min(175, Math.max(85, Math.floor((w * h) / 11500)));
+    dots = Array.from({length: count}, () => makeDot(false));
   }
+
   resize();
   window.addEventListener("resize", resize);
 
+  function drawWaveLayer(cfg){
+    ctx.beginPath();
+    const baseHeight = h - cfg.offsetFromBottom;
+    ctx.moveTo(0, h);
+    for(let x = 0; x <= w + 16; x += 16){
+      const y = baseHeight
+        + Math.sin(x * cfg.freq + t * cfg.speed + cfg.phase) * cfg.amp
+        + Math.cos(x * cfg.freq * 0.55 - t * cfg.speed * 0.7) * (cfg.amp * 0.45);
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(w, h);
+    ctx.closePath();
+
+    const grad = ctx.createLinearGradient(0, baseHeight - cfg.amp - 20, 0, h);
+    grad.addColorStop(0, cfg.topColor);
+    grad.addColorStop(0.55, cfg.midColor);
+    grad.addColorStop(1, cfg.botColor);
+    ctx.fillStyle = grad;
+    ctx.fill();
+  }
+
   function frame(){
+    t += 0.022;
     ctx.clearRect(0, 0, w, h);
-    for(const o of pts){
-      o.x += o.vx;
-      o.y += o.vy;
-      o.p += 0.03;
-      if(o.y < -10){ o.y = h + 10; o.x = Math.random() * w; }
-      if(o.x < -10) o.x = w + 10;
-      if(o.x > w + 10) o.x = -10;
-      const op = o.a * (0.65 + 0.35 * Math.sin(o.p));
+
+    // Lớp sóng xanh đậm xa
+    drawWaveLayer({
+      offsetFromBottom: 125,
+      freq: 0.0055,
+      amp: 22,
+      speed: 1.1,
+      phase: 0,
+      topColor: "rgba(56, 189, 248, 0.24)",
+      midColor: "rgba(14, 116, 144, 0.28)",
+      botColor: "rgba(8, 47, 73, 0.45)"
+    });
+
+    // Lớp sóng xanh - trắng uốn lượn giữa
+    drawWaveLayer({
+      offsetFromBottom: 82,
+      freq: 0.0075,
+      amp: 18,
+      speed: 1.55,
+      phase: 1.8,
+      topColor: "rgba(224, 242, 254, 0.34)",
+      midColor: "rgba(56, 189, 248, 0.30)",
+      botColor: "rgba(12, 74, 110, 0.52)"
+    });
+
+    // Lớp sóng trắng - xanh sáng sát đáy
+    drawWaveLayer({
+      offsetFromBottom: 42,
+      freq: 0.0095,
+      amp: 13,
+      speed: 2.0,
+      phase: 3.4,
+      topColor: "rgba(255, 255, 255, 0.42)",
+      midColor: "rgba(186, 230, 253, 0.35)",
+      botColor: "rgba(56, 189, 248, 0.48)"
+    });
+
+    // Các chấm trắng đi lên từ vùng sóng
+    for(const d of dots){
+      d.x += d.vx + Math.sin(t + d.phase) * 0.16;
+      d.y += d.vy;
+      d.phase += 0.04;
+
+      if(d.y < -12){
+        const fresh = makeDot(true);
+        d.x = fresh.x;
+        d.y = fresh.y;
+        d.vx = fresh.vx;
+        d.vy = fresh.vy;
+        d.alpha = fresh.alpha;
+      }
+      if(d.x < -12) d.x = w + 12;
+      if(d.x > w + 12) d.x = -12;
+
+      const op = d.alpha * (0.65 + 0.35 * Math.sin(d.phase));
       ctx.beginPath();
-      ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(224, 242, 254, ${op.toFixed(3)})`;
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${op.toFixed(3)})`;
       ctx.fill();
     }
+
     requestAnimationFrame(frame);
   }
+
   requestAnimationFrame(frame);
 })();
 
-/* Danh sách nhạc: có Dancin (KRONO Remix) nằm giữa Ghen và Monody.
-   Nếu có file nhạc thật (.mp3) cùng thư mục hoặc link URL, điền vào trường src. */
-const bioSongs = [
-  { title: "Shape of You", artist: "Ed Sheeran", durationSec: 233, src: "" },
-  { title: "Yêu 5", artist: "Rhymastic", durationSec: 248, src: "" },
-  { title: "Ghen", artist: "Khắc Hưng, Erik, Min", durationSec: 232, src: "" },
-  { title: "Dancin (KRONO Remix)", artist: "Aaron Smith, KRONO", durationSec: 195, src: "" },
-  { title: "Monody", artist: "TheFatRat", durationSec: 290, src: "" },
-  { title: "Monster", artist: "Skillet", durationSec: 255, src: "" }
+/* Danh sách nhạc đầy đủ + Way Back Home + Spotify & YouTube */
+const songs = [
+  {
+    title: "Yêu 5",
+    artist: "Rhymastic",
+    type: "youtube",
+    src: "https://www.youtube.com/embed/gfMTzuzJqyg"
+  },
+  {
+    title: "Shape of You",
+    artist: "Ed Sheeran",
+    type: "spotify",
+    src: "https://open.spotify.com/embed/track/7qiZfU4dY1lWllzX7mPBI3?utm_source=generator&si=fb6072f7f15b4716"
+  },
+  {
+    title: "Ghen",
+    artist: "Khắc Hưng, Erik, Min",
+    type: "youtube",
+    src: "https://www.youtube.com/embed/zE4Xr74PSBw"
+  },
+  {
+    title: "Dancin (KRONO Remix)",
+    artist: "Aaron Smith, KRONO",
+    type: "spotify",
+    src: "https://open.spotify.com/embed/track/5Cpo7btae5aI6QtOcVzWwB?utm_source=generator&si=c05a8cde257c4d3d"
+  },
+  {
+    title: "Monody",
+    artist: "TheFatRat",
+    type: "youtube",
+    src: "https://www.youtube.com/embed/B7xai5u_tnk"
+  },
+  {
+    title: "Monster",
+    artist: "Katie Sky",
+    type: "youtube",
+    src: "https://www.youtube.com/embed/ritnXLZHgmc"
+  },
+  {
+    title: "Way Back Home",
+    artist: "Shaun",
+    type: "youtube",
+    src: "https://www.youtube.com/embed/zIV291usljE"
+  }
 ];
 
-const audio = document.getElementById("audioPlayer");
-const seekEl = document.getElementById("bioSeek");
-const curEl = document.getElementById("bioCur");
-const totEl = document.getElementById("bioTot");
-const titleEl = document.getElementById("musicTitle");
-const statusEl = document.getElementById("musicStatus");
-const mainPlayBtn = document.getElementById("mainPlayBtn");
-const fabSoundBtn = document.getElementById("fabSoundBtn");
-const playlistBox = document.getElementById("playlistBox");
-
 let currentIdx = 0;
-let isPlaying = false;
-let simSec = 0;
-let simTimer = null;
+const embedHost = document.getElementById("embedHost");
+const musicTitle = document.getElementById("musicTitle");
+const musicSourceBadge = document.getElementById("musicSourceBadge");
+const playlistBox = document.getElementById("playlistBox");
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
 
-function fmt(sec){
-  const s = Math.max(0, Math.floor(sec || 0));
-  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-}
-
-function getDuration(){
-  const song = bioSongs[currentIdx];
-  if(song.src && !isNaN(audio.duration) && audio.duration > 0){
-    return audio.duration;
+function renderEmbed(song){
+  musicTitle.textContent = song.title;
+  if(song.type === "spotify"){
+    musicSourceBadge.textContent = "Spotify";
+    embedHost.className = "embed-box embed-sp";
+    embedHost.innerHTML = `<iframe src="${song.src}" title="${song.title}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+  }else{
+    musicSourceBadge.textContent = "YouTube";
+    embedHost.className = "embed-box embed-yt";
+    embedHost.innerHTML = `<iframe src="${song.src}" title="${song.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
   }
-  return song.durationSec || 210;
-}
-
-function getCurrentSec(){
-  const song = bioSongs[currentIdx];
-  if(song.src){
-    return audio.currentTime || 0;
-  }
-  return simSec;
 }
 
 function renderPlaylist(){
   playlistBox.innerHTML = "";
-  bioSongs.forEach((s, idx) => {
-    const item = document.createElement("div");
-    item.className = "pl-item" + (idx === currentIdx ? " active" : "");
-    item.innerHTML = `<span>${idx + 1}. ${s.title}</span><span>${fmt(s.durationSec)}</span>`;
-    item.onclick = () => selectSong(idx, true);
-    playlistBox.appendChild(item);
+  songs.forEach((s, idx) => {
+    const row = document.createElement("div");
+    row.className = "pl-item" + (idx === currentIdx ? " active" : "");
+    row.innerHTML = `<span>${idx + 1}. ${s.title}</span><span class="pl-tag">${s.type === "spotify" ? "Spotify" : "YouTube"}</span>`;
+    row.onclick = () => selectSong(idx);
+    playlistBox.appendChild(row);
   });
 }
 
-function updateUI(){
-  const song = bioSongs[currentIdx];
-  const dur = getDuration();
-  const cur = Math.min(dur, getCurrentSec());
-
-  titleEl.textContent = song.title;
-  statusEl.textContent = isPlaying
-    ? (song.src ? "Đang phát nhạc" : "Đang chạy (chưa gắn file .mp3)")
-    : "Đã tạm dừng";
-  mainPlayBtn.textContent = isPlaying ? "⏸ Tạm dừng" : "▶ Phát";
-  fabSoundBtn.textContent = isPlaying ? "🔊" : "🔇";
-
-  curEl.textContent = fmt(cur);
-  totEl.textContent = fmt(dur);
-  seekEl.value = dur > 0 ? ((cur / dur) * 100).toFixed(2) : 0;
+function selectSong(idx){
+  currentIdx = (idx + songs.length) % songs.length;
+  renderEmbed(songs[currentIdx]);
   renderPlaylist();
+  renderSearch(searchInput.value);
 }
 
-function stopSim(){
-  if(simTimer){
-    clearInterval(simTimer);
-    simTimer = null;
-  }
-}
-
-function startSim(){
-  stopSim();
-  const dur = getDuration();
-  simTimer = setInterval(() => {
-    if(!isPlaying) return;
-    simSec += 0.25;
-    if(simSec >= dur){
-      nextBio();
-      return;
-    }
-    updateUI();
-  }, 250);
-}
-
-function selectSong(idx, autoPlay){
-  currentIdx = (idx + bioSongs.length) % bioSongs.length;
-  const song = bioSongs[currentIdx];
-  stopSim();
-  audio.pause();
-  audio.currentTime = 0;
-  simSec = 0;
-
-  if(song.src){
-    audio.src = song.src;
-    audio.load();
-    if(autoPlay){
-      audio.play().then(() => { isPlaying = true; updateUI(); }).catch(() => { isPlaying = false; updateUI(); });
-    }else{
-      isPlaying = false;
-      updateUI();
-    }
-  }else{
-    audio.removeAttribute("src");
-    isPlaying = Boolean(autoPlay);
-    if(isPlaying) startSim();
-    updateUI();
-  }
-}
-
-function toggleBio(){
-  const song = bioSongs[currentIdx];
-  if(isPlaying){
-    isPlaying = false;
-    stopSim();
-    if(song.src) audio.pause();
-    updateUI();
-  }else{
-    isPlaying = true;
-    if(song.src){
-      audio.play().catch(() => {});
-    }else{
-      startSim();
-    }
-    updateUI();
-  }
-}
-
-function nextBio(){ selectSong(currentIdx + 1, isPlaying); }
-function prevBio(){ selectSong(currentIdx - 1, isPlaying); }
-
-seekEl.addEventListener("input", (e) => {
-  const pct = Math.min(100, Math.max(0, Number(e.target.value) || 0));
-  const dur = getDuration();
-  const targetSec = (pct / 100) * dur;
-  const song = bioSongs[currentIdx];
-  if(song.src && !isNaN(audio.duration) && audio.duration > 0){
-    audio.currentTime = targetSec;
-  }else{
-    simSec = targetSec;
-  }
-  updateUI();
-});
-
-audio.addEventListener("timeupdate", () => {
-  if(bioSongs[currentIdx].src) updateUI();
-});
-audio.addEventListener("ended", () => {
-  nextBio();
-});
-
-selectSong(0, false);
-
-/* Tìm kiếm nhanh bài hát */
-const searchInput = document.getElementById("searchInput");
-const searchResults = document.getElementById("searchResults");
+function nextSong(){ selectSong(currentIdx + 1); }
+function prevSong(){ selectSong(currentIdx - 1); }
 
 function renderSearch(q){
   const k = (q || "").trim().toLowerCase();
   searchResults.innerHTML = "";
   if(!k) return;
-  const matches = bioSongs
+
+  const matches = songs
     .map((s, idx) => ({ s, idx }))
-    .filter(({ s }) => s.title.toLowerCase().includes(k) || s.artist.toLowerCase().includes(k));
+    .filter(({ s }) => s.title.toLowerCase().includes(k) || s.artist.toLowerCase().includes(k) || s.type.includes(k));
+
+  if(!matches.length){
+    searchResults.innerHTML = '<div class="muted">Không tìm thấy bài phù hợp.</div>';
+    return;
+  }
 
   matches.forEach(({ s, idx }) => {
-    const row = document.createElement("div");
-    row.className = "track-card";
-    row.innerHTML = `<div><div class="track-title">${s.title}</div><div class="track-sub">${s.artist} • ${fmt(s.durationSec)}</div></div>`;
+    const isSel = idx === currentIdx;
+    const card = document.createElement("div");
+    card.className = "track-card" + (isSel ? " active" : "");
+    card.innerHTML = `<div><div class="track-title">${s.title}</div><div class="track-sub">${s.artist} • ${s.type === "spotify" ? "Spotify" : "YouTube"}</div></div>`;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "track-play-btn";
-    btn.textContent = "▶";
-    btn.onclick = () => selectSong(idx, true);
-    row.appendChild(btn);
-    searchResults.appendChild(row);
+    btn.textContent = isSel ? "Đang mở" : "Mở";
+    btn.onclick = () => selectSong(idx);
+    card.appendChild(btn);
+    searchResults.appendChild(card);
   });
 }
 
-function clearSearch(){ searchInput.value = ""; renderSearch(""); }
-searchInput.addEventListener("input", () => renderSearch(searchInput.value));
+function clearSearch(){
+  searchInput.value = "";
+  renderSearch("");
+}
 
-/* Chess.com stats & recent games */
+searchInput.addEventListener("input", () => renderSearch(searchInput.value));
+selectSong(0);
+
+/* Chess.com stats & recent games (tối đa 7 ván) */
 const chessUser = "Blue-Archive-Maid";
 const chessAPI = "https://api.chess.com/pub/player/" + chessUser;
 
@@ -636,18 +617,34 @@ async function loadChessStats(){
 
 async function loadRecentGames(){
   const box = document.getElementById("gamesList");
+  const targetCount = 7;
   try{
     const ar = await (await fetch(chessAPI + "/games/archives")).json();
-    const last = (ar.archives || []).slice(-1)[0];
-    if(!last) return;
-    const gr = await (await fetch(last)).json();
-    const games = (gr.games || []).slice(-5).reverse();
+    const archives = (ar.archives || []).slice().reverse();
+    const collected = [];
+
+    for(const archiveUrl of archives){
+      if(collected.length >= targetCount) break;
+      const gr = await (await fetch(archiveUrl)).json();
+      const monthGames = (gr.games || []).slice().reverse();
+      for(const g of monthGames){
+        collected.push(g);
+        if(collected.length >= targetCount) break;
+      }
+    }
+
+    if(!collected.length){
+      box.innerHTML = '<div class="muted">Chưa tìm thấy ván đấu gần đây.</div>';
+      return;
+    }
+
     box.innerHTML = "";
-    games.forEach(g => {
+    collected.forEach((g, i) => {
       const div = document.createElement("div");
       div.className = "game";
       const dateStr = g.end_time ? new Date(g.end_time * 1000).toLocaleDateString("vi-VN") : "";
-      div.innerHTML = `<a target="_blank" rel="noopener noreferrer" href="${g.url || "#"}">${g.white?.username || "White"} vs ${g.black?.username || "Black"}</a><div class="muted">${dateStr} • Kết quả: ${g.white?.result || ""}</div>`;
+      const mySide = (g.white?.username || "").toLowerCase() === chessUser.toLowerCase() ? g.white?.result : g.black?.result;
+      div.innerHTML = `<a target="_blank" rel="noopener noreferrer" href="${g.url || "#"}">#${i + 1} • ${g.white?.username || "White"} vs ${g.black?.username || "Black"}</a><div class="muted">${dateStr} • Kết quả: ${mySide || g.white?.result || ""}</div>`;
       box.appendChild(div);
     });
   }catch(_){
